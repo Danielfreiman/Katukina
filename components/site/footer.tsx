@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { Mail } from "lucide-react";
+import { SubscriptionForm } from "@/components/commerce/subscription";
 import { CookieSettingsButton } from "@/components/privacy/cookie-consent";
 export function SiteFooter() {
   return (
@@ -32,6 +32,7 @@ export function SiteFooter() {
           <div>
             <h3>Your account</h3>
             <Link href="/account">My account</Link>
+            <Link href="/favorites">Favorites</Link>
             <Link href="/cart">Your bag</Link>
             <Link href="/checkout">Checkout</Link>
             <Link href="/shipping">Shipping & destinations</Link>
@@ -48,10 +49,7 @@ export function SiteFooter() {
           <p>
             Discover stories, collection updates and new arrivals from Katukina.
           </p>
-          <Link className="button light footer-news-link" href="/subscribe">
-            Email updates
-            <Mail size={18} />
-          </Link>
+          <SubscriptionForm compact />
         </div>
       </div>
       <div className="shell footer-bottom">

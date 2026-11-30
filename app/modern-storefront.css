@@ -1,4 +1,4 @@
-﻿/* Public storefront redesign, authorised 2026-11-16. Zilly Home 05 reference. */
+/* Public storefront redesign, authorised 2026-11-16. Zilly Home 05 reference. */
 :root {
   /* Official brand primitives and semantic roles inherit from globals.css. */
   --surface: var(--warm-white);
@@ -596,3 +596,15 @@ html body :is(a, button):hover :not(del, s) {
   background: var(--surface);
   color: var(--ink);
 }
+
+.footer-email-field { display:flex; width:100%; min-height:50px; overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+.footer-email-field:focus-within { outline:2px solid var(--leaf); outline-offset:2px; }
+.footer-email-field label { display:flex; flex:1; min-width:0; }
+.footer-email-field input { width:100%; min-width:0; padding:10px 14px; border:0; border-radius:0; background:transparent; color:var(--ink); font:inherit; }
+.footer-email-field button { display:grid; place-items:center; width:50px; flex:none; border:0; background:var(--leaf); color:var(--warm-white); cursor:pointer; }
+.footer-email-field button:hover { background:var(--charcoal); }
+.footer-email-field button:focus-visible { outline:2px solid currentColor; outline-offset:-5px; }
+.footer-email-field button:disabled { opacity:.65; cursor:wait; }
+.footer-email-form .commerce-check { display:flex; align-items:baseline; gap:8px; margin-top:12px; color:var(--muted); font-size:.8125rem; line-height:1.5; }
+.footer-email-form .commerce-check input { flex:none; accent-color:var(--leaf); }
+.footer-email-form p { margin:10px 0 0; }

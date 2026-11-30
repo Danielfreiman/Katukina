@@ -1,3 +1,5 @@
+import { FavoriteButton } from "@/components/catalog/favorites";
+import { CardRating } from "@/components/catalog/card-rating";
 import Link from "next/link";
 import type { ComponentPropsWithRef } from "react";
 import { Product, productName, productPrice } from "@/lib/commerce/product";
@@ -35,6 +37,7 @@ export function ProductGrid({
             key={product.id}
             data-product-id={product.id}
           >
+            <FavoriteButton product={{ id: product.id, name: productName(product), href }} />
             <Link
               href={href}
               className="product-card-link"
@@ -71,17 +74,7 @@ export function ProductGrid({
                 <h3>
                   <Link href={href}>{productName(product)}</Link>
                 </h3>
-                {!!product.review_count && (
-                  <p
-                    className="product-rating"
-                    aria-label={`${product.average_rating} out of 5 stars, ${product.review_count} reviews`}
-                  >
-                    <span className="rating-stars" aria-hidden="true">
-                      ★
-                    </span>{" "}
-                    {product.average_rating} <span>({product.review_count})</span>
-                  </p>
-                )}
+                <CardRating rating={Number(product.average_rating)} count={product.review_count || 0} />
                 {product.type === "variable" && !!product.variations?.length && (
                   <Link className="product-more-options" href={href}>
                     {product.variations.length}{" "}

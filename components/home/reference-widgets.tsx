@@ -1,4 +1,6 @@
 "use client";
+import { FavoriteButton } from "@/components/catalog/favorites";
+import { CardRating } from "@/components/catalog/card-rating";
 import Link from "next/link";
 import { CarouselHint } from "@/components/site/carousel-hint";
 import { useDragScroll } from "./use-drag-scroll";
@@ -8,7 +10,6 @@ import {
   ChevronRight,
   Pause,
   Play,
-  Star,
 } from "lucide-react";
 
 export type HomeProduct = {
@@ -32,7 +33,8 @@ export type HomeProduct = {
 export function HomeCard({ product }: { product: HomeProduct }) {
   return (
     <article className="rh-product" data-product-id={product.id}>
-      <Link
+      <FavoriteButton product={product} />
+            <Link
         className="rh-product-photo"
         href={product.href}
       >
@@ -63,15 +65,7 @@ export function HomeCard({ product }: { product: HomeProduct }) {
             </span>
           )}
         </div>
-        {product.reviews > 0 && (
-          <div
-            className="rh-rating"
-            aria-label={`${product.rating} out of 5, ${product.reviews} reviews`}
-          >
-            <Star size={15} aria-hidden />
-            {product.rating.toFixed(1)} <span>({product.reviews})</span>
-          </div>
-        )}
+        <CardRating rating={product.rating} count={product.reviews} />
         <div className="rh-product-purchase">
           <p className="rh-product-price">
             {product.price}
