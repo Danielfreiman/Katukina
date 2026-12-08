@@ -456,7 +456,7 @@ export default async function Home() {
           </Link>
         ))}
       </div>
-      <div className="mh-wrap">
+      <div className="mh-wrap" id="featured-products">
         <HomeRail
           title="Featured products"
           href="/shop"

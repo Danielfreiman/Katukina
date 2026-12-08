@@ -336,6 +336,11 @@ html .product-grid-v2 .product-card:focus-within :is(.product-card-action, .purc
     border-color: var(--green);
     color: var(--ink);
   }
+  .rh-product:hover,
+  .product-grid-v2 .product-card:hover {
+    outline: 1px solid var(--leaf);
+    outline-offset: -1px;
+  }
   .modern-home .mh-small-product:hover > div,
   .modern-home .rh-product:hover .rh-product-photo,
   html .product-grid-v2 .product-card:hover .product-photo {

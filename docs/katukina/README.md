@@ -511,3 +511,5 @@ Em paralelo, resolver propriedade do estoque, empresas por canal e regras comerc
 **08/12/2026 · Rodapé.** A vitrine exibe as cinco bandeiras e a assinatura Worldpay conforme a referência do responsável, com cópias locais dos GIFs fornecidos pelo widget Worldpay do site Katukina. Mudança visual; a integração do gateway real segue pendente.
 
 **08/12/2026 · Aviso de idade na ficha de produto.** Texto fornecido pelo responsável abaixo da compra em Raw Tabaco, Tabaco Powders, Rapé e nos sucos e kits identificados. Exceções sem tabaco documentadas no catálogo oficial: [Apurina Awiry](https://katukina.com/item/apurina-awiry), [Apurina Purus](https://katukina.com/item/apurina-purus) e [Apurina Verde](https://katukina.com/item/apurina-verde). Novas misturas sem tabaco, kits e sucos exigem revisão da classificação.
+
+**Cards de produto · 08/12/2026.** Os cards da home e das grades de produtos compartilham o contorno interno verde-folha de 1 px ao passar o mouse.
