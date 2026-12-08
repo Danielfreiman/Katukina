@@ -324,7 +324,7 @@ html .product-grid-v2 .product-photo img,
 .modern-home .mh-small-product:focus-visible > div,
 .modern-home .rh-product:focus-within .rh-product-photo,
 html .product-grid-v2 .product-card:focus-within .product-photo {
-  background: var(--support-soft);
+  background: var(--white);
 }
 .modern-home .rh-product:focus-within .rh-product-cta,
 html .product-grid-v2 .product-card:focus-within :is(.product-card-action, .purchase-actions .button:enabled) {
@@ -344,7 +344,7 @@ html .product-grid-v2 .product-card:focus-within :is(.product-card-action, .purc
   .modern-home .mh-small-product:hover > div,
   .modern-home .rh-product:hover .rh-product-photo,
   html .product-grid-v2 .product-card:hover .product-photo {
-    background: var(--support-soft);
+    background: var(--white);
   }
   .modern-home .rh-product:hover .rh-product-cta,
   html .product-grid-v2 .product-card:hover :is(.product-card-action, .purchase-actions .button:enabled) {

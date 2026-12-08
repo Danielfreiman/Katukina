@@ -588,10 +588,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
 }
-.rh-product:focus-within .rh-product-photo {
-  outline: 2px solid var(--green);
-  outline-offset: -2px;
-}
 .rh-arrow {
   position: absolute;
   z-index: 2;
