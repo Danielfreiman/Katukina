@@ -17,6 +17,14 @@ import { SubscriptionForm } from "@/components/commerce/subscription";
 import { describeOptions } from "@/lib/commerce/option-display";
 import { TypeWeightOptions } from "./type-weight-options";
 
+const tobaccoCategories = new Set(["raw-tabaco", "tabaco-powders", "rape"]);
+const tobaccoPreparations = new Set([
+  "gift-sets-rape", "rape-wooden-box-set", "suco-de-solaris", "suco-de-rustica",
+  "suco-de-nirvana", "suco-de-muna", "suco-de-menta", "suco-de-forca",
+  "suco-de-clarity", "suco-de-amazonian",
+]);
+const tobaccoFreeBlends = new Set(["apurina-awiry", "apurina-purus", "apurina-verde"]);
+
 export function ProductPurchase({
   product,
   variations,
@@ -343,6 +351,13 @@ export function ProductPurchase({
           />
         ) : (
           <p>This product is not available to purchase online.</p>
+        )}
+        {!tobaccoFreeBlends.has(product.slug) &&
+          (tobaccoPreparations.has(product.slug) ||
+            product.categories.some(category => tobaccoCategories.has(category.slug))) && (
+          <p className="pdp-age-notice">
+            IT IS ILLEGAL TO SELL TABACO PRODUCTS TO ANYONE UNDER THE AGE OF 18.
+          </p>
         )}
         {item && !item.is_in_stock && <SubscriptionForm productId={item.id} />}
         <p className="purchase-delivery">
