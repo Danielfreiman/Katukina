@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
@@ -30,6 +31,7 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   const matches = stories.filter(s => normalize([s.title, s.category, s.excerpt].join(" ")).includes(term));
   return <div className="shell journal-shell">
     <header className="journal-intro">
+      <Image className="journal-symbol" src="/images/brand/katukina-tree.svg" alt="" width={132} height={72} />
       <h1>The Katukina Journal</h1>
       <p>Stories about botanicals, traditional tools and the communities behind them.</p>
       <label className="journal-search"><Search size={18} aria-hidden="true" />
