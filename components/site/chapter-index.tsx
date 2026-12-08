@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, List } from "lucide-react";
 import styles from "./reading-page.module.css";
 
@@ -8,6 +8,17 @@ type Chapter = { id: string; title: string };
 
 export function ChapterIndex({ chapters }: { chapters: Chapter[] }) {
   const [current, setCurrent] = useState<string>();
+
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const index = nav.current;
+    const link = index?.querySelector<HTMLElement>('a[aria-current="location"]');
+    if (!index || !link || !link.getClientRects().length) return;
+    const bounds = index.getBoundingClientRect();
+    const active = link.getBoundingClientRect();
+    if (active.bottom > bounds.bottom) index.scrollTop += active.bottom - bounds.bottom;
+    else if (active.top < bounds.top) index.scrollTop -= bounds.top - active.top;
+  }, [current]);
 
   useEffect(() => {
     const headings = chapters.map(({ id }) => document.getElementById(id));
@@ -72,7 +83,7 @@ export function ChapterIndex({ chapters }: { chapters: Chapter[] }) {
   );
 
   return (
-    <nav className={styles.index} aria-label="On this page">
+    <nav ref={nav} className={styles.index} aria-label="On this page">
       <div className={styles.desktopIndex}>
         <p className={styles.indexTitle}>
           <List aria-hidden="true" size={18} />
@@ -83,7 +94,7 @@ export function ChapterIndex({ chapters }: { chapters: Chapter[] }) {
       <details className={styles.mobileIndex}>
         <summary className={styles.indexTitle}>
           <List aria-hidden="true" size={18} />
-          On this page
+          <span className={styles.currentLabel}>{chapters.find(chapter => chapter.id === current)?.title || "On this page"}</span>
           <ChevronDown
             className={styles.chevron}
             aria-hidden="true"

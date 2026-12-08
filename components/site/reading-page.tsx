@@ -7,7 +7,9 @@ export type ReadingChapter = { id: string; title: string; content: ReactNode };
 type Props = {
   title: string;
   chapters: ReadingChapter[];
+  journal?: boolean;
   meta?: ReactNode;
+  afterArticle?: ReactNode;
   breadcrumb?: ReactNode;
   children?: ReactNode;
 };
@@ -15,15 +17,17 @@ type Props = {
 export function ReadingPage({
   title,
   chapters,
+  journal,
   meta,
   breadcrumb,
+  afterArticle,
   children,
 }: Props) {
   const indexed = chapters.length > 1;
   return (
     <main
       id="content"
-      className={`shell ${styles.page} ${indexed ? "" : styles.single}`}
+      className={`shell ${styles.page} ${journal ? styles.journal : ""} ${indexed ? "" : styles.single}`}
     >
       {breadcrumb}
       <header className={styles.masthead}>
@@ -48,6 +52,7 @@ export function ReadingPage({
           ))}
         </article>
       </div>
+      {afterArticle}
     </main>
   );
 }

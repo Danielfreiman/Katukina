@@ -27,15 +27,41 @@ const textElements = new Set([
   "sup",
   "sub",
   "del",
+  "figure",
   "figcaption",
 ]);
 
-// Only recreate local text elements. WordPress attributes and embeds never reach the page.
+function readingImage(node: DefaultTreeAdapterTypes.Element) {
+  const src = node.attrs.find(attr => attr.name === "src")?.value;
+  if (src?.startsWith("https://katukina.com/upload/images/") || src?.startsWith("/images/")) return src;
+}
+
+export function firstReadingImage(html: string) {
+  function find(nodes: Node[]): string | undefined {
+    for (const node of nodes) {
+      if (!("tagName" in node) || ignored.has(node.tagName)) continue;
+      const src = node.tagName === "img" ? readingImage(node) : find(node.childNodes);
+      if (src) return src;
+    }
+  }
+  return find(parseFragment(html).childNodes);
+}
+
 function renderText(node: Node, key: number): ReactNode {
   if ("value" in node) return node.value;
   if (!("tagName" in node) || ignored.has(node.tagName)) return null;
   if (node.tagName === "br") return <br key={key} />;
   const children = node.childNodes.map(renderText);
+  if (node.tagName === "img") {
+    const src = readingImage(node);
+    if (!src) return null;
+    const alt = node.attrs.find(attr => attr.name === "alt")?.value ?? "";
+    return <img key={key} src={src} alt={alt} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} />;
+  }
+  if (node.tagName === "a") {
+    const href = node.attrs.find(attr => attr.name === "href")?.value;
+    if (href && /^(?:https?:\/\/|\/(?![\/\\]))/i.test(href)) return <a key={key} href={href}>{children}</a>;
+  }
   const tag = textElements.has(node.tagName) ? node.tagName : Fragment;
   return createElement(tag, { key }, children);
 }
@@ -56,11 +82,49 @@ function* blocks(nodes: Node[]): Generator<Node> {
   }
 }
 
-export function readingContent(html: string) {
+const pataxoHeadings = new Set([
+  "Cultural and Spiritual Identity", "Land and Environmental Stewardship",
+  "Use of Medicinal Plants and Sacred Practices", "Challenges and Cultural Revival", "Conclusion",
+]);
+
+// These legacy product links were verified to redirect to the old storefront home.
+const unavailableProducts = new Set(["1584", "1743", "1862", "1733", "1696", "1749", "1917", "1873", "1915", "1854"]);
+
+export function readingContent(html: string, postSlug?: string, products?: Map<string, string>) {
   const nodes = Array.from(blocks(parseFragment(html).childNodes));
+  if (postSlug) {
+    function resolveLinks(nodes: Node[]) {
+      for (const node of nodes) {
+        if (!("tagName" in node) || ignored.has(node.tagName)) continue;
+        const href = node.tagName === "a" && node.attrs.find(attr => attr.name === "href");
+        const sku = href && /^https:\/\/katukina\.com\/i\/(\d+)\/?$/.exec(href.value)?.[1];
+        if (sku && href) {
+          const slug = products?.get(sku);
+          if (slug) href.value = `/products/${encodeURIComponent(slug)}`;
+          else if (unavailableProducts.has(sku)) node.attrs = node.attrs.filter(attr => attr !== href);
+        }
+        resolveLinks(node.childNodes);
+      }
+    }
+    resolveLinks(nodes);
+  }
   const headings = new Map<Node, { level: number; title: string }>();
+  const first = nodes.find(node => "tagName" in node);
+  let subtitle: string | undefined;
   for (const node of nodes) {
-    if (!("tagName" in node) || !/^h[1-6]$/.test(node.tagName)) continue;
+    if (!("tagName" in node)) continue;
+    if (postSlug && node.tagName === "p") {
+      const text = headingText(node).trim();
+      const parts = node.childNodes.filter(child => !("value" in child) || child.value.trim());
+      const bold = parts.length === 1 && "tagName" in parts[0] &&
+        ["b", "strong"].includes(parts[0].tagName) && parts[0].childNodes.every(child => "value" in child);
+      if (node === first && (bold || postSlug === "pataxo")) subtitle = text;
+      else if (text && (bold || (postSlug === "pataxo" && pataxoHeadings.has(text)))) {
+        headings.set(node, { level: 2, title: text });
+      }
+      continue;
+    }
+    if (!/^h[1-6]$/.test(node.tagName)) continue;
     const title = headingText(node).replace(/\s+/g, " ").trim();
     if (title) headings.set(node, { level: Number(node.tagName[1]), title });
   }
@@ -73,7 +137,25 @@ export function readingContent(html: string) {
   const introduction: ReactNode[] = [];
   let content = introduction;
 
+  const captions = new Set<Node>();
   nodes.forEach((node, index) => {
+    if ((subtitle && node === first) || captions.has(node)) return;
+    if (postSlug && "tagName" in node && node.tagName === "p") {
+      const photos = node.childNodes.filter(child => "tagName" in child && child.tagName === "img" && readingImage(child));
+      if (photos.length) {
+        const rest = node.childNodes.filter(child => !photos.includes(child));
+        const next = nodes.slice(index + 1).find(child => "tagName" in child);
+        let caption: ReactNode;
+        if (rest.some(child => headingText(child).trim())) caption = rest.map(renderText);
+        else if (next && "tagName" in next && next.tagName === "p" &&
+          /^(?:Fig\.|Image:|Kuntanawa gathering$)|Copyright:/i.test(headingText(next).trim())) {
+          captions.add(next);
+          caption = next.childNodes.map(renderText);
+        }
+        content.push(<figure key={index}>{photos.map(renderText)}{caption && <figcaption>{caption}</figcaption>}</figure>);
+        return;
+      }
+    }
     const heading = headings.get(node);
     if (!heading) {
       content.push(renderText(node, index));
@@ -102,5 +184,5 @@ export function readingContent(html: string) {
     content = [];
     chapters.push({ id, title: heading.title, content });
   });
-  return { introduction, chapters };
+  return { introduction, chapters, subtitle };
 }

@@ -228,3 +228,49 @@
     gap: 0;
   }
 }
+
+.journal.page:global(.shell) { max-width: 78rem; }
+.journal .masthead { display: block; border-color: var(--leaf); }
+.journal .masthead h1 { font-size: clamp(2.6rem, 4.2vw, 4rem); }
+.journal .masthead p {
+  max-width: 68ch;
+  margin-top: .75em;
+  font-size: clamp(1.125rem, 1.7vw, 1.45rem);
+  line-height: 1.45;
+}
+.journal .article { max-width: 76ch; }
+.journal .article figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 2em 0;
+}
+.journal .article figure img {
+  display: block;
+  width: auto;
+  max-height: 65vh;
+  border-radius: var(--radius-card);
+}
+.journal .article figcaption {
+  width: 100%;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.currentLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 761px) {
+  .journal .layout { grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .journal .index {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    background: var(--white);
+    max-height: calc(90dvh - var(--header-height));
+    overflow: auto;
+  }
+  .journal .mobileIndex summary { padding: 12px 4px; }
+  .journal .article h2 { scroll-margin-top: 3.5rem; }
+}

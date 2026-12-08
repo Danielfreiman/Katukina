@@ -1,5 +1,7 @@
 # Discovery Katukina
 
+**08/12/2026 ? Leitura do Journal.** As 15 mat?rias locais usam um ?ndice de se??es com indica??o durante a rolagem, legendas do pr?prio conte?do e links de produto resolvidos pelo SKU no WooCommerce. Quatro entradas de arquivo abrem as publica??es externas originais. Verifica??o em Chromium nas 15 rotas e confer?ncia da leitura de Kaxinawa em desktop e celular.
+
 **26/11/2026 · Espaço abaixo do cabeçalho da loja.** Em `/shop`, o espaço até a trilha “Home / Shop” varia de 16 a 32 px. A verificação em Chromium mediu 16 px na largura de 390 px e 32 px na de 1669 px.
 
 **26/11/2026 · Foto principal do produto.** A galeria usa a mesma borda cinza de 1 px e os mesmos cantos de 12 px do painel “Your selection”.
