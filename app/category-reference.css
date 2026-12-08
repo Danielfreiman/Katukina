@@ -13,6 +13,17 @@
 .category-reference .category-rail nav > a {
   scroll-snap-align: start;
 }
+@media (hover: hover) and (pointer: fine) {
+  .category-reference .category-rail nav {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+    cursor: grab;
+  }
+  .category-reference .category-rail nav[data-dragging] {
+    cursor: grabbing;
+  }
+}
 .category-reference .category-rail-arrow {
   position: absolute;
   z-index: 2;

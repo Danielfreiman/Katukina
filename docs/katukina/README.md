@@ -515,3 +515,5 @@ Em paralelo, resolver propriedade do estoque, empresas por canal e regras comerc
 **Cards de produto · 08/12/2026.** Os cards da home e das grades de produtos compartilham o contorno interno verde-folha de 1 px ao passar o mouse.
 
 **08/12/2026 · Botões dos cards.** Ao passar o mouse sobre um card de produto, o CTA recebe o grafismo da faixa de navegação sobre o verde-folha.
+
+**08/12/2026 · Carrossel de categorias.** Com mouse, a faixa acompanha 85% da distância arrastada e permite parar entre dois cartões. O toque mantém a rolagem nativa.

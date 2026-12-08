@@ -15,7 +15,7 @@ export function CategoryRail({
   className: string;
 }) {
   const track = useRef<HTMLElement>(null);
-  const dragScroll = useDragScroll();
+  const dragScroll = useDragScroll({ sensitivity: 0.85 });
   const [edges, setEdges] = useState({ start: true, end: true });
   const update = () => {
     const el = track.current;

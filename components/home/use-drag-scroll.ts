@@ -2,7 +2,7 @@
 
 import { useRef, type HTMLAttributes } from "react";
 
-export function useDragScroll(): HTMLAttributes<HTMLDivElement> {
+export function useDragScroll({ sensitivity = 1 } = {}): HTMLAttributes<HTMLDivElement> {
   const drag = useRef({ id: -1, x: 0, left: 0, moved: false });
   return {
     tabIndex: 0,
@@ -19,7 +19,7 @@ export function useDragScroll(): HTMLAttributes<HTMLDivElement> {
       state.moved = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       event.currentTarget.dataset.dragging = "true";
-      event.currentTarget.scrollLeft = state.left - delta;
+      event.currentTarget.scrollLeft = state.left - delta * sensitivity;
       event.preventDefault();
     },
     onPointerUp(event) {
