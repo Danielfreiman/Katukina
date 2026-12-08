@@ -225,6 +225,7 @@ html .commerce-page > h1 {
   }
 }
 html .product-grid-v2 .product-card {
+  position: relative;
   background: var(--warm-white);
   box-shadow: none;
 }
@@ -332,14 +333,19 @@ html .product-grid-v2 .product-card:focus-within :is(.product-card-action, .purc
   color: var(--on-color);
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.modern-home .mh-small-product, .modern-home .rh-product, html .product-grid-v2 .product-card):hover {
+  .modern-home .mh-small-product:hover {
     border-color: var(--green);
     color: var(--ink);
   }
-  .rh-product:hover,
-  .product-grid-v2 .product-card:hover {
-    outline: 1px solid var(--leaf);
-    outline-offset: -1px;
+  .rh-product:hover::after,
+  .product-grid-v2 .product-card:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 1px solid var(--leaf);
+    border-radius: inherit;
+    pointer-events: none;
   }
   .modern-home .mh-small-product:hover > div,
   .modern-home .rh-product:hover .rh-product-photo,
