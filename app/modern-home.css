@@ -674,7 +674,7 @@
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
-  background: url("/images/original-background.jpg") center / 400px auto;
+  background: url("/images/original-background.webp") center / 400px auto;
   filter: grayscale(1) invert(1);
   mix-blend-mode: multiply;
   opacity: 0.30;

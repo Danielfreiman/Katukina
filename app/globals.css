@@ -366,7 +366,7 @@ button.text-link {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url("/images/original-background.jpg") center / 600px auto repeat-x;
+  background: url("/images/original-background.webp") center / 600px auto repeat-x;
   filter: grayscale(1) invert(1);
   mix-blend-mode: multiply;
   opacity: 0.12;
@@ -600,7 +600,7 @@ button.text-link {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: url("/images/original-background.jpg") center/1100px auto repeat;
+  background: url("/images/original-background.webp") center/1100px auto repeat;
   filter: grayscale(1) invert(1);
   opacity: 0.15;
 }

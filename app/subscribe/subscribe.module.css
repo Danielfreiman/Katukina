@@ -60,7 +60,7 @@
   z-index: -1;
   pointer-events: none;
   background: var(--leaf);
-  mask: url("/images/original-background.jpg") center / 420px auto repeat luminance;
+  mask: url("/images/original-background.webp") center / 420px auto repeat luminance;
   opacity: .55;
 }
 .formColumn {

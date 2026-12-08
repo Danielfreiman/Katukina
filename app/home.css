@@ -549,7 +549,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/images/original-background.jpg") center / 480px;
+  background: url("/images/original-background.webp") center / 480px;
   filter: grayscale(1) brightness(4);
   mix-blend-mode: screen;
   opacity: 0.1;
@@ -566,7 +566,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/images/original-background.jpg") center / 1000px repeat;
+  background: url("/images/original-background.webp") center / 1000px repeat;
   filter: grayscale(1) brightness(4) invert(1);
   mix-blend-mode: multiply;
   opacity: 0.13;

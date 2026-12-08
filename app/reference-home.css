@@ -502,7 +502,7 @@
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  background: url("/images/original-background.jpg") center / 360px auto repeat;
+  background: url("/images/original-background.webp") center / 360px auto repeat;
   filter: grayscale(1) invert(1);
   mix-blend-mode: multiply;
   opacity: 0.12;
