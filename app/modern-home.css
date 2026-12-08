@@ -656,7 +656,7 @@
 .mh-category-card {
   position: relative;
   isolation: isolate;
-  background: var(--urucum);
+  background: var(--leaf);
   color: var(--warm-white);
   border-radius: inherit;
   padding: 28px 12px;
@@ -723,7 +723,7 @@
   margin-top: 4px;
 }
 .mh-category-grid > a:hover .mh-category-card {
-  background: var(--primary-hover);
+  background: var(--support-hover);
   box-shadow: 0 6px 12px rgb(41 44 39 / 22%);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -732,7 +732,7 @@
   }
 }
 .mh-category-grid > a:focus-visible {
-  outline: 2px solid var(--urucum);
+  outline: 2px solid var(--leaf);
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
