@@ -189,7 +189,7 @@
   gap: 8px;
   padding: 12px 8px;
   color: var(--on-color);
-  background: var(--urucum);
+  background: var(--leaf);
   border-radius: var(--radius-card);
   text-align: center;
   font-size: var(--text-ui);
@@ -200,7 +200,7 @@
   text-decoration: none;
 }
 .category-reference .category-discovery > a:is(:hover, :focus-visible) {
-  background: var(--primary-hover);
+  background: var(--support-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
