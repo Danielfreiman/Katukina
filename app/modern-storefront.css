@@ -348,7 +348,7 @@ html .product-grid-v2 .product-card:focus-within :is(.product-card-action, .purc
   }
   .modern-home .rh-product:hover .rh-product-cta,
   html .product-grid-v2 .product-card:hover :is(.product-card-action, .purchase-actions .button:enabled) {
-    background: var(--green);
+    background: var(--leaf) url("/images/home/category-band/category-band-overlay.webp") center / 1100px auto no-repeat;
     color: var(--on-color);
   }
 }
