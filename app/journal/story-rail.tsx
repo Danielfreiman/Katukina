@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -23,7 +23,7 @@ export function StoryRail({ children }: { children: ReactNode }) {
     if (card) track.scrollBy({ left: direction * (card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap)), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   return <>
-    <header className="story-heading"><h1>Latest News &amp; Blog</h1><span className="story-rule" />
+    <header className="story-heading"><h1>From the Katukina Journal</h1><span className="story-rule" />
       <button aria-controls="stories" aria-label="Previous stories" disabled={edges.first} onClick={() => move(-1)}><ChevronLeft size={18}/></button>
       <button aria-controls="stories" aria-label="Next stories" disabled={edges.last} onClick={() => move(1)}><ChevronRight size={18}/></button>
     </header>

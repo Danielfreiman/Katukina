@@ -57,6 +57,20 @@ export function SiteFooter() {
           <span>© {new Date().getFullYear()} Katukina</span>
           <CookieSettingsButton id="footer-cookie-settings" />
         </div>
+        <div className="footer-payments">
+          <div className="footer-card-brands">
+            {[
+              ["AMEX", "American Express"],
+              ["ECMC", "Mastercard"],
+              ["JCB", "JCB"],
+              ["MAESTRO", "Maestro"],
+              ["VISA_DELTA", "Visa Debit"],
+            ].map(([file, brand]) => (
+              <img key={file} src={`/images/payments/${file}.gif`} alt={brand} />
+            ))}
+          </div>
+          <img src="/images/payments/worldpay.gif" alt="Payments powered by Worldpay" width={139} height={33} />
+        </div>
         <a href="#content">Back to the top</a>
       </div>
     </footer>
