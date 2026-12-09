@@ -182,6 +182,8 @@
   margin-block: 20px 24px;
 }
 .category-reference .category-discovery > a {
+  position: relative;
+  isolation: isolate;
   flex: 0 0 clamp(104px, 9vw, 132px);
   display: flex;
   flex-direction: column;
@@ -261,6 +263,7 @@
   background: var(--leaf);
   color: var(--on-color);
 }
+.category-reference .category-discovery > a::before,
 .category-subscribe::before {
   content: "";
   position: absolute;
@@ -269,6 +272,19 @@
   border-radius: inherit;
   background: url("/images/home/category-band/category-band-overlay.webp") center / cover no-repeat;
   opacity: var(--green-pattern-opacity);
+  pointer-events: none;
+}
+.category-reference .category-discovery > a::before {
+  background-size: 1200px auto;
+  filter: contrast(1.6);
+  opacity: 1;
+}
+.category-reference .category-discovery > a::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: calc(var(--radius-card) - 4px);
   pointer-events: none;
 }
 .category-reference .category-subscribe h2 {

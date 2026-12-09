@@ -1,5 +1,7 @@
 # Discovery Katukina
 
+**09/12/2026 · Carrossel de coleções.** Os cartões verdes abaixo do banner da categoria usam o grafismo da navegação no fundo, atrás da miniatura circular e do nome.
+
 **09/12/2026 · Créditos das fotografias do Journal.** Na leitura, a legenda e a atribuição aparecem como texto abaixo da foto, com os links de crédito. Nos cartões de capa, ficam no controle “Photo credit”.
 
 **09/12/2026 · Foto compartilhada das nove matérias sem foto própria.** Para Arara, Fulni-ô, Katukina, Kulina, Matsés, Pataxó, Puyanawa, Shanenawa e Shawãdawa, colocar `<slug>-materia.webp` em `public/images/home/journal/`. O cartão e o corpo usam esse arquivo assim que estiver disponível. Tamanho de entrega recomendado: 1500 × 1000 px.
