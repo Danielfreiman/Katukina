@@ -85,7 +85,7 @@ function main() {
     writeFileSync(accessFile, JSON.stringify(access, null, 2) + "\n", { flag: "wx", mode: 0o600 });
     console.log("Created wordpress/.local-access.json using the public local-test example. Rotate these test credentials before publishing.");
   }
-  for (const file of ["setup-local.php", "import-catalog-samples.php", "setup-operations-local.php", "verify-local.php", "verify-headless.php"]) {
+  for (const file of ["setup-local.php", "seed-about.php", "import-catalog-samples.php", "setup-operations-local.php", "verify-local.php", "verify-headless.php"]) {
     console.log(`Running ${file}…`);
     const output = runWp(runtime, ["eval-file", toolsDirectory + file]);
     if (output.trim()) console.log(output.trim());
