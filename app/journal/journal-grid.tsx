@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { fulniPhoto, FulniPhotoCredit } from "./photo-credit";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
@@ -11,7 +12,6 @@ type Story = {
   excerpt: string;
   href: string;
   image?: string;
-  date?: string;
 };
 
 const pageSize = 6;
@@ -40,13 +40,14 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
     </header>
     <div role="status" className="journal-status">{term && `${matches.length} ${matches.length === 1 ? "article" : "articles"} found`}</div>
     <div className="journal-stories" id="journal-stories">
-      {matches.slice(0, limit).map(story => <Link href={story.href} key={story.href} className="story-card">
+      {matches.slice(0, limit).map(story => <article key={story.href} className="story-card">
         {story.image && <img className="story-cover" src={story.image} alt="" />}
+        {story.image === fulniPhoto && <div className="story-credit"><FulniPhotoCredit /></div>}
         <span className="story-tag">{story.category}</span>
-        <h2>{story.title}<ArrowUpRight size={20} aria-hidden="true" /></h2>
+        <h2><Link className="story-link" href={story.href}>{story.title}</Link><ArrowUpRight size={20} aria-hidden="true" /></h2>
         <p>{story.excerpt}</p>
-        <footer>{story.date ? <time dateTime={story.date}>{story.date.slice(0, 10).split("-").reverse().join(".")}</time> : "Read original article"}</footer>
-      </Link>)}
+        <footer>Read article</footer>
+      </article>)}
     </div>
     {limit < matches.length && (
       <button type="button" className="journal-more" aria-controls="journal-stories"

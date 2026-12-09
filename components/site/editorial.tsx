@@ -1,10 +1,13 @@
+import { archiveStories } from "@/app/journal/archive";
+import { sharedJournalPhoto } from "@/app/journal/shared-photo";
+import { fulniPhoto, FulniPhotoCredit } from "@/app/journal/photo-credit";
 import { JournalNavigation } from "@/app/journal/journal-navigation";
 import { notFound } from "next/navigation";
 import { wordpressGet } from "@/lib/wordpress/client";
 import { getEditorial } from "@/lib/wordpress/content";
 import { plainText } from "@/lib/wordpress/text";
 import Link from "next/link";
-import { readingContent } from "@/lib/wordpress/reading-content";
+import { firstReadingImage, readingContent } from "@/lib/wordpress/reading-content";
 import { ReadingPage } from "./reading-page";
 export async function EditorialPage({
   type,
@@ -27,7 +30,11 @@ export async function EditorialPage({
     }).catch(() => ({ data: [] }));
     for (const product of data) products.set(product.sku, product.slug);
   }
-  const { introduction, chapters, subtitle } = readingContent(article.content.rendered, type === "posts" ? slug : undefined, products);
+  const cover = type === "posts" && !firstReadingImage(article.content.rendered)
+    ? sharedJournalPhoto(slug) || article._embedded?.["wp:featuredmedia"]?.[0]?.source_url || archiveStories.find(story => story.href === `/journal/${slug}`)?.image || "/images/forest.jpg"
+    : undefined;
+  const coverFigure = cover && <figure key="cover"><img src={cover} alt={cover === fulniPhoto ? "Grupo Walê Fulni-ô" : ""} />{cover === fulniPhoto && <figcaption><FulniPhotoCredit /></figcaption>}{cover === "/images/forest.jpg" && <figcaption>Illustrative forest photograph.</figcaption>}</figure>;
+  const { introduction, chapters, subtitle } = readingContent(article.content.rendered, type === "posts" ? slug : undefined, products, coverFigure);
   return (
     <ReadingPage
       afterArticle={type === "posts" && <JournalNavigation slug={slug} />}

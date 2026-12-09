@@ -3,13 +3,13 @@ import { wordpressGet } from "@/lib/wordpress/client";
 import type { Editorial } from "@/lib/wordpress/content";
 import { plainText } from "@/lib/wordpress/text";
 import { archiveStories, exampleSlugs } from "./archive";
+import { sharedJournalPhoto } from "./shared-photo";
 type Story = Editorial & {
-  date: string;
   _embedded?: { "wp:term"?: { taxonomy: string; name: string }[][] };
 };
 export async function getJournalStories() {
   const { data } = await wordpressGet<Story[]>("/wp-json/wp/v2/posts", {
-    status: "publish", per_page: 100, orderby: "id", order: "desc", _embed: "wp:term",
+    status: "publish", per_page: 100, orderby: "id", order: "desc", _embed: "wp:term,wp:featuredmedia",
   });
   const posts = data.filter(story => !exampleSlugs.has(story.slug)).map(story => {
     const category = story._embedded?.["wp:term"]?.flat().find(term => term.taxonomy === "category");
@@ -18,9 +18,8 @@ export async function getJournalStories() {
       category: plainText(category?.name || "Journal"),
       excerpt: plainText(story.excerpt.rendered),
       href: `/journal/${story.slug}`,
-      image: firstReadingImage(story.content.rendered),
-      date: story.date,
+      image: sharedJournalPhoto(story.slug) || story._embedded?.["wp:featuredmedia"]?.[0]?.source_url || firstReadingImage(story.content.rendered) || "/images/forest.jpg",
     };
   });
-  return [...archiveStories, ...posts].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
+  return [...archiveStories.filter(archive => !posts.some(post => post.href === archive.href)), ...posts];
 }

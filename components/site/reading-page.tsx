@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Info } from "lucide-react";
 import { ChapterIndex } from "./chapter-index";
 import styles from "./reading-page.module.css";
 
@@ -45,6 +46,7 @@ export function ReadingPage({
           {chapters.map(({ id, title, content }) => (
             <section key={id} aria-labelledby={id}>
               <h2 id={id} tabIndex={-1}>
+                {id.includes("disclaimer") && <Info className={styles.noticeIcon} aria-hidden="true" />}
                 {title}
               </h2>
               {content}

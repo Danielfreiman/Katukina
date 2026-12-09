@@ -49,6 +49,7 @@
   gap: clamp(16px, 2vw, 30px);
 }
 .story-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: clamp(16px, 1.6vw, 24px);
@@ -59,6 +60,9 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.story-link::after { content: ""; position: absolute; inset: 0; }
+.story-credit { margin-bottom: 12px; color: var(--muted); }
+.story-credit a { position: relative; z-index: 1; text-decoration: underline; }
 .story-cover { width: 100%; aspect-ratio: 1.5; object-fit: cover; margin-bottom: 22px; }
 .story-tag { color: var(--leaf); font-size: .875rem; font-weight: 600; }
 .story-card h2 { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.25; }

@@ -1,3 +1,4 @@
+import journalPhotos from "./journal-photos.json";
 import { createElement, Fragment, type ReactNode } from "react";
 import { parseFragment, type DefaultTreeAdapterTypes } from "parse5";
 import type { ReadingChapter } from "@/components/site/reading-page";
@@ -33,6 +34,9 @@ const textElements = new Set([
 
 function readingImage(node: DefaultTreeAdapterTypes.Element) {
   const src = node.attrs.find(attr => attr.name === "src")?.value;
+  // The original Caboclo illustration is unavailable from the archive (HTTP 403).
+  if (src === "https://katukina.com/upload/images/ChatGPT%20Image%208%20okt%202025%2C%2013_09_23%281%29.jpg") return;
+  if (src && Object.hasOwn(journalPhotos, src)) return journalPhotos[src as keyof typeof journalPhotos];
   if (src?.startsWith("https://katukina.com/upload/images/") || src?.startsWith("/images/")) return src;
 }
 
@@ -90,7 +94,7 @@ const pataxoHeadings = new Set([
 // These legacy product links were verified to redirect to the old storefront home.
 const unavailableProducts = new Set(["1584", "1743", "1862", "1733", "1696", "1749", "1917", "1873", "1915", "1854"]);
 
-export function readingContent(html: string, postSlug?: string, products?: Map<string, string>) {
+export function readingContent(html: string, postSlug?: string, products?: Map<string, string>, cover?: ReactNode) {
   const nodes = Array.from(blocks(parseFragment(html).childNodes));
   if (postSlug) {
     function resolveLinks(nodes: Node[]) {
@@ -138,27 +142,47 @@ export function readingContent(html: string, postSlug?: string, products?: Map<s
   let content = introduction;
 
   const captions = new Set<Node>();
+  const figures: ReactNode[] = cover ? [cover] : [];
+  const paragraphs: { group: ReactNode[]; after: number }[] = [];
+  let editorialSection = true;
   nodes.forEach((node, index) => {
     if ((subtitle && node === first) || captions.has(node)) return;
+    if (postSlug && "tagName" in node && node.tagName === "figure") {
+      figures.push(<Fragment key={`figure-${index}`}>{renderText(node, index)}</Fragment>);
+      return;
+    }
     if (postSlug && "tagName" in node && node.tagName === "p") {
       const photos = node.childNodes.filter(child => "tagName" in child && child.tagName === "img" && readingImage(child));
       if (photos.length) {
         const rest = node.childNodes.filter(child => !photos.includes(child));
         const next = nodes.slice(index + 1).find(child => "tagName" in child);
         let caption: ReactNode;
-        if (rest.some(child => headingText(child).trim())) caption = rest.map(renderText);
+        const accompanyingText = rest.map(headingText).join("").trim();
+        const firstPhoto = node.childNodes.indexOf(photos[0]);
+        const beforePhoto = node.childNodes.slice(0, firstPhoto);
+        if (beforePhoto.some(child => headingText(child).trim()) && !/^(?:Fig\.|Image:|Copyright:)/i.test(accompanyingText)) {
+          // Keep prose that introduces a photograph in its original chapter.
+          content.push(<p key={`text-${index}`}>{beforePhoto.map(renderText)}</p>);
+          const following = node.childNodes.slice(firstPhoto + 1).filter(child => !photos.includes(child));
+          content.push(<figure key={index}>{photos.map(renderText)}{following.some(child => headingText(child).trim()) && <figcaption>{following.map(renderText)}</figcaption>}</figure>);
+          return;
+        }
+        if (accompanyingText) caption = rest.map(renderText);
         else if (next && "tagName" in next && next.tagName === "p" &&
           /^(?:Fig\.|Image:|Kuntanawa gathering$)|Copyright:/i.test(headingText(next).trim())) {
           captions.add(next);
           caption = next.childNodes.map(renderText);
         }
-        content.push(<figure key={index}>{photos.map(renderText)}{caption && <figcaption>{caption}</figcaption>}</figure>);
+        figures.push(<figure key={`photo-${index}`}>{photos.map(renderText)}{caption && <figcaption>{caption}</figcaption>}</figure>);
         return;
       }
     }
     const heading = headings.get(node);
     if (!heading) {
       content.push(renderText(node, index));
+      if (postSlug && editorialSection && "tagName" in node && node.tagName === "p" && headingText(node).trim()) {
+        paragraphs.push({ group: content, after: content.length });
+      }
       return;
     }
     if (heading.level > chapterLevel) {
@@ -182,7 +206,15 @@ export function readingContent(html: string, postSlug?: string, products?: Map<s
     for (let suffix = 2; used.has(id); suffix++) id = `${base}-${suffix}`;
     used.add(id);
     content = [];
+    editorialSection = !/disclaimer|copyright|references|bibliography/i.test(heading.title);
     chapters.push({ id, title: heading.title, content });
   });
+  // Space unanchored photos through the prose, leaving text after the last one.
+  for (let i = figures.length - 1; i >= 0; i--) {
+    const position = Math.max(0, Math.round((i + 1) * paragraphs.length / (figures.length + 1)) - 1);
+    const target = paragraphs[position];
+    if (target) target.group.splice(target.after, 0, figures[i]);
+    else introduction.unshift(figures[i]);
+  }
   return { introduction, chapters, subtitle };
 }

@@ -1,5 +1,15 @@
 # Discovery Katukina
 
+**09/12/2026 · Foto compartilhada das nove matérias sem foto própria.** Para Arara, Fulni-ô, Katukina, Kulina, Matsés, Pataxó, Puyanawa, Shanenawa e Shawãdawa, colocar `<slug>-materia.webp` em `public/images/home/journal/`. O cartão e o corpo usam esse arquivo assim que estiver disponível. Tamanho de entrega recomendado: 1500 × 1000 px.
+
+**09/12/2026 · Fotos durante a leitura do Journal.** Uma foto avulsa ou ilustrativa aparece perto do meio do texto. Quando há várias, a vitrine as distribui entre os parágrafos na ordem original, mantendo as legendas junto das imagens. Fotos introduzidas pelo texto no mesmo parágrafo acompanham esse trecho. Avisos, referências e copyright ficam fora da distribuição.
+
+**09/12/2026 · Cartões do Journal.** Todos exibem “Read article” no rodapé, inclusive os de matérias com data de publicação no WordPress.
+
+**09/12/2026 · Avisos editoriais.** As seções Disclaimer nas páginas de leitura têm ícone de informação, fundo verde-claro, contorno suave e o raio padrão dos cartões. O espaçamento interno acompanha a largura da tela.
+
+**09/12/2026 · Journal local.** Os quatro cartões de arquivo agora abrem a leitura integral em `/journal/`. Os textos foram recuperados do corpo editorial das páginas oficiais [Kuripe & Tepi](https://katukina.com/doc/applicators), [Palo Santo](https://katukina.com/doc/palosanto), [Dragon’s Blood](https://katukina.com/doc/dragonsblood) e [Rose of Jericho](https://katukina.com/doc/jericho-rose). As publicações do WordPress têm prioridade quando o slug coincide. Das 15 matérias importadas publicadas, nove vieram sem imagem no corpo e nenhuma tinha imagem destacada. A vitrine usa a imagem destacada ou uma foto do conteúdo quando disponível. Para as nove sem foto, usa a imagem de floresta de “Our roots”, com legenda ilustrativa na leitura. As fotos recuperadas estão no projeto. Uma ilustração interna de Caboclo retornou HTTP 403 na origem e foi omitida na leitura local.
+
 **08/12/2026 · CONFIRMADO pelo responsável.** Os cartões do carrossel de categorias abaixo do banner também usam verde-folha.
 
 **08/12/2026 · CONFIRMADO pelo responsável.** Os cartões de “Shop by category” na home usam verde-folha, com verde mais escuro ao passar o mouse e contorno verde no foco por teclado.

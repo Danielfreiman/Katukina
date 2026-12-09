@@ -134,6 +134,23 @@
 .article section > * + * {
   margin-top: 1em;
 }
+.article section[aria-labelledby*="disclaimer"] {
+  background: #eef4e8;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #d4e1ca;
+  border-radius: var(--radius-card);
+}
+.article section[aria-labelledby*="disclaimer"] > h2 {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+}
+.noticeIcon {
+  flex-shrink: 0;
+  width: .9em;
+  height: .9em;
+  color: var(--green);
+}
 .article h2 {
   margin: 0;
   font-size: clamp(var(--text-card-title), 2.3vw, var(--text-heading));
