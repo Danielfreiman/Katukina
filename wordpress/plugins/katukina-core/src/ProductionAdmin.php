@@ -10,6 +10,9 @@ final class ProductionAdmin {
         self::authorize(); global $wpdb;
         echo '<div class="wrap"><h1>Production</h1><p>Plan the material and packaging to consume. Reserve it before completing production. Completion records all inputs, finished lots, losses and costs together.</p>';
         echo '<p><a class="page-title-action" href="' . esc_url( self::url() . '&new=1' ) . '">Plan production</a> <a href="' . esc_url( admin_url( 'edit.php?post_type=product&page=katukina-lots&operation=production' ) ) . '">Previous repacking runs</a></p>';
+        if ( empty( $_GET['job_id'] ) ) {
+            self::conversion_form();
+        }
         if ( isset( $_GET['new'] ) ) { self::editor(); }
         elseif ( ! empty( $_GET['job_id'] ) ) {
             try { $job = Production::get( absint( $_GET['job_id'] ) ); } catch ( DomainError $error ) { wp_die( esc_html( $error->getMessage() ) ); }
@@ -37,6 +40,16 @@ final class ProductionAdmin {
     private static function form_start(): void {
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="katukina_production"><input type="hidden" name="key" value="' . esc_attr( wp_generate_uuid4() ) . '">'; wp_nonce_field( 'katukina_production' );
     }
+    private static function conversion_form(): void {
+        wp_enqueue_script( 'wc-enhanced-select' );
+        echo '<h2>Convert product stock</h2><p>Select the source and destination products and their quantities. This updates their WooCommerce stock immediately.</p>';
+        self::form_start();
+        foreach ( array( 'source' => 'Consume', 'destination' => 'Produce' ) as $field => $label ) {
+            echo '<p><label>' . esc_html( $label ) . ' product or variation <select class="wc-product-search" style="min-width:280px" name="' . esc_attr( $field ) . '" data-action="woocommerce_json_search_products_and_variations" data-placeholder="Search by name or SKU" required></select></label> ';
+            echo '<label>Quantity <input type="number" min="1" step="1" name="' . esc_attr( $field ) . '_quantity" required></label></p>';
+        }
+        echo '<button class="button button-primary" name="operation" value="convert-stock">Convert stock</button></form>';
+    }
     private static function editor(): void {
         global $wpdb; self::form_start();
         echo '<h2>Inputs</h2><p>Enter quantities in each lot’s base unit (g, ml or units). Include packaging when tracked. Unused rows are ignored.</p><table class="widefat"><tr><th>Lot</th><th>Quantity to consume</th><th>Use</th></tr>';
@@ -59,6 +72,13 @@ final class ProductionAdmin {
         self::authorize(); check_admin_referer( 'katukina_production' ); $id = 0;
         try {
             $action = sanitize_key( $_POST['operation'] ?? '' );
+            if ( 'convert-stock' === $action ) {
+                $input = wp_unslash( array_intersect_key( $_POST, array_flip( array( 'key', 'source', 'destination', 'source_quantity', 'destination_quantity' ) ) ) );
+                Database::command( $action, $input, array( Production::class, 'convert_stock' ) );
+                NativeAdmin::notice( 'Product stock converted.' );
+                wp_safe_redirect( self::url() );
+                exit;
+            }
             if ( ! in_array( $action, array( 'plan-production', 'reserve-production', 'complete-production', 'cancel-production' ), true ) ) { throw new DomainError( 'Unknown production operation.' ); }
             $input = wp_unslash( array_intersect_key( $_POST, array_flip( array( 'key', 'reason', 'job_id', 'loss', 'inputs', 'outputs' ) ) ) );
             if ( 'plan-production' === $action ) { foreach ( array( 'inputs' => 'lot_id', 'outputs' => 'form_id' ) as $type => $field ) { $input[ $type ] = array_values( array_filter( $input[ $type ] ?? array(), static fn( $row ) => ! empty( $row[ $field ] ) ) ); } }

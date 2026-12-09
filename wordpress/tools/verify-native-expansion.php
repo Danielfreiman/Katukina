@@ -35,6 +35,21 @@ $product = static function ( $suffix, $metadata = array() ) use ( $prefix, &$pro
 $receive = static function ( $p, $quantity, $cost, $warehouse ) use ( $command, &$lots, $prefix, &$serial ) { $lot = $command( 'receive', array( 'code' => $prefix . '-' . ++$serial, 'form_id' => (int) get_post_meta( $p->get_id(), '_kat_form_record_id', true ), 'warehouse_id' => $warehouse, 'quantity' => $quantity, 'cost_minor' => $cost, 'currency' => 'USD', 'reason' => 'Synthetic integration receipt' ), array( I::class, 'receive' ) ); $lots[] = (int) $lot['id']; return $lot; };
 
 try {
+    $from = $product( 'conversion-source' );
+    $to = $product( 'conversion-destination' );
+    foreach ( array( $from, $to ) as $p ) {
+        $p->set_manage_stock( true );
+        $p->set_stock_quantity( $p === $from ? 7 : 0 );
+        $p->save();
+    }
+    $conversion = array( 'source' => $from->get_id(), 'destination' => $to->get_id(), 'source_quantity' => 2, 'destination_quantity' => 5 );
+    foreach ( array( 1, 2 ) as $attempt ) {
+        $command( 'convert-stock', $conversion, array( P::class, 'convert_stock' ), $prefix . '-conversion' );
+    }
+    $reject( fn() => $command( 'convert-stock', array_merge( $conversion, array( 'source_quantity' => 6 ) ), array( P::class, 'convert_stock' ) ), 'conversion rejects insufficient stock' );
+    foreach ( array( $from, $to ) as $p ) {
+        $assert( 5 === (int) wc_get_product( $p->get_id() )->get_stock_quantity(), 'native conversion persists both balances exactly once' );
+    }
     $default = C::resolve( '' );
     $channel = $record( 'channel', array_merge( $default['data'], array( 'name' => 'Synthetic second channel', 'url' => '', 'currencies' => 'GBP,EUR' ) ) );
     $a = $product( '10g', array( 'content_unit' => 'g', 'content_quantity' => '10' ) );

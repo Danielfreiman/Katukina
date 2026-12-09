@@ -13,6 +13,37 @@ final class Production {
         return $row;
     }
 
+    /** Called within Database::command. Native Woo stock is authoritative for these SKUs. */
+    public static function convert_stock( array $input ): array {
+        global $wpdb;
+        $source = Registry::positive_id( $input['source'] ?? 0 );
+        $destination = Registry::positive_id( $input['destination'] ?? 0 );
+        if ( $source === $destination ) { throw new DomainError( 'Select two distinct products.' ); }
+        $products = array();
+        $quantities = array();
+        foreach ( array( 'source' => $source, 'destination' => $destination ) as $field => $id ) {
+            $quantity = Database::quantity( $input[ $field . '_quantity' ] ?? '' );
+            if ( $quantity % 1000 ) { throw new DomainError( 'Enter whole stock units.' ); }
+            $quantities[ $field ] = intdiv( $quantity, 1000 );
+            $product = wc_get_product( $id );
+            if ( ! $product || ! $product->is_type( array( 'simple', 'variation' ) ) || ! $product->managing_stock() || (int) $product->get_stock_managed_by_id() !== $id ) {
+                throw new DomainError( 'Both products must manage their own WooCommerce stock.' );
+            }
+            if ( Commerce::tracked_form( $id ) ) { throw new DomainError( 'This product uses lot inventory. Use the production plan for tracked stock.' ); }
+            $products[ $field ] = $product;
+        }
+        $balances = $wpdb->get_results( $wpdb->prepare( "SELECT post_id,meta_value FROM {$wpdb->postmeta} WHERE post_id IN (%d,%d) AND meta_key='_stock' ORDER BY post_id FOR UPDATE", $source, $destination ), OBJECT_K );
+        if ( ! isset( $balances[ $source ], $balances[ $destination ] ) || (float) $balances[ $source ]->meta_value - wc_get_held_stock_quantity( $products['source'] ) < $quantities['source'] ) {
+            throw new DomainError( 'Insufficient available stock or missing product balance.', 409 );
+        }
+        foreach ( array( 'source' => 'decrease', 'destination' => 'increase' ) as $field => $operation ) {
+            $expected = (float) $balances[ $products[ $field ]->get_id() ]->meta_value + ( 'increase' === $operation ? 1 : -1 ) * $quantities[ $field ];
+            $actual = wc_update_product_stock( $products[ $field ], $quantities[ $field ], $operation );
+            if ( ! is_numeric( $actual ) || (float) $actual !== $expected ) { throw new DomainError( 'Could not update product stock.', 409 ); }
+        }
+        Database::audit( 'production.converted', 'product:' . $source, $input );
+        return array( 'id' => $destination, 'consumed' => $quantities['source'], 'produced' => $quantities['destination'] );
+    }
     public static function plan( array $input ): array {
         $reason = Database::reason( $input );
         if ( ! is_array( $input['inputs'] ?? null ) || ! is_array( $input['outputs'] ?? null ) || count( $input['inputs'] ) < 1 || count( $input['inputs'] ) > 100 || count( $input['outputs'] ) < 1 || count( $input['outputs'] ) > 100 ) { throw new DomainError( 'Provide 1 to 100 inputs and outputs.' ); }

@@ -541,3 +541,7 @@ Autor: Codex, execução técnica do pedido de leitura e aplicação dos arquivo
 ## Alterações futuras
 
 Adicionar data, autor, origem/evidência, IDs de requisitos/ADRs afetados, conflito, impacto e resultado dos testes apropriados. Atualizar o estado de uma decisão apenas quando houver decisão real identificável; preservar as fontes originais.
+
+## 2026-12-08 — conversão de saldo por produto
+
+CONFIRMADO pelo responsável. Products → Production permite consumir unidades de um produto ou variação e produzir unidades de outro usando o estoque próprio do WooCommerce. O operador informa as duas quantidades. A conversão é imediata, transacional e idempotente, desconta reservas nativas da disponibilidade e grava auditoria. Produtos com histórico de lote usam a ordem de produção rastreada. Verificação local com produtos sintéticos incluiu conversão, repetição e saldo insuficiente.

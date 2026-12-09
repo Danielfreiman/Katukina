@@ -141,13 +141,13 @@ export async function CatalogPage({
               ? `Results for “${query.q}”`
               : "The collection"}
         </h1>
-        <p>
-          {category?.description
-            ? plainText(category.description)
-            : category
-              ? `${category.count} ${category.count === 1 ? "product" : "products"} in this collection`
+        {(category?.description || !category) && (
+          <p>
+            {category
+              ? plainText(category.description)
               : "Explore botanicals, artisan objects and traditions. Find your next discovery."}
-        </p>
+          </p>
+        )}
       </header>
       {category && (
         <CategoryDiscovery

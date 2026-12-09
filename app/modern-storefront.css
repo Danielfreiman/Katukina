@@ -33,14 +33,13 @@ html .site-note {
   font-size: 0.8125rem;
 }
 .site-note-inner,
-.site-note-inner > span,
 .site-note-inner > div {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .site-note-inner {
-  justify-content: space-between;
+  justify-content: center;
 }
 .site-note-inner > div {
   gap: 22px;
@@ -516,7 +515,6 @@ html .footer-top {
   .site-note-inner {
     justify-content: center;
   }
-  .site-note-inner > span,
   .site-note-inner > div > a {
     display: none;
   }

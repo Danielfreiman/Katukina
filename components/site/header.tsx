@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, ChevronDown, UserRound, X, Leaf } from "lucide-react";
+import { Menu, ChevronDown, UserRound, X } from "lucide-react";
 import { SideCart } from "@/components/commerce/side-cart";
 import { plainText } from "@/lib/wordpress/text";
 import { DestinationSelector } from "@/components/commerce/destination";
@@ -52,9 +52,6 @@ export function SiteHeader({
       </a>
       <section className="site-note" aria-label="Shipping and destination">
         <div className="shell site-note-inner">
-          <span>
-            <Leaf size={15} /> Nature. Culture. Connection.
-          </span>
           <div>
             <Link href="/shipping">Shipping & destinations</Link>
             <DestinationSelector />
