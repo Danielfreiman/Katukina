@@ -1,5 +1,9 @@
 # Discovery Katukina
 
+**09/12/2026 · Fidelidade na migração editorial.** O responsável determinou que os textos trazidos do site oficial sejam sempre idênticos ao original, incluindo títulos, parágrafos, pontuação e ordem.
+
+**09/12/2026 · Banner da home.** Os controles do carrossel ficam no canto inferior direito em desktop e celular.
+
 **09/12/2026 · Carrossel de coleções.** Os cartões verdes abaixo do banner da categoria usam o grafismo da navegação no fundo, atrás da miniatura circular e do nome.
 
 **09/12/2026 · Créditos das fotografias do Journal.** Na leitura, a legenda e a atribuição aparecem como texto abaixo da foto, com os links de crédito. Nos cartões de capa, ficam no controle “Photo credit”.

@@ -111,7 +111,7 @@
   position: absolute;
   z-index: 2;
   bottom: 20px;
-  left: max(var(--layout-gutter), calc((100% - 1440px) / 2));
+  right: var(--layout-gutter);
   display: flex;
   padding: 1px 4px;
   border-radius: 30px;
@@ -1567,10 +1567,6 @@
 }
 
 @media (max-width: 640px) {
-  .mh-hero-controls {
-    left: 50%;
-    transform: translateX(-50%);
-  }
   .mh-hero-inner {
     grid-template-columns: 1fr;
     align-items: stretch;
