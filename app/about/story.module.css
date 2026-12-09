@@ -1,32 +1,33 @@
-.page {
-  background-color: var(--white);
+.page:global(.shell) {
+  max-width: 76rem;
   padding-block: 24px var(--layout-section);
   overflow-wrap: anywhere;
 }
-.inner:global(.shell) { max-width: 76rem; }
-.inner > nav:global(.breadcrumbs) { margin: 0 0 24px; }
-.intro, .layout {
+.page > nav { margin: 0 0 24px; }
+.layout {
   display: grid;
   grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.6fr);
   gap: clamp(32px, 5vw, 72px);
   padding-inline: clamp(24px, 4vw, 56px);
 }
 .intro {
-  align-items: baseline;
-  padding-block: clamp(28px, 4vw, 56px);
-}
-.band {
+  text-align: center;
+  padding: clamp(24px, calc(2vw + 8px), 36px) clamp(16px, 4vw, 48px) clamp(32px, calc(3vw + 8px), 48px);
+  border-radius: var(--radius-card);
   background-color: var(--warm-white);
   background-image:
-    linear-gradient(100deg, transparent, color-mix(in srgb, var(--warm-white) 55%, transparent)),
-    url("/images/home/category-band/category-band-overlay.webp");
-  background-size: cover, 1100px auto;
+    url("/images/home/category-band/category-band-overlay.webp"),
+    linear-gradient(174deg, var(--warm-white) 0 84%, var(--support-soft) 84% 91%, color-mix(in srgb, var(--leaf) 28%, white) 91%);
+  background-size: 1100px auto, cover;
   background-position: center;
 }
+.symbol { display: block; width: clamp(56px, 5vw, 72px); height: auto; margin: 0 auto 6px; }
+.intro > div { max-width: 52rem; margin: 12px auto 0; }
+.intro section h2 { font-size: clamp(1.22rem, 2vw, 1.6rem); }
 .intro h1 {
   margin: 0;
   color: var(--leaf);
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
   line-height: 1.04;
   letter-spacing: -.035em;
 }
@@ -43,14 +44,18 @@
   line-height: 1.65;
 }
 .layout { margin-top: clamp(32px, 4vw, 56px); }
+.intro p { max-width: 76ch; margin: 10px auto 0; line-height: 1.5; }
 .chapter + .chapter {
   border-top: 1px solid var(--line);
   margin-top: clamp(32px, 4vw, 48px);
   padding-top: clamp(28px, 3vw, 40px);
 }
 @media (max-width: 760px) {
-  .intro, .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .intro { padding: 24px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .intro p { text-align: start; }
   .layout { padding-inline: 0; margin-top: 24px; }
   .intro p, .chapter p { font-size: var(--text-body); }
+}
+.background {
+  background-color: var(--white);
 }
