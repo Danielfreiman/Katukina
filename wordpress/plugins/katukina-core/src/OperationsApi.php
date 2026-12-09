@@ -122,13 +122,7 @@ final class OperationsApi {
             }
             return array( 'rows' => array_slice($rows,$offset,100), 'total' => count($rows) );
         }
-        if ( 'order_volume' === $type ) {
-            $groups = array(); $batch = 1;
-            do { $result = wc_get_orders( array( 'limit' => 100, 'page' => $batch++, 'paginate' => true, 'type' => 'shop_order' ) );
-                foreach ( $result->orders as $order ) { $channel = (int) $order->get_meta( '_katukina_channel_id' ); try { $channel = (int) Workflow::get( $order->get_id() )['channel_id']; } catch ( DomainError $e ) {} $month = $order->get_date_created()?->date( 'Y-m' ); $test = 'yes' === $order->get_meta( '_katukina_test_order' ); $key = implode( ':', array( $month, $channel, $order->get_currency(), $order->get_status(), (int) $test ) ); $groups[ $key ] ??= array( 'month' => $month, 'channel_id' => $channel, 'currency' => $order->get_currency(), 'status' => $order->get_status(), 'test_orders' => $test, 'count' => 0 ); $groups[ $key ]['count']++; }
-            } while ( $batch <= $result->max_num_pages );
-            return array( 'rows' => array_slice( array_values( $groups ), $offset, 100 ), 'total' => count( $groups ) );
-        }
+        if ( 'order_volume' === $type ) { return Reports::volume( $page ); }
         if ( 'reconciliation' === $type ) { $rows = Inventory::reconcile(); return array( 'rows' => $rows, 'total' => count( $rows ) ); }
         if ( 'credit_balances' === $type ) { $rows = $wpdb->get_results( 'SELECT customer_id,currency,minor_unit,SUM(amount) balance FROM ' . Database::table( 'money' ) . " WHERE kind='credit' GROUP BY customer_id,currency,minor_unit ORDER BY customer_id LIMIT 100 OFFSET $offset", ARRAY_A ); return array( 'rows' => $rows, 'total' => (int) $wpdb->get_var( 'SELECT COUNT(*) FROM (SELECT customer_id,currency FROM ' . Database::table( 'money' ) . " WHERE kind='credit' GROUP BY customer_id,currency) balances" ) ); }
         if ( in_array( $type, array( 'orders', 'accounting' ), true ) ) {

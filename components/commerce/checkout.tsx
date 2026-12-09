@@ -123,6 +123,7 @@ export function CheckoutView() {
       const result = await commerceRequest<{
         order_id: number;
         status: string;
+        payment_result?: { redirect_url?: string };
       }>("checkout", {
         request_key: requestKey.current,
         billing_address: {
@@ -145,6 +146,14 @@ export function CheckoutView() {
             }
           : {},
       });
+      if (payment === "katukina_worldpay_try") {
+        const url = new URL(result.payment_result?.redirect_url || "", window.location.origin);
+        if (url.origin !== "https://payments.worldpay.com" || url.username || url.password || !url.pathname.startsWith("/app/hpp/")) {
+          throw new Error("Worldpay did not return a valid payment link.");
+        }
+        window.location.assign(url.href);
+        return;
+      }
       setOrder(result.order_id);
       window.dispatchEvent(new Event("katukina-cart-updated"));
     } catch (e) {
@@ -222,6 +231,8 @@ export function CheckoutView() {
         <p>
           {payment === "katukina_local_test"
             ? "No payment was collected. This order is on hold in WooCommerce and will not be dispatched."
+            : payment === "katukina_wise"
+              ? "Your order is awaiting a Wise transfer. Check your order email for the transfer instructions."
             : payment === "bacs"
               ? "Your order is awaiting bank transfer. Follow the payment instructions from the shop."
               : "Your order has been recorded. You can follow its progress in your account."}
