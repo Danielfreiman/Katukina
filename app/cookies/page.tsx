@@ -240,6 +240,7 @@ const chapters = [
 export default function CookiesPage() {
   return (
     <ReadingPage
+      guidance
       title="Cookie policy"
       chapters={chapters}
       meta={

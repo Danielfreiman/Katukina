@@ -1567,6 +1567,11 @@
 }
 
 @media (max-width: 640px) {
+  .mh-hero-controls {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
   .mh-hero-inner {
     grid-template-columns: 1fr;
     align-items: stretch;

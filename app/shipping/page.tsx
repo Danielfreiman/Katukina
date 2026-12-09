@@ -1,3 +1,4 @@
+import { EditorialHeader } from "@/components/site/editorial-header";
 import { ShippingCalculator } from "@/components/commerce/shipping";
 import { wordpressGet } from "@/lib/wordpress/client";
 import { CommerceConfig } from "@/lib/commerce/types";
@@ -11,9 +12,11 @@ export default async function Shipping() {
     "/wp-json/katukina/v1/commerce/config",
   );
   return (
-    <main id="content" className="shell page-content commerce-page shipping-page">
-      <h1>Shipping & destinations</h1>
-      <ShippingCalculator config={data} />
+    <main id="content">
+      <EditorialHeader title="Shipping & destinations" />
+      <div className="shell page-content commerce-page shipping-page">
+        <ShippingCalculator config={data} />
+      </div>
     </main>
   );
 }

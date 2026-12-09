@@ -1,3 +1,4 @@
+import { EditorialHeader } from "./editorial-header";
 import type { ReactNode } from "react";
 import { Info } from "lucide-react";
 import { ChapterIndex } from "./chapter-index";
@@ -9,6 +10,7 @@ type Props = {
   title: string;
   chapters: ReadingChapter[];
   journal?: boolean;
+  guidance?: boolean;
   meta?: ReactNode;
   afterArticle?: ReactNode;
   breadcrumb?: ReactNode;
@@ -19,22 +21,24 @@ export function ReadingPage({
   title,
   chapters,
   journal,
+  guidance,
   meta,
   breadcrumb,
   afterArticle,
   children,
 }: Props) {
   const indexed = chapters.length > 1;
-  return (
-    <main
-      id="content"
+  const Container = guidance ? "div" : "main";
+  const reading = (
+    <Container
+      id={guidance ? undefined : "content"}
       className={`shell ${styles.page} ${journal ? styles.journal : ""} ${indexed ? "" : styles.single}`}
     >
       {breadcrumb}
-      <header className={styles.masthead}>
+      {!guidance && <header className={styles.masthead}>
         <h1>{title}</h1>
         {meta && <p>{meta}</p>}
-      </header>
+      </header>}
       <div className={styles.layout}>
         {indexed && (
           <ChapterIndex
@@ -55,6 +59,11 @@ export function ReadingPage({
         </article>
       </div>
       {afterArticle}
-    </main>
+    </Container>
   );
+  if (!guidance) return reading;
+  return <main id="content">
+    <EditorialHeader title={title}>{meta && <p>{meta}</p>}</EditorialHeader>
+    {reading}
+  </main>;
 }

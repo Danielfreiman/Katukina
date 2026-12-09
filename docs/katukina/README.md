@@ -8,7 +8,7 @@
 
 **09/12/2026 · Fidelidade na migração editorial.** O responsável determinou que os textos trazidos do site oficial sejam sempre idênticos ao original, incluindo títulos, parágrafos, pontuação e ordem.
 
-**09/12/2026 · Banner da home.** Os controles do carrossel ficam no canto inferior direito em desktop e celular.
+**09/12/2026 · Banner da home.** Até 640 px, os controles ficam centralizados na base do banner. Acima dessa largura, ficam no canto inferior direito.
 
 **09/12/2026 · Carrossel de coleções.** Os cartões verdes abaixo do banner da categoria usam o grafismo da navegação no fundo, atrás da miniatura circular e do nome.
 

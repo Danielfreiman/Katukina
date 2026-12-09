@@ -2358,3 +2358,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
   margin: 0 auto;
   padding-block: 24px;
 }
+
+.editorial-heading { text-align: center; }
+.editorial-heading > img { display: block; width: clamp(56px, 5vw, 72px); height: auto; margin: 0 auto 6px; }
+.editorial-heading > h1 { margin: 0; color: var(--leaf); font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.04; letter-spacing: -.035em; }
+.editorial-heading > p { margin: 12px auto 0; color: var(--muted); }

@@ -187,6 +187,7 @@ const chapters = [
 export default function PrivacyPage() {
   return (
     <ReadingPage
+      guidance
       title="Privacy notice"
       chapters={chapters}
       meta={
