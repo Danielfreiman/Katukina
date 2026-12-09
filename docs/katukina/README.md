@@ -1,5 +1,7 @@
 # Discovery Katukina
 
+**09/12/2026 · Banner do Journal.** O responsável solicitou centralizar o símbolo, o título, a descrição e o campo de busca na abertura de `/journal`.
+
 **09/12/2026 · [Auditoria geral da vitrine](AUDITORIA-FRONTEND-2026-12-09.md).** Revisão do checkout, navegação por teclado, ficha móvel, peso das imagens, metadados e cobertura de regressão. Inclui evidência visual e critérios de aceite para os três achados prioritários do checkout.
 
 **09/12/2026 · Backend e pagamentos.** A revisão cobre reservas por pedido, atendimento, volume de pedidos, prévia contábil, transferências e protótipo de cartão Worldpay. [Entregas, evidências e dependências](BACKEND-2026-12-09.md)

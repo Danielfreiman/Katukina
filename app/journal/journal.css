@@ -6,8 +6,13 @@
 }
 .journal-shell { max-width: 1240px; }
 .journal-intro {
-  text-align: start;
   margin: 0 auto clamp(24px, 3vw, 40px);
+}
+.journal-intro .journal-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 .journal-symbol {
   display: block;
@@ -23,7 +28,7 @@
   letter-spacing: -.035em;
   color: var(--leaf);
 }
-.journal-intro p { margin: 14px 0 26px; max-width: 56ch; color: var(--muted); }
+.journal-intro p { margin: 14px 0 26px; max-width: 56ch; text-wrap: balance; color: var(--muted); }
 .journal-search {
   display: inline-flex;
   align-items: center;
