@@ -31,12 +31,14 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   const matches = stories.filter(s => normalize([s.title, s.category, s.excerpt].join(" ")).includes(term));
   return <>
     <header className="journal-intro editorial-band">
+      <div className="shell journal-shell">
       <Image className="journal-symbol" src="/images/brand/katukina-tree.svg" alt="" width={132} height={72} />
       <h1>The Katukina Journal</h1>
       <p>Stories about botanicals, traditional tools and the communities behind them.</p>
       <label className="journal-search"><Search size={18} aria-hidden="true" />
         <input type="search" aria-label="Search the journal" placeholder="Search the journal" value={query} onChange={event => updateSearch(event.target.value)} />
       </label>
+      </div>
     </header>
     <div className="shell journal-shell">
     <div role="status" className="journal-status">{term && `${matches.length} ${matches.length === 1 ? "article" : "articles"} found`}</div>

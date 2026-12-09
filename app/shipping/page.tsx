@@ -13,7 +13,7 @@ export default async function Shipping() {
   );
   return (
     <main id="content">
-      <EditorialHeader title="Shipping & destinations" />
+      <EditorialHeader contentClass="shipping-heading-inner" title="Shipping & destinations" />
       <div className="shell page-content commerce-page shipping-page">
         <ShippingCalculator config={data} />
       </div>
