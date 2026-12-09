@@ -1,5 +1,7 @@
 # Discovery Katukina
 
+**09/12/2026 · Créditos das fotografias do Journal.** Na leitura, a legenda e a atribuição aparecem como texto abaixo da foto, com os links de crédito. Nos cartões de capa, ficam no controle “Photo credit”.
+
 **09/12/2026 · Foto compartilhada das nove matérias sem foto própria.** Para Arara, Fulni-ô, Katukina, Kulina, Matsés, Pataxó, Puyanawa, Shanenawa e Shawãdawa, colocar `<slug>-materia.webp` em `public/images/home/journal/`. O cartão e o corpo usam esse arquivo assim que estiver disponível. Tamanho de entrega recomendado: 1500 × 1000 px.
 
 **09/12/2026 · Fotos durante a leitura do Journal.** Uma foto avulsa ou ilustrativa aparece perto do meio do texto. Quando há várias, a vitrine as distribui entre os parágrafos na ordem original, mantendo as legendas junto das imagens. Fotos introduzidas pelo texto no mesmo parágrafo acompanham esse trecho. Avisos, referências e copyright ficam fora da distribuição.

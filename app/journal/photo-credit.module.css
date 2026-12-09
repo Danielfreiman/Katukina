@@ -1,0 +1,15 @@
+.credit {
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  background: var(--white);
+  border-radius: var(--radius-field);
+  box-shadow: 0 1px 5px #0003;
+}
+.credit summary { cursor: pointer; padding: 5px 10px; font-size: .8125rem; color: var(--leaf); }
+.credit[open] { width: min(32ch, calc(100% - 16px)); }
+.credit > div { padding: 0 10px 9px; line-height: 1.35; }
+.credit a { text-decoration: underline; }
+.photo { position: relative; display: block; max-width: 100%; }

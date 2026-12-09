@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { fulniPhoto, FulniPhotoCredit } from "./photo-credit";
+import { PhotoCreditControl } from "./photo-credit";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
@@ -41,8 +41,10 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
     <div role="status" className="journal-status">{term && `${matches.length} ${matches.length === 1 ? "article" : "articles"} found`}</div>
     <div className="journal-stories" id="journal-stories">
       {matches.slice(0, limit).map(story => <article key={story.href} className="story-card">
-        {story.image && <img className="story-cover" src={story.image} alt="" />}
-        {story.image === fulniPhoto && <div className="story-credit"><FulniPhotoCredit /></div>}
+        {story.image && <div className="story-media">
+          <img className="story-cover" src={story.image} alt="" />
+          <PhotoCreditControl photo={story.image} />
+        </div>}
         <span className="story-tag">{story.category}</span>
         <h2><Link className="story-link" href={story.href}>{story.title}</Link><ArrowUpRight size={20} aria-hidden="true" /></h2>
         <p>{story.excerpt}</p>
