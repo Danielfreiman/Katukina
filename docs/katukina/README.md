@@ -1,5 +1,11 @@
 # Discovery Katukina
 
+**09/12/2026 · Fundo da About Us.** O responsável solicitou a remoção do grafismo. A página usa fundo branco liso.
+
+**09/12/2026 · Layout de leitura da About Us.** A abertura reúne o título e a primeira seção. Os sete capítulos seguintes usam uma coluna de leitura, com índice lateral no desktop e recolhível no celular. O conteúdo renderizado foi comparado ao WordPress e as larguras de 320, 390, 820 e 1440 px foram verificadas.
+
+**09/12/2026 · About Us.** A página abre com o título e um divisor fino antes do conteúdo editorial publicado no WordPress. A foto de floresta foi retirada da abertura.
+
 **09/12/2026 · Fidelidade na migração editorial.** O responsável determinou que os textos trazidos do site oficial sejam sempre idênticos ao original, incluindo títulos, parágrafos, pontuação e ordem.
 
 **09/12/2026 · Banner da home.** Os controles do carrossel ficam no canto inferior direito em desktop e celular.

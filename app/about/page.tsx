@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ChapterIndex } from "@/components/site/chapter-index";
 import { getEditorial } from "@/lib/wordpress/content";
 import { readingContent } from "@/lib/wordpress/reading-content";
 import { plainText } from "@/lib/wordpress/text";
@@ -15,27 +15,35 @@ export default async function About() {
   const page = await getEditorial("pages", "about");
   const title = page ? plainText(page.title.rendered) : original.title;
   const { introduction, chapters } = readingContent(page?.content.rendered ?? original.content);
+  const [opening, ...sections] = chapters;
   return (
-    <main id="content" className={`shell ${styles.page}`}>
+    <main id="content" className={styles.background}>
+      <div className={`shell ${styles.page}`}>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{title}</span>
       </nav>
-      <header className={styles.cover}>
-        <div className={styles.intro}>
-          <h1>{title}</h1>
+      <header className={styles.intro}>
+        <h1>{title}</h1>
+        <div>
           {introduction}
+          {opening && <section id={opening.id}>
+            <h2>{opening.title}</h2>
+            {opening.content}
+          </section>}
         </div>
-        <Image className={styles.photo} src="/images/forest.jpg" width={1800} height={1199}
-          sizes="(max-width: 700px) 100vw, 55vw" loading="eager" alt="" />
       </header>
-      {chapters.map((chapter) => (
-        <section className={styles.chapter} key={chapter.id} id={chapter.id}>
-          <h2>{chapter.title}</h2>
-          <div>{chapter.content}</div>
-        </section>
-      ))}
+      {sections.length > 0 && <div className={styles.layout}>
+        <ChapterIndex chapters={sections.map(({ id, title }) => ({ id, title }))} />
+        <div>{sections.map((chapter) => (
+          <section className={styles.chapter} key={chapter.id} aria-labelledby={chapter.id}>
+            <h2 id={chapter.id} tabIndex={-1}>{chapter.title}</h2>
+            {chapter.content}
+          </section>
+        ))}</div>
+      </div>}
+      </div>
     </main>
   );
 }
