@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { EditorialBreadcrumb } from "@/components/site/editorial-breadcrumb";
 import Image from "next/image";
 import { ChapterIndex } from "@/components/site/chapter-index";
 import { getEditorial } from "@/lib/wordpress/content";
@@ -18,14 +18,9 @@ export default async function About() {
   const { introduction, chapters } = readingContent(page?.content.rendered ?? original.content);
   const [opening, ...sections] = chapters;
   return (
-    <main id="content" className={styles.background}>
-      <div className={`shell ${styles.page}`}>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{title}</span>
-      </nav>
-      <header className={styles.intro}>
+    <main id="content" className={styles.page}>
+      <EditorialBreadcrumb title={title} />
+      <header className={`editorial-band ${styles.intro}`}>
         <Image className={styles.symbol} src="/images/brand/katukina-tree.svg" width={108} height={56} alt="" />
         <h1>{title}</h1>
         <div>
@@ -36,7 +31,7 @@ export default async function About() {
           </section>}
         </div>
       </header>
-      {sections.length > 0 && <div className={styles.layout}>
+      {sections.length > 0 && <div className={`shell ${styles.inner} ${styles.layout}`}>
         <ChapterIndex chapters={sections.map(({ id, title }) => ({ id, title }))} />
         <div>{sections.map((chapter) => (
           <section className={styles.chapter} key={chapter.id} aria-labelledby={chapter.id}>
@@ -45,7 +40,6 @@ export default async function About() {
           </section>
         ))}</div>
       </div>}
-      </div>
     </main>
   );
 }

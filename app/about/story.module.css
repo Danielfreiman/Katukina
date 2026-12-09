@@ -1,9 +1,9 @@
-.page:global(.shell) {
-  max-width: 76rem;
-  padding-block: 24px var(--layout-section);
+.inner:global(.shell) { max-width: 76rem; }
+.page {
+  background-color: var(--white);
+  padding-bottom: var(--layout-section);
   overflow-wrap: anywhere;
 }
-.page > nav { margin: 0 0 24px; }
 .layout {
   display: grid;
   grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.6fr);
@@ -12,14 +12,6 @@
 }
 .intro {
   text-align: center;
-  padding: clamp(24px, calc(2vw + 8px), 36px) clamp(16px, 4vw, 48px) clamp(32px, calc(3vw + 8px), 48px);
-  border-radius: var(--radius-card);
-  background-color: var(--warm-white);
-  background-image:
-    url("/images/home/category-band/category-band-overlay.webp"),
-    linear-gradient(174deg, var(--warm-white) 0 84%, var(--support-soft) 84% 91%, color-mix(in srgb, var(--leaf) 28%, white) 91%);
-  background-size: 1100px auto, cover;
-  background-position: center;
 }
 .symbol { display: block; width: clamp(56px, 5vw, 72px); height: auto; margin: 0 auto 6px; }
 .intro > div { max-width: 52rem; margin: 12px auto 0; }
@@ -56,6 +48,4 @@
   .layout { padding-inline: 0; margin-top: 24px; }
   .intro p, .chapter p { font-size: var(--text-body); }
 }
-.background {
-  background-color: var(--white);
-}
+

@@ -2346,3 +2346,15 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
 .favorites-page { max-width: 60rem; margin: 3rem auto; padding: 0 1.25rem; }
 .favorite-list { padding: 0; }
 .favorite-list li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dadfd9; padding: .5rem 0; }
+
+.editorial-band {
+  padding: clamp(24px, calc(2vw + 8px), 36px) clamp(16px, 4vw, 48px) clamp(32px, calc(3vw + 8px), 48px);
+  background: url("/images/home/category-band/category-band-overlay.webp") center / 1100px auto repeat,
+    linear-gradient(174deg, var(--warm-white) 0 84%, var(--support-soft) 84% 91%, color-mix(in srgb, var(--leaf) 28%, white) 91%);
+}
+.editorial-breadcrumb { background: var(--white); }
+.editorial-breadcrumb > .breadcrumbs {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-block: 24px;
+}

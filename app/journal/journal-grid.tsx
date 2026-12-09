@@ -29,8 +29,8 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   }
   const term = normalize(query.trim());
   const matches = stories.filter(s => normalize([s.title, s.category, s.excerpt].join(" ")).includes(term));
-  return <div className="shell journal-shell">
-    <header className="journal-intro">
+  return <>
+    <header className="journal-intro editorial-band">
       <Image className="journal-symbol" src="/images/brand/katukina-tree.svg" alt="" width={132} height={72} />
       <h1>The Katukina Journal</h1>
       <p>Stories about botanicals, traditional tools and the communities behind them.</p>
@@ -38,6 +38,7 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
         <input type="search" aria-label="Search the journal" placeholder="Search the journal" value={query} onChange={event => updateSearch(event.target.value)} />
       </label>
     </header>
+    <div className="shell journal-shell">
     <div role="status" className="journal-status">{term && `${matches.length} ${matches.length === 1 ? "article" : "articles"} found`}</div>
     <div className="journal-stories" id="journal-stories">
       {matches.slice(0, limit).map(story => <article key={story.href} className="story-card">
@@ -58,5 +59,5 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
       </button>
     )}
     {!matches.length && <button className="journal-reset" onClick={() => updateSearch("")}>Show all articles</button>}
-  </div>;
+  </div></>;
 }
