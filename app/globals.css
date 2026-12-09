@@ -2054,18 +2054,7 @@ button.text-link {
   .account-entry .account-form { grid-row: 1; }
 }
 .account-banner {
-  background: linear-gradient(90deg, var(--warm-white), transparent 70%),
-    url("/images/account/account-banner.webp") center / cover no-repeat;
-}
-.account-banner:has(.account-welcome) {
-  background: var(--warm-white);
-}
-@media (max-width: 640px) {
-  .account-banner {
-    background-position: center, 75% center;
-    background-image: linear-gradient(to bottom, var(--warm-white), transparent 40%),
-      url("/images/account/account-banner.webp");
-  }
+  background: var(--white) url("/images/home/category-band/category-band-overlay.webp") center top / 1100px auto repeat;
 }
 .commerce-form input, .commerce-form select, .coupon-form input {
   font-family: var(--font-body);
