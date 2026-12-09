@@ -2,6 +2,8 @@
 
 **09/12/2026 · [Auditoria geral da vitrine](AUDITORIA-FRONTEND-2026-12-09.md).** Revisão do checkout, navegação por teclado, ficha móvel, peso das imagens, metadados e cobertura de regressão. Inclui evidência visual e critérios de aceite para os três achados prioritários do checkout.
 
+**09/12/2026 · Backend e pagamentos.** A revisão cobre reservas por pedido, atendimento, volume de pedidos, prévia contábil, transferências e protótipo de cartão Worldpay. [Entregas, evidências e dependências](BACKEND-2026-12-09.md)
+
 **09/12/2026 · Fundo da About Us.** O responsável solicitou a remoção do grafismo. A página usa fundo branco liso.
 
 **09/12/2026 · Layout de leitura da About Us.** A abertura reúne o título e a primeira seção. Os sete capítulos seguintes usam uma coluna de leitura, com índice lateral no desktop e recolhível no celular. O conteúdo renderizado foi comparado ao WordPress e as larguras de 320, 390, 820 e 1440 px foram verificadas.

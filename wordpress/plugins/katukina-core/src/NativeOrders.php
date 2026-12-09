@@ -27,14 +27,21 @@ final class NativeOrders {
         $states = array( $row['state'] ?? 'ordered' => Workflow::STATES[ $row['state'] ?? 'ordered' ] );
         foreach ( Registry::all( 'transition' ) as $rule ) { if ( $row && $rule['data']['active'] && $rule['data']['from'] === $row['state'] && ( 'packed_pending' !== $rule['data']['to'] || current_user_can( 'katukina_inventory' ) ) ) { $states[ $rule['data']['to'] ] = Workflow::STATES[ $rule['data']['to'] ]; } }
         foreach ( $states as $value => $label ) { echo '<option value="' . esc_attr( $value ) . '" ' . selected( $row['state'] ?? 'ordered', $value, false ) . '>' . esc_html( $label ) . '</option>'; }
-        echo '</select><p class="description">Only transitions configured in WooCommerce → Settings → Operations are available.</p></td></tr>';
+        echo '</select>';
+        if ( $row && 1 === count( $states ) ) {
+            echo '<p class="description">No next stage is available for this order and your permissions.</p>';
+        }
+        if ( current_user_can( 'katukina_settings' ) && current_user_can( 'manage_woocommerce' ) ) {
+            echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=katukina&section=transition' ) ) . '">Review authorized transitions</a></p>';
+        }
+        echo '</td></tr>';
         foreach ( array( 'short_note' => array( 'SHORT NOTE', $row['short_note'] ?? '' ), 'tracking_code' => array( 'Tracking number', $order->get_meta( '_kat_tracking_code' ) ), 'tracking_url' => array( 'Tracking URL', $order->get_meta( '_kat_tracking_url' ) ), 'reason' => array( 'Reason for operational change', '' ) ) as $key => [ $label, $value ] ) {
             echo '<tr><th><label for="kat-order-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><input class="regular-text" id="kat-order-' . esc_attr( $key ) . '" name="kat_order[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '" ' . ( 'short_note' === $key ? 'maxlength="240"' : '' ) . '></td></tr>';
         }
         echo '</tbody></table><p>Use the order <strong>Update</strong> button to save changes.</p>';
         if ( $row && current_user_can( 'katukina_inventory' ) ) {
             echo '<a class="button" target="_blank" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=katukina_picking&order_id=' . $order->get_id() ), 'picking-' . $order->get_id() ) ) . '">Print picking list</a> ';
-            echo '<a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=product&page=katukina-lots&operation=reserve&order_id=' . $order->get_id() ) ) . '">Order lot reservations</a>';
+            echo '<a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=product&page=katukina-lots&operation=reservations&order_id=' . $order->get_id() ) ) . '">Order lot reservations</a>';
         }
     }
     public static function save( int $order_id ): void {

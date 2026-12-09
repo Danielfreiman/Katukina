@@ -90,6 +90,8 @@ try {
     $order = wc_create_order(); $orders[] = $order->get_id(); $order->set_currency( 'USD' ); $line = $order->add_product( $a, 1 ); $order->save();
     $command( 'assign-order', array( 'order_id' => $order->get_id(), 'channel_id' => $default['id'], 'reason' => 'Synthetic order' ), array( W::class, 'initialize' ) );
     $reserve = array( 'lot_id' => $done['result']['output_lot_ids'][0], 'order_id' => $order->get_id(), 'line_id' => $line, 'quantity' => '1', 'expires_at' => gmdate( 'Y-m-d H:i:s', time() + 3600 ), 'reason' => 'Synthetic cancellation reservation' );
+    $available = I::reservation_lots( $order, $order->get_item( $line ) );
+    $assert( isset( $available[ $reserve['lot_id'] ] ) && ! isset( $available[ $source1['id'] ] ), 'order reservation selector offers only compatible lots' );
     $command( 'reserve', $reserve, array( I::class, 'reserve' ) );
     $order->update_status( 'cancelled' );
     $assert( 0 === (int) I::lot( $reserve['lot_id'] )['reserved'] && 20000 === (int) I::lot( $reserve['lot_id'] )['balance'], 'native cancellation releases without restocking physical balance' );
@@ -182,6 +184,59 @@ try {
     $reject( fn() => Katukina\Core\PriceLists::select( $channel, 'JPY' ), 'disabled currency selection rejected' );
     $taxes = WC_Tax::calc_tax( 100, array( 999 => array( 'rate' => '20', 'label' => 'Synthetic test tax', 'shipping' => 'yes', 'compound' => 'no' ) ), false );
     $assert( 20.0 === (float) array_sum( $taxes ), 'native VAT calculation uses explicit synthetic rate' );
+    $reject( fn() => Reports::volume( 1, '2026-02-31', '2026-03-01' ), 'order volume rejects invalid dates' );
+    $date = gmdate( 'Y-m-d' );
+    $only_channel = Reports::volume( 1, $date, $date, (int) $default['id'] );
+    $assert( $only_channel['total'] > 0 && array_unique( array_column( $only_channel['rows'], 'channel_id' ) ) === array( (int) $default['id'] ), 'volume filters the native orders by date and channel' );
+    $wise = new \Katukina\Core\WiseTransfer();
+    $wise->settings['currencies'] = array( 'GBP' );
+    $assert( $wise->supports_currency( 'GBP' ) && ! $wise->supports_currency( 'USD' ) && ! $wise->is_available(), 'Wise uses explicit currencies and is unavailable in local test checkout' );
+    $wise_order = wc_create_order(); $orders[] = $wise_order->get_id();
+    $wise_order->set_currency( 'GBP' ); $wise_order->set_total( '10.00' ); $wise_order->set_payment_method( $wise->id ); $wise_order->save();
+    $wise->enabled = 'yes'; $wise->settings['instructions'] = 'Synthetic transfer instructions only.';
+    $off = static fn() => 'no'; $gbp = static fn() => 'GBP';
+    add_filter( 'pre_option_katukina_local_checkout', $off ); add_filter( 'woocommerce_currency', $gbp, 100 );
+    try {
+        $bank = new \WC_Gateway_BACS();
+        $bank->settings['katukina_bank_currencies'] = array( 'EUR' );
+        $bank->settings['katukina_countries'] = array(); $bank->settings['katukina_channels'] = array();
+        $assert( ! isset( apply_filters( 'woocommerce_available_payment_gateways', array( 'bacs' => $bank ) )['bacs'] ), 'bank transfer rejects an unverified receiving currency' );
+        $bank->settings['katukina_bank_currencies'] = array( 'GBP' );
+        $assert( isset( apply_filters( 'woocommerce_available_payment_gateways', array( 'bacs' => $bank ) )['bacs'] ), 'bank transfer accepts its selected receiving currency' );
+        $wise->process_payment( $wise_order->get_id() ); $wise->process_payment( $wise_order->get_id() );
+        $held = wc_get_order( $wise_order->get_id() );
+        $assert( $held->has_status( 'on-hold' ) && ! $held->get_date_paid() && $held->get_meta( '_kat_wise_instructions' ) === $wise->settings['instructions'], 'Wise retains instructions and leaves the order unpaid on replay' );
+    } finally { remove_filter( 'pre_option_katukina_local_checkout', $off ); remove_filter( 'woocommerce_currency', $gbp, 100 ); }
+
+    $worldpay = new \Katukina\Core\WorldpayTry();
+    $assert( $worldpay::accepts( 'GBP', '200' ) && ! $worldpay::accepts( 'GBP', '200.01' ) && ! $worldpay::accepts( 'USD', '50' ), 'Worldpay sandbox respects the exact GBP cap without currency conversion' );
+    $assert( ! $worldpay::hosted_url( 'https://payments.worldpay.com.example.invalid/app/hpp/test' ), 'hosted payment redirect requires the provider origin' );
+    $worldpay->enabled = 'yes'; $worldpay->settings['entity'] = 'fixture'; $worldpay->settings['narrative'] = 'Local test';
+    $card_order = wc_create_order(); $orders[] = $card_order->get_id();
+    $card_order->set_payment_method( $worldpay->id ); $card_order->set_currency( 'GBP' ); $card_order->set_total( '10.00' ); $card_order->save();
+    $hits = 0;
+    $http = static function ( $prior, $args, $url ) use ( &$hits, $assert ) {
+        if ( 'https://try.access.worldpay.com/payment_pages' !== $url ) { return $prior; }
+        ++$hits;
+        $data = json_decode( $args['body'], true );
+        $assert( $data['value'] === array( 'currency' => 'GBP', 'amount' => 1000 ) && $data['merchant']['entity'] === 'fixture', 'HPP request uses the native order value and configured merchant' );
+        return array( 'headers' => array(), 'body' => '{"url":"https://payments.worldpay.com/app/hpp/integration/transaction/test"}', 'response' => array( 'code' => 201 ) );
+    };
+    add_filter( 'pre_http_request', $http, 10, 3 );
+    $env = array( 'KATUKINA_WORLDPAY_TRY_USER', 'KATUKINA_WORLDPAY_TRY_PASSWORD' ); $old_env = array();
+    foreach ( $env as $name ) { $old_env[ $name ] = getenv( $name ); putenv( $name . '=fixture' ); }
+    try {
+        $first = $worldpay->process_payment( $card_order->get_id() );
+        $second = $worldpay->process_payment( $card_order->get_id() );
+        $assert( $hits === 1 && $first === $second && $worldpay::hosted_url( $second['redirect'] ) && ! wc_get_order( $card_order->get_id() )->is_paid(), 'hosted checkout retry reuses its sandbox session without recording payment' );
+        $card_order->update_meta_data( '_kat_worldpay_try_until', time() - 10 ); $card_order->save_meta_data();
+        $reject( fn() => $worldpay->process_payment( $card_order->get_id() ), 'expired hosted link cannot be replayed' );
+        $assert( '' === $worldpay::active_link( wc_get_order( $card_order->get_id() ) ) && 1 === $hits, 'an expired session cannot trigger a second provider request' );
+    } finally {
+        remove_filter( 'pre_http_request', $http, 10 );
+        foreach ( $old_env as $name => $value ) { putenv( false === $value ? $name : $name . '=' . $value ); }
+        $wpdb->delete( D::table( 'commands' ), array( 'idempotency_key' => 'hpp-kat-' . substr( hash( 'sha256', home_url() . ':' . $card_order->get_order_key() ), 0, 40 ) ) );
+    }
     WP_CLI::success( $checks . ' native expansion assertions passed.' );
 } finally {
     Katukina\Core\PriceLists::reset();

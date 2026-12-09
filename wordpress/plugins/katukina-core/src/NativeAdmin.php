@@ -107,11 +107,13 @@ final class NativeAdmin {
         foreach ( array( 'kind' => $kind, 'id' => $id, 'version' => $row['version'] ?? 0, 'key' => wp_generate_uuid4() ) as $key => $value ) { echo '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">'; }
         echo '<table class="form-table" role="presentation"><tbody><tr><th scope="row"><label for="kat-code">Reference code</label></th><td><input class="regular-text" id="kat-code" name="code" value="' . esc_attr( $row['code'] ?? '' ) . '" required><p class="description">A unique reference using letters, numbers, dots, hyphens, colons or underscores.</p></td></tr></tbody></table>';
         self::fields( $definition['fields'], $row['data'] ?? array( 'active' => true ) );
+        if ( 'message' === $kind ) { Communications::template_button( 'kat-data-template_id', 'kat-data-name', 'kat-data-body' ); }
     }
     private static function record_table( string $kind ): void {
         $page = max( 1, absint( $_GET['paged'] ?? 1 ) ); $result = Registry::list( $kind, $page );
         echo '<div class="tablenav top"><div class="tablenav-pages"><span class="displaying-num">' . esc_html( sprintf( _n( '%s item', '%s items', $result['total'] ), number_format_i18n( $result['total'] ) ) ) . '</span></div></div>';
         $columns = 'supplier' === $kind ? array( 'name' => 'Name', 'code' => 'Reference code', 'email' => 'Email', 'phone' => 'Phone', 'country' => 'Country', 'active' => 'Status' ) : array( 'name' => 'Name', 'code' => 'Reference code', 'active' => 'Status' );
+        if ( 'transition' === $kind ) { $columns = array( 'name' => 'Rule', 'from' => 'Current stage', 'to' => 'Allowed next stage', 'approval_reference' => 'Decision reference', 'active' => 'Status' ); }
         echo '<table class="wp-list-table widefat fixed striped"><thead><tr>';
         foreach ( $columns as $label ) { echo '<th scope="col">' . esc_html( $label ) . '</th>'; } echo '</tr></thead><tbody>';
         foreach ( $result['rows'] as $row ) {
@@ -119,6 +121,7 @@ final class NativeAdmin {
             foreach ( $columns as $key => $label ) {
                 echo '<td>';
                 if ( 'name' === $key ) { echo '<strong><a class="row-title" href="' . esc_url( $edit ) . '">' . esc_html( $row['data']['name'] ) . '</a></strong><div class="row-actions"><span class="edit"><a href="' . esc_url( $edit ) . '">Edit</a></span></div>'; }
+                elseif ( 'transition' === $kind && in_array( $key, array( 'from', 'to' ), true ) ) { echo esc_html( Workflow::STATES[ $row['data'][ $key ] ] ?? '' ); }
                 elseif ( 'active' === $key ) { echo $row['data']['active'] ? 'Active' : 'Inactive'; }
                 else { echo esc_html( ( 'code' === $key ? $row['code'] : ( $row['data'][ $key ] ?? '' ) ) ?: '—' ); }
                 echo '</td>';
@@ -204,12 +207,39 @@ final class NativeAdmin {
         else {
             foreach ( $parents as $operation => $parent ) { if ( $parent === $current ) { echo '<a class="button" href="' . esc_url( $url( $operation ) ) . '">' . esc_html( in_array( $operation, array( 'receive', 'produce', 'reserve' ), true ) ? 'Add new — ' . $tabs[ $operation ] : $tabs[ $operation ] ) . '</a> '; } }
         } echo '</p>';
+        $context_order = absint( $_GET['order_id'] ?? 0 );
+        if ( $context_order && current_user_can( 'edit_shop_order', $context_order ) && ( $order = wc_get_order( $context_order ) ) ) {
+            echo '<p><a href="' . esc_url( $order->get_edit_order_url() ) . '">Back to order #' . esc_html( $order->get_order_number() ) . '</a></p>';
+        }
         if ( isset( OperationsApi::ACTIONS[ $action ] ) ) {
             $retry_id = sanitize_key( $_GET['retry'] ?? '' );
             $retry = $retry_id ? get_transient( 'kat_inventory_' . get_current_user_id() . '_' . $retry_id ) : false;
             if ( ! is_array( $retry ) || $retry['operation'] !== $action ) { $retry = null; }
             echo '<h2>' . esc_html( $tabs[ $action ] ) . '</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="katukina_inventory"><input type="hidden" name="operation" value="' . esc_attr( $action ) . '"><input type="hidden" name="key" value="' . esc_attr( $retry['key'] ?? wp_generate_uuid4() ) . '">'; wp_nonce_field( 'kat-inventory-' . $action );
-            self::fields( self::operation_fields( $action ), $retry['data'] ?? array( 'form_id' => get_post_meta( absint( $_GET['product_id'] ?? 0 ), '_kat_form_record_id', true ), 'order_id' => absint( $_GET['order_id'] ?? 0 ) ?: '', 'loss' => '0' ) ); submit_button( $tabs[ $action ] ); echo '</form>';
+            $fields = self::operation_fields( $action );
+            $values = $retry['data'] ?? array( 'form_id' => get_post_meta( absint( $_GET['product_id'] ?? 0 ), '_kat_form_record_id', true ), 'order_id' => absint( $_GET['order_id'] ?? 0 ) ?: '', 'loss' => '0' );
+            if ( 'reserve' === $action && ! empty( $values['order_id'] ) && current_user_can( 'edit_shop_order', $values['order_id'] ) ) {
+                $order = wc_get_order( $values['order_id'] );
+                if ( ! $order ) { echo '<p>Order not found.</p></form></div>'; return; }
+                $line_id = absint( $values['line_id'] ?? $_GET['line_id'] ?? 0 );
+                $line = $order->get_items()[ $line_id ] ?? null;
+                if ( ! $line ) {
+                    echo '<h3>Select an order item</h3><ul>';
+                    foreach ( $order->get_items() as $item_id => $item ) {
+                        echo '<li><a href="' . esc_url( add_query_arg( array( 'line_id' => $item_id, 'retry' => false ), $url( 'reserve' ) ) ) . '">' . esc_html( $item->get_name() . ' × ' . $item->get_quantity() ) . '</a></li>';
+                    }
+                    echo '</ul></form></div>'; return;
+                }
+                try { $lots = Inventory::reservation_lots( $order, $line ); }
+                catch ( DomainError $error ) { echo '<p>' . esc_html( $error->getMessage() ) . '</p></form></div>'; return; }
+                echo '<p><a href="' . esc_url( $order->get_edit_order_url() ) . '">Order #' . esc_html( $order->get_order_number() ) . '</a> · ' . esc_html( $line->get_name() ) . '</p>';
+                if ( ! $lots ) { echo '<p>No available lots for this item in the order warehouse.</p></form></div>'; return; }
+                echo '<input type="hidden" name="data[order_id]" value="' . (int) $order->get_id() . '"><input type="hidden" name="data[line_id]" value="' . $line_id . '">';
+                unset( $fields['order_id'], $fields['line_id'] );
+                $fields['lot_id']['type'] = 'select'; $fields['lot_id']['options'] = array( '' => 'Choose a lot' ) + $lots;
+                $values['expires_at'] ??= gmdate( 'Y-m-d H:i:s', time() + MINUTE_IN_SECONDS * (int) get_option( 'katukina_reservation_minutes', 60 ) );
+            }
+            self::fields( $fields, $values ); submit_button( $tabs[ $action ] ); echo '</form>';
         } else { self::report( $action ); } echo '</div>';
     }
     public static function save_inventory(): void {
@@ -218,13 +248,16 @@ final class NativeAdmin {
             if ( ! isset( OperationsApi::ACTIONS[ $action ] ) || 'inventory' !== OperationsApi::ACTIONS[ $action ][0] ) { throw new DomainError( 'Unknown operation.' ); }
             $input = wp_unslash( $_POST['data'] ?? array() ); $input['key'] = sanitize_text_field( $_POST['key'] ?? '' ); $method = OperationsApi::ACTIONS[ $action ]; $result = Database::command( $action, $input, array( $method[1], $method[2] ) ); self::notice( 'Operation saved. Reference: ' . ( $result['id'] ?? $result['order_id'] ?? 'OK' ) );
             $url = add_query_arg( 'operation', in_array( $action, array( 'reserve', 'release' ), true ) ? 'reservations' : 'lots', admin_url( 'edit.php?post_type=product&page=katukina-lots' ) );
+            if ( 'reserve' === $action ) { $url = add_query_arg( 'order_id', absint( $input['order_id'] ), $url ); }
         } catch ( \Throwable $error ) {
             self::notice( 'Not saved: ' . $error->getMessage() . ' Your entries have been kept below.', 'error' );
             $retry_id = wp_generate_uuid4();
             $values = array_intersect_key( wp_unslash( $_POST['data'] ?? array() ), self::operation_fields( $action ) );
             $values = array_map( static fn($value) => is_scalar($value) ? sanitize_textarea_field((string)$value) : '', $values );
             set_transient( 'kat_inventory_' . get_current_user_id() . '_' . $retry_id, array( 'operation' => $action, 'key' => sanitize_text_field( $_POST['key'] ?? '' ), 'data' => $values ), HOUR_IN_SECONDS );
-            $url = add_query_arg( array( 'operation' => $action, 'retry' => $retry_id ), admin_url( 'edit.php?post_type=product&page=katukina-lots' ) );
+            $args = array( 'operation' => $action, 'retry' => $retry_id );
+            if ( 'reserve' === $action ) { $args['order_id'] = absint( $values['order_id'] ?? 0 ); }
+            $url = add_query_arg( $args, admin_url( 'edit.php?post_type=product&page=katukina-lots' ) );
         }
         wp_safe_redirect( $url ); exit;
     }
@@ -254,7 +287,7 @@ final class NativeAdmin {
     public static function customer_credit( $user ): void {
         if ( ! current_user_can( 'katukina_finance' ) || ! current_user_can( 'edit_user', $user->ID ) ) { return; } global $wpdb;
         $rows = $wpdb->get_results( $wpdb->prepare( 'SELECT currency,minor_unit,SUM(amount) balance FROM ' . Database::table( 'money' ) . " WHERE customer_id=%d AND kind='credit' GROUP BY currency,minor_unit", $user->ID ), ARRAY_A );
-        echo '<h2>Store credit</h2><p>Credit ledger for this customer. Automatic redemption at checkout is not yet available.</p>'; foreach ( $rows as $row ) { echo '<p>' . esc_html( $row['currency'] . ': ' . number_format( $row['balance'] / pow( 10, $row['minor_unit'] ), $row['minor_unit'], '.', '' ) ) . '</p>'; }
+        echo '<h2>Store credit</h2><p>Credit ledger for this customer. Checkout redemption depends on the enabled credit gateway, currency and available balance.</p>'; foreach ( $rows as $row ) { echo '<p>' . esc_html( $row['currency'] . ': ' . number_format( $row['balance'] / pow( 10, $row['minor_unit'] ), $row['minor_unit'], '.', '' ) ) . '</p>'; }
         wp_nonce_field( 'kat-credit-' . $user->ID, 'kat_credit_nonce' ); echo '<input type="hidden" name="kat_credit_key" value="' . esc_attr( wp_generate_uuid4() ) . '">'; $f = static fn( $label ) => array( 'label' => $label, 'type' => 'text', 'required' => false );
         self::fields( array( 'amount' => $f( 'Amount in minor units (leave blank for no change)' ), 'currency' => $f( 'Currency (ISO code)' ), 'minor_unit' => $f( 'Currency decimal places' ), 'reference' => $f( 'Unique reference' ), 'reason' => $f( 'Reason' ) ), array(), 'credit' );
     }

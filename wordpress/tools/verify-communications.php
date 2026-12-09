@@ -45,6 +45,16 @@ try {
     S::change( (int) $subscription['id'], 'unsubscribe', $token );
     $blocked = M::queue( $prefix . '-suppressed', $message, (int) $subscription['id'] ); $outbox[] = $blocked['id']; M::deliver( $blocked['id'] );
     $assert( 'suppressed' === $wpdb->get_var( $wpdb->prepare( 'SELECT state FROM ' . D::table( 'outbox' ) . ' WHERE id=%d', $blocked['id'] ) ) && 1 === count( $transport->sent ), 'consent checked again immediately before delivery' );
+    $message_id = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . D::table( 'inbox' ) . ' WHERE mailbox_id=%d', $mailbox_id ) );
+    $reply_key = wp_generate_uuid4();
+    $reply = M::queue_reply( $message_id, 'Reply subject', 'Operator reply', $reply_key );
+    $outbox[] = (int) $reply['id'];
+    $assert( $reply === M::queue_reply( $message_id, 'Reply subject', 'Operator reply', $reply_key ), 'retry queues the same reply once' );
+    $envelope = json_decode( $wpdb->get_var( $wpdb->prepare( 'SELECT payload FROM ' . D::table( 'outbox' ) . ' WHERE id=%d', $reply['id'] ) ), true );
+    $assert( $envelope['from'] === $mailbox['data']['email'] && $envelope['to'] === 'sender@example.invalid' && $envelope['inbox_id'] === $message_id, 'reply derives addresses and conversation from the received message' );
+    $invalid = false;
+    try { M::queue_reply( $message_id, 'Hi', 'Hello {{name}}', wp_generate_uuid4() ); } catch ( DomainError $e ) { $invalid = true; }
+    $assert( $invalid, 'reply refuses unresolved template fields' );
     // Public signup must remain inactive until the signed confirmation is explicitly posted.
     $email = $prefix . '-confirm@example.invalid'; S::request( array( 'email' => $email, 'purpose' => 'marketing', 'consent' => true ) );
     foreach ( R::all( 'subscription' ) as $candidate ) { if ( $candidate['data']['email'] === $email ) { $pending = $candidate; $records[] = (int) $candidate['id']; } }

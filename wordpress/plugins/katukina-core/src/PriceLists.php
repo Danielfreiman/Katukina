@@ -52,9 +52,15 @@ final class PriceLists {
         add_filter( 'woocommerce_cart_shipping_packages', static function ( $packages ) { foreach ( $packages as &$package ) { $package['katukina_currency'] = get_woocommerce_currency(); $package['katukina_channel'] = Channels::current()['id'] ?? 0; } return $packages; } );
         add_filter( 'woocommerce_package_rates', static function ( $rates ) { if ( ! self::foreign() ) { return $rates; } return array_filter( $rates, static fn( $rate ) => 'katukina_carrier' === $rate->get_method_id() ); }, 30 );
         add_filter( 'woocommerce_available_payment_gateways', static function ( $gateways ) {
+            if ( isset( $gateways['bacs'] ) ) {
+                $currencies = array_filter( (array) $gateways['bacs']->get_option( 'katukina_bank_currencies', array() ) );
+                // Existing installations with no selection keep transfers in their native store currency.
+                $currencies = $currencies ?: array( get_option( 'woocommerce_currency' ) );
+                if ( ! in_array( get_woocommerce_currency(), $currencies, true ) ) { unset( $gateways['bacs'] ); }
+            }
             if ( ! self::foreign() ) { return $gateways; }
-            $supported = apply_filters( 'katukina_multicurrency_gateways', array( 'katukina_credit', 'katukina_local_test' ), self::$currency );
-            if ( isset( $gateways['bacs'] ) && in_array( self::$currency, (array) $gateways['bacs']->get_option( 'katukina_bank_currencies', array() ), true ) ) { $supported[] = 'bacs'; }
+            $supported = apply_filters( 'katukina_multicurrency_gateways', array( 'katukina_credit', 'katukina_local_test', 'katukina_worldpay_try', 'bacs' ), self::$currency );
+            if ( isset( $gateways['katukina_wise'] ) && $gateways['katukina_wise']->supports_currency( self::$currency ) ) { $supported[] = 'katukina_wise'; }
             return array_intersect_key( $gateways, array_flip( $supported ) );
         }, 30 );
         add_action( 'woocommerce_store_api_checkout_update_order_from_request', static function ( $order ) {

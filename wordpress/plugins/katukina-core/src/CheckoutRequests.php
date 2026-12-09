@@ -27,7 +27,17 @@ final class CheckoutRequests {
         self::$context = compact( 'key', 'fingerprint', 'lock' );
         $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Database::table( 'commands' ) . ' WHERE idempotency_key=%s', $key ), ARRAY_A );
         if ( $row && ! hash_equals( $row['fingerprint'], $fingerprint ) ) { self::unlock(); return new \WP_Error( 'katukina_checkout_conflict', 'This request key was used for a different checkout.', array( 'status' => 409 ) ); }
-        if ( $row && null !== $row['result'] ) { $result = json_decode( $row['result'], true ); self::unlock(); return new \WP_REST_Response( $result ); }
+        if ( $row && null !== $row['result'] ) {
+            $result = json_decode( $row['result'], true );
+            self::unlock();
+            if ( 'katukina_worldpay_try' === $request->get_param( 'payment_method' ) ) {
+                $order = wc_get_order( $result['order_id'] );
+                $url = $order ? WorldpayTry::active_link( $order ) : '';
+                if ( '' === $url ) { return new \WP_Error( 'katukina_payment_link_expired', sprintf( 'The payment link is no longer available. Contact the shop about order #%d.', $result['order_id'] ), array( 'status' => 409 ) ); }
+                $result['payment_result']['redirect_url'] = $url;
+            }
+            return new \WP_REST_Response( $result );
+        }
         // Recover an interrupted response after the test gateway saved the order.
         $orders = wc_get_orders( array( 'limit' => 1, 'meta_query' => array( array( 'key' => '_katukina_checkout_key', 'value' => $key ) ) ) );
         if ( $orders && 'yes' === $orders[0]->get_meta( '_katukina_test_order' ) && 'on-hold' === $orders[0]->get_status() ) {

@@ -1,8 +1,14 @@
 import { expect, test } from "@playwright/test";
 import type { Address, Cart, CommerceConfig } from "../lib/commerce/types";
 
-for (const bundled of [true, false]) {
-  test(`checkout deduplicates startup and reviews entered details (bundled: ${bundled})`, async ({
+const scenarios = [
+  { bundled: true, gateway: "katukina_local_test" },
+  { bundled: false, gateway: "katukina_local_test" },
+  { bundled: true, gateway: "katukina_wise" },
+  { bundled: true, gateway: "katukina_worldpay_try" },
+];
+for (const { bundled, gateway } of scenarios) {
+  test(`checkout reviews details and handles ${gateway} (bundled: ${bundled})`, async ({
     page,
   }) => {
     const emptyAddress: Address = {
@@ -17,11 +23,11 @@ for (const bundled of [true, false]) {
     };
     const config: CommerceConfig = {
       destination: "GB",
-      currencies: ["USD"],
-      local_checkout: true,
+      currencies: ["GBP"],
+      local_checkout: gateway === "katukina_local_test",
       countries: { GB: "United Kingdom" },
-      currency: "USD",
-      payment_method: "katukina_local_test",
+      currency: "GBP",
+      payment_method: gateway === "katukina_local_test" ? gateway : null,
       notices: {},
     };
     const cart: Cart = {
@@ -29,8 +35,8 @@ for (const bundled of [true, false]) {
         katukina: {
           payment_options: [
             {
-              id: "katukina_local_test",
-              title: "Local test",
+              id: gateway,
+              title: gateway,
               description: "No payment",
             },
           ],
@@ -46,7 +52,7 @@ for (const bundled of [true, false]) {
           images: [],
           totals: {
             line_total: "1000",
-            currency_code: "USD",
+            currency_code: "GBP",
             currency_minor_unit: 2,
           },
         },
@@ -59,7 +65,7 @@ for (const bundled of [true, false]) {
       shipping_address: emptyAddress,
       billing_address: emptyAddress,
       totals: {
-        currency_code: "USD",
+        currency_code: "GBP",
         currency_minor_unit: 2,
         total_items: "1000",
         total_discount: "0",
@@ -69,6 +75,9 @@ for (const bundled of [true, false]) {
       },
     };
     if (bundled) cart.extensions!.katukina!.checkout_config = config;
+    const hostedUrl = "https://payments.worldpay.com/app/hpp/integration/transaction/browser-fixture";
+    let checkoutAttempts = 0;
+    await page.route(hostedUrl, (route) => route.fulfill({ body: "Hosted test page" }));
     let configRequests = 0;
     let cartRequests = 0;
     let submitted:
@@ -86,6 +95,13 @@ for (const bundled of [true, false]) {
       } else if (action === "address") {
         submitted = route.request().postDataJSON();
         await route.fulfill({ json: cart });
+      } else if (action === "checkout") {
+        checkoutAttempts++;
+        expect(route.request().postDataJSON().payment_method).toBe(gateway);
+        await route.fulfill({ json: {
+          order_id: 123, status: "pending",
+          payment_result: { redirect_url: checkoutAttempts === 1 ? "https://wrong.example.invalid/" : hostedUrl },
+        } });
       } else {
         await route.fulfill({
           status: 400,
@@ -116,9 +132,11 @@ for (const bundled of [true, false]) {
     await page
       .getByRole("button", { name: "Review address and totals", exact: true })
       .click();
-    await expect(
-      page.getByRole("button", { name: "Place local test order — no payment" }),
-    ).toBeEnabled();
+    const place = page.getByRole("button", {
+      name: gateway === "katukina_local_test" ? "Place local test order — no payment" : "Place order",
+      exact: true,
+    });
+    await expect(place).toBeEnabled();
     expect(submitted?.billing_address.email).toBe(details.Email);
     expect(submitted?.shipping_address).toMatchObject({
       first_name: "Local",
@@ -127,5 +145,16 @@ for (const bundled of [true, false]) {
       city: "London",
       postcode: "SW1A 1AA",
     });
+    if (gateway === "katukina_wise") {
+      await place.click();
+      await expect(page.getByText("Your order is awaiting a Wise transfer.", { exact: false })).toBeVisible();
+    }
+    if (gateway === "katukina_worldpay_try") {
+      await place.click();
+      await expect(page.getByText("Worldpay did not return a valid payment link.")).toBeVisible();
+      await place.click();
+      await expect(page).toHaveURL(hostedUrl);
+      await expect(page.getByText("Hosted test page")).toBeVisible();
+    }
   });
 }

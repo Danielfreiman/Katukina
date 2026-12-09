@@ -33,6 +33,7 @@ final class Communications {
             }
         } );
         add_action( 'admin_menu', static function () { add_submenu_page( 'users.php', 'Unified inbox', 'Unified inbox', 'katukina_crm', 'katukina-inbox', array( self::class, 'inbox' ) ); } );
+        add_action( 'admin_post_katukina_inbox_reply', array( self::class, 'save_reply' ) );
         add_action( 'admin_post_katukina_message_link', array( self::class, 'link_message' ) );
         add_action( 'katukina_record_detail', array( self::class, 'record_detail' ), 10, 2 );
         add_action( 'admin_post_katukina_queue_campaign', static function () {
@@ -186,8 +187,70 @@ final class Communications {
         foreach ( $rows as $row ) { echo '<tr>'; foreach ( $row as $value ) { echo '<td>' . esc_html( (string) $value ) . '</td>'; } echo '</tr>'; } echo '</tbody></table><p>Most recent 100 records.</p>';
     }
 
+    public static function template_button( string $selector, string $subject, string $body ): void {
+        $templates = array();
+        foreach ( Registry::all( 'template' ) as $template ) {
+            if ( $template['data']['active'] ) {
+                $templates[ $template['id'] ] = array_intersect_key( $template['data'], array_flip( array( 'subject', 'body' ) ) );
+            }
+        }
+        if ( ! $templates ) { return; }
+        $plugin = dirname( __DIR__ ) . '/katukina-core.php';
+        wp_enqueue_script( 'katukina-mail-template', plugins_url( 'assets/mail-template.js', $plugin ), array(), (string) filemtime( dirname( $plugin ) . '/assets/mail-template.js' ), true );
+        echo '<button type="button" class="button" data-kat-template="' . esc_attr( wp_json_encode( $templates ) ) . '" data-select="' . esc_attr( $selector ) . '" data-subject="' . esc_attr( $subject ) . '" data-body="' . esc_attr( $body ) . '">Insert selected template</button>';
+    }
+
+    private static function reply_editor( int $id ): void {
+        global $wpdb;
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Database::table( 'inbox' ) . ' WHERE id=%d', $id ), ARRAY_A );
+        if ( ! $row ) { echo '<p>Message not found.</p>'; return; }
+        echo '<h2>Reply to ' . esc_html( $row['sender'] ) . '</h2><p>' . esc_html( $row['subject'] ) . '</p>';
+        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="katukina_inbox_reply"><input type="hidden" name="message_id" value="' . $id . '"><input type="hidden" name="key" value="' . esc_attr( wp_generate_uuid4() ) . '">';
+        wp_nonce_field( 'kat-reply-' . $id );
+        echo '<p><label>Template <select id="kat-reply-template"><option value="">Choose a template</option>';
+        foreach ( Registry::all( 'template' ) as $template ) {
+            if ( $template['data']['active'] ) { echo '<option value="' . (int) $template['id'] . '">' . esc_html( $template['data']['name'] ) . '</option>'; }
+        }
+        echo '</select></label> ';
+        self::template_button( 'kat-reply-template', 'kat-reply-subject', 'kat-reply-body' );
+        echo '</p><p><label>Subject <input class="regular-text" id="kat-reply-subject" name="subject" required value="' . esc_attr( 'Re: ' . $row['subject'] ) . '"></label></p>';
+        echo '<p><label>Reply<br><textarea class="large-text" id="kat-reply-body" name="body" rows="8" required></textarea></label></p>';
+        submit_button( 'Queue reply' );
+        echo '</form>';
+    }
+
+    public static function queue_reply( int $id, string $subject, string $body, string $key ): array {
+        global $wpdb;
+        $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Database::table( 'inbox' ) . ' WHERE id=%d', $id ), ARRAY_A );
+        if ( ! $row ) { throw new DomainError( 'Message not found.', 404 ); }
+        $box = Registry::get( (int) $row['mailbox_id'], 'mailbox' )['data'];
+        $transports = apply_filters( 'katukina_message_transports', array() );
+        if ( ! ( ( $transports[ $box['provider'] ] ?? null ) instanceof MessageTransport ) ) { throw new DomainError( 'Configure an outgoing transport for this mailbox first.', 409 ); }
+        $subject = sanitize_text_field( $subject ); $body = sanitize_textarea_field( $body );
+        if ( ! wp_is_uuid( $key, 4 ) || '' === $subject || '' === $body || strlen( $body ) > 200000 || preg_match( '/{{[^}]+}}/', $subject . $body ) ) {
+            throw new DomainError( 'Enter the subject and reply, and replace any remaining template fields.' );
+        }
+        return self::queue( 'reply:' . $id . ':' . $key, array( 'inbox_id' => $id, 'to' => $row['sender'], 'from' => $box['email'], 'transport' => $box['provider'], 'subject' => $subject, 'body' => $body ) );
+    }
+
+    public static function save_reply(): void {
+        if ( ! current_user_can( 'katukina_crm' ) ) { wp_die( 'CRM permission required.', '', array( 'response' => 403 ) ); }
+        $id = absint( $_POST['message_id'] ?? 0 ); check_admin_referer( 'kat-reply-' . $id );
+        try {
+            self::queue_reply( $id, wp_unslash( $_POST['subject'] ?? '' ), wp_unslash( $_POST['body'] ?? '' ), sanitize_text_field( $_POST['key'] ?? '' ) );
+            NativeAdmin::notice( 'Reply queued.' );
+        } catch ( DomainError $error ) {
+            wp_die( esc_html( $error->getMessage() ), 'Reply not queued', array( 'response' => $error->status, 'back_link' => true ) );
+        }
+        wp_safe_redirect( admin_url( 'users.php?page=katukina-inbox' ) ); exit;
+    }
+
     public static function inbox(): void {
         if ( ! current_user_can( 'katukina_crm' ) ) { wp_die( 'CRM permission required.', '', array( 'response' => 403 ) ); }
+        if ( ! empty( $_GET['reply_to'] ) ) {
+            echo '<div class="wrap"><h1>Unified inbox</h1><a href="' . esc_url( admin_url( 'users.php?page=katukina-inbox' ) ) . '">Back to inbox</a>';
+            self::reply_editor( absint( $_GET['reply_to'] ) ); echo '</div>'; return;
+        }
         global $wpdb; $account = absint( $_GET['mailbox_id'] ?? 0 ); $page = max( 1, absint( $_GET['paged'] ?? 1 ) );
         echo '<div class="wrap"><h1>Unified inbox</h1><p>Mailbox synchronization runs in the background. Provider credentials belong in server-side secret storage.</p><form method="get"><input type="hidden" name="page" value="katukina-inbox"><label>Account <select name="mailbox_id"><option value="0">All accounts</option>';
         foreach ( Registry::all( 'mailbox' ) as $box ) { echo '<option value="' . esc_attr( $box['id'] ) . '" ' . selected( $account, $box['id'], false ) . '>' . esc_html( $box['data']['email'] ) . '</option>'; } echo '</select></label> <button class="button">Filter</button></form>';
@@ -196,7 +259,7 @@ final class Communications {
         foreach ( $rows as $row ) {
             echo '<div class="postbox" style="padding:16px"><h2>' . esc_html( $row['subject'] ) . '</h2><p>' . esc_html( $row['sender'] . ' · ' . $row['received_at'] . ' UTC' ) . '</p><details><summary>Read message</summary><pre style="white-space:pre-wrap">' . esc_html( $row['body'] ) . '</pre></details><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="katukina_message_link"><input type="hidden" name="message_id" value="' . esc_attr( $row['id'] ) . '">'; wp_nonce_field( 'kat-message-' . $row['id'] );
             foreach ( array( 'order_id' => 'Order ID', 'contact_id' => 'Contact ID', 'supplier_id' => 'Supplier ID' ) as $field => $label ) { echo '<label>' . esc_html( $label ) . ' <input type="number" min="0" name="' . esc_attr( $field ) . '" value="' . esc_attr( $row[ $field ] ) . '"></label> '; }
-            echo '<button class="button">Save associations</button></form></div>';
+            echo '<button class="button">Save associations</button></form><a class="button" href="' . esc_url( add_query_arg( 'reply_to', $row['id'] ) ) . '">Reply</a></div>';
         }
         if ( ! $rows ) { echo '<p>No synchronized messages. Configure an authorized provider in the mailbox settings.</p>'; }
         if ( $page > 1 ) { echo '<a href="' . esc_url( add_query_arg( 'paged', $page - 1 ) ) . '">Previous</a> '; } if ( count( $rows ) === 50 ) { echo '<a href="' . esc_url( add_query_arg( 'paged', $page + 1 ) ) . '">Next</a>'; }

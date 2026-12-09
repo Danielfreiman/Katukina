@@ -134,6 +134,21 @@ final class Inventory {
         self::release_one( $row, 'released', Database::reason( $input ) );
         return array( 'id' => $id, 'state' => 'released' );
     }
+    /** Read-only choices. reserve() checks balances and eligibility again inside the transaction. */
+    public static function reservation_lots( \WC_Order $order, \WC_Order_Item_Product $item ): array {
+        $workflow = Workflow::get( $order->get_id() );
+        $warehouse = Registry::get( (int) $workflow['channel_id'], 'channel' )['data'];
+        $options = array();
+        foreach ( NativeStock::lots( $item->get_variation_id() ?: $item->get_product_id() ) as $lot ) {
+            $available = (int) $lot['balance'] - (int) $lot['reserved'];
+            $details = json_decode( $lot['data'], true );
+            if ( $available <= 0 || (int) $lot['company_id'] !== (int) $warehouse['company_id'] || (int) $lot['warehouse_id'] !== (int) $warehouse['warehouse_id']
+                || ( ! empty( $details['expiry'] ) && $details['expiry'] < gmdate( 'Y-m-d' ) ) ) { continue; }
+            $options[ $lot['id'] ] = $lot['code'] . ' · ' . Database::number( $available ) . ' available';
+        }
+        return $options;
+    }
+
     public static function reserve( array $input ): array {
         global $wpdb;
         self::expire(); $reason = Database::reason( $input );
@@ -151,7 +166,7 @@ final class Inventory {
         Registry::get( (int) $channel['company_id'], 'company' ); Registry::get( (int) $channel['warehouse_id'], 'warehouse' );
         if ( (int) $channel['company_id'] !== (int) $lot['company_id'] || (int) $channel['warehouse_id'] !== (int) $lot['warehouse_id'] ) { throw new DomainError( 'The lot does not belong to the channel company and warehouse.', 409 ); }
         $line_id = Registry::positive_id( $input['line_id'] ?? 0 ); $line = $order ? $order->get_item( $line_id ) : null;
-        if ( ! $line instanceof \WC_Order_Item_Product || (int) ( $line->get_variation_id() ?: $line->get_product_id() ) !== (int) $form['product_id'] ) { throw new DomainError( 'The order item does not match the packaging.' ); }
+        if ( ! $line instanceof \WC_Order_Item_Product || (int) $line->get_order_id() !== $order_id || (int) ( $line->get_variation_id() ?: $line->get_product_id() ) !== (int) $form['product_id'] ) { throw new DomainError( 'The order item does not match the packaging.' ); }
         $quantity = Database::quantity( $input['quantity'] ?? '' );
         $allocated = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COALESCE(SUM(quantity),0) FROM ' . Database::table( 'reservations' ) . " WHERE order_id=%d AND line_id=%d AND state IN ('active','fulfilled')", $order_id, $line_id ) );
         if ( $allocated + $quantity > Database::quantity( (string) $line->get_quantity() ) ) { throw new DomainError( 'The reservation exceeds the order item quantity.', 409 ); }
