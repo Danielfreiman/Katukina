@@ -178,7 +178,7 @@ html .header-categories::before {
   transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
 }
 .header-wrap .departments-grid a:is(:hover, :focus-visible) {
-  background: var(--green);
+  background: var(--green) url("/images/home/category-band/category-band-overlay.webp") center / 1100px auto repeat;
   color: var(--warm-white);
   border-color: var(--green);
   text-decoration: none;
