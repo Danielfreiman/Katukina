@@ -2336,6 +2336,21 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
 .favorite-list { padding: 0; }
 .favorite-list li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dadfd9; padding: .5rem 0; }
 
+.mh-giftshop-banner::after,
+.mh-discover-layout .mh-campaign::after,
+.mh-promotion-card::after,
+.mh-banner-artwork-layout::after,
+.category-campaign::after,
+.category-subscribe::after,
+.category-reference .category-discovery > a::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: calc(var(--radius-card) - 4px);
+  pointer-events: none;
+}
+
 .editorial-band {
   padding: clamp(24px, calc(2vw + 8px), 36px) clamp(16px, 4vw, 48px) clamp(32px, calc(3vw + 8px), 48px);
   background: url("/images/home/category-band/category-band-overlay.webp") center / 1100px auto repeat,
