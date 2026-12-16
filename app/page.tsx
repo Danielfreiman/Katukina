@@ -190,11 +190,7 @@ export default async function Home() {
       (category) => category.slug === item.slug && category.count > 0,
     ),
   );
-  const sale = categories.find(
-    (category) => category.slug === "exclusive-sale",
-  );
   const [
-    offers,
     newest,
     collections,
     incense,
@@ -202,7 +198,6 @@ export default async function Home() {
     heroSlides,
     campaignProducts,
   ] = await Promise.all([
-    products(sale ? { category: sale.id } : { on_sale: "true" }),
     products({ orderby: "date", order: "desc" }),
     Promise.all(
       available.map(async (item) => ({
@@ -548,15 +543,6 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      {offers.length > 0 && (
-        <div className="mh-wrap">
-          <HomeRail
-            title="Exclusive Sale"
-            href={sale ? "/collections/exclusive-sale" : "/shop?sale=1"}
-            products={offers}
-          />
-        </div>
-      )}
       {collections.length > 0 && (
         <div className="mh-wrap">
           <HomeCollectionTabs collections={collections} />
