@@ -1,3 +1,4 @@
+import { publicImageUrl } from "@/lib/public-image";
 import { RitualArt } from "@/components/home/ritual-art";
 import { getRitualArt } from "@/lib/ritual-art";
 import { productPath } from "@/lib/commerce/public-paths";
@@ -49,29 +50,42 @@ const campaigns = [
   ],
 ] as const;
 const categories = [
-  ["Rapé", "rape", "/images/home/promotion-cards/01-rape.webp"],
-  [
-    "Kuripe & Tepi",
-    "kuripe-and-tepi",
-    "/images/home/promotion-cards/02-kuripe-tepi.webp",
-  ],
-  [
-    "Ceremonial Tea",
-    "ceremonial-tea",
-    "/images/home/promotion-cards/03-herbal-teas.webp",
-  ],
-  ["Mapacho", "mapacho", "/images/collections/banners/desktop/raw-tabaco.webp"],
-  [
-    "Sacred Incense",
-    "sacred-incense",
-    "/images/collections/banners/desktop/sacred-incense.webp",
-  ],
-  [
-    "Botanicals",
-    "botanicals",
-    "/images/collections/banners/desktop/plant-extracts.webp",
-  ],
+  ["Rapé", "rape", "Amazonian rapé blends"],
+  ["Kuripe & Tepi", "kuripe-and-tepi", "Rapé applicators"],
+  ["Sananga", "sananga", "Drops and root bark"],
+  ["Ceremonial Tea", "ceremonial-tea", "Loose and pressed teas"],
+  ["Mapacho", "mapacho", "Tobacco leaves and powders"],
+  ["Sacred Incense", "sacred-incense", "Resins and scented woods"],
+  ["Botanicals", "botanicals", "Leaves, seeds and bark"],
 ] as const;
+
+async function CategoryCards() {
+  return Promise.all(
+    categories.map(async ([name, slug, description]) => {
+      const base = "/images/home/shop-by-category";
+      const [desktop, mobile] = await Promise.all([
+        publicImageUrl(`${base}/desktop/${slug}.webp`),
+        publicImageUrl(`${base}/mobile/${slug}.webp`),
+      ]);
+      return (
+        <Link
+          key={slug}
+          href={`/collections/${slug}`}
+          className={slug === "rape" ? "category-featured" : undefined}
+        >
+          {(desktop || mobile) && (
+            <picture>
+              {mobile && <source media="(max-width: 700px)" srcSet={mobile} />}
+              <img src={desktop || mobile || undefined} alt="" loading="lazy" />
+            </picture>
+          )}
+          <strong>{name}</strong>
+          <span>{description}</span>
+        </Link>
+      );
+    }),
+  );
+}
 
 async function card(product: Product): Promise<HomeProduct> {
   const options = (await getVariations(product)).filter(canPurchase);
@@ -187,16 +201,8 @@ export default async function Home() {
       >
         <h2 id="shop-by-category">Shop by Category</h2>
         <div className="review-photos">
-          {categories.map(([name, slug, image]) => (
-            <Link key={slug} href={`/collections/${slug}`}>
-              <img src={image} alt="" loading="lazy" />
-              <strong>{name}</strong>
-            </Link>
-          ))}
+          <CategoryCards />
         </div>
-        <Link className="text-link" href="/collections">
-          View All Categories
-        </Link>
       </section>
       <div className="mh-wrap" id="featured-products">
         <HomeRail

@@ -23,7 +23,11 @@ test("reviewed homepage links, responsive order and unique products", async ({
       "/collections/" + href,
     );
   }
-  await expect(page.locator(".review-photos a")).toHaveCount(6);
+  const categories = page.locator(".review-photos a");
+  await expect(categories).toHaveCount(7);
+  await expect(categories.first()).toHaveAttribute("href", "/collections/rape");
+  await expect(categories.nth(1)).toHaveAttribute("href", "/collections/kuripe-and-tepi");
+  await expect(categories.nth(2)).toHaveAttribute("href", "/collections/sananga");
   await expect(
     page.getByRole("link", { name: "Explore All Projects" }),
   ).toHaveAttribute("href", "https://www.conexaoancestral.org/projects");

@@ -1,0 +1,27 @@
+KATUKINA | SHOP BY CATEGORY | DESKTOP
+public/images/home/shop-by-category/desktop/
+
+EXPORTAÇÃO
+Crie 7 arquivos WebP em sRGB nesta pasta. Use os nomes exatos abaixo.
+As dimensões indicam largura × altura da arte em pixels.
+A outra pasta usa os mesmos nomes com enquadramentos próprios.
+
+Categoria          Arquivo                   Dimensões
+Rapé               rape.webp                 1440 × 672 px
+Kuripe & Tepi      kuripe-and-tepi.webp       720 × 720 px
+Sananga            sananga.webp               720 × 720 px
+Ceremonial Tea     ceremonial-tea.webp        720 × 720 px
+Mapacho            mapacho.webp              1080 × 600 px
+Sacred Incense     sacred-incense.webp       1080 × 600 px
+Botanicals         botanicals.webp           1080 × 600 px
+
+COMPOSIÇÃO
+Acima de 980 px, a primeira linha tem quatro cards, com Rapé em destaque na primeira posição. A segunda linha tem três cards.
+Reserve o canto superior esquerdo para título e descrição. Deixe essa área com poucos detalhes nos primeiros 45% da altura.
+Posicione o produto à direita, levemente abaixo do centro.
+Exporte a imagem até as bordas, sem texto, degradê ou cantos arredondados. O site aplica esses elementos.
+O fundo preenche o card com recorte central. De 701 a 980 px, o site usa estas mesmas artes em cards mais horizontais. Rapé ocupa a primeira linha e os outros cards aparecem em pares. Nas artes quadradas, o recorte pode retirar 25% do topo e 25% da base. Mantenha o produto na faixa central da altura, um pouco à direita, especialmente nas artes quadradas e em Rapé.
+
+CONFERÊNCIA
+Salve os arquivos nesta pasta e recarregue a home. Confira a leitura e o recorte.
+Se faltar uma versão, a outra será usada nos dois formatos. Sem as duas, o card fica verde.
