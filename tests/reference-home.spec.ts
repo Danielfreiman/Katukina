@@ -53,10 +53,9 @@ test("modern home uses real products and keeps rails, collections and responsive
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.getByRole("tablist", { name: "Product collections" })).toHaveCount(0);
   const articles = page.locator(".mh-arrivals-layout + .mh-journal article a");
-  await expect(articles).toHaveCount(3);
-  await expect(articles.first()).toHaveAttribute("href", "/journal/jericho-rose");
-  await expect(articles.nth(1)).toHaveAttribute("href", "/journal/applicators");
-  await expect(articles.last()).toHaveAttribute("href", "/journal/palosanto");
+  await expect(articles).toHaveCount(4);
+  await expect(articles).toHaveText(["The Yawanawa", "Rose of Jericho", "The Apurin\u00e3", "The Nukini"]);
+  await expect(page.locator(".mh-journal .mh-button")).toHaveAttribute("href", "/journal");
   const firstProduct = rail.locator(".rh-product").first();
   const target = await firstProduct
     .locator(".rh-product-cta")

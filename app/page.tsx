@@ -1,4 +1,3 @@
-import { archiveStories } from "./journal/archive";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -184,6 +183,37 @@ function Campaign({
     </article>
   );
 }
+const journalPicks = [
+  {
+    title: "The Yawanawa",
+    category: "Community",
+    excerpt: "Along the Greg\u00f3rio River, the forest shapes Yawanawa life and traditions.",
+    href: "/journal/yawanawa",
+    image: "yawanawa-2.webp",
+  },
+  {
+    title: "Rose of Jericho",
+    category: "Botany",
+    excerpt: "How a plant that opens with water became a symbol of renewal.",
+    href: "/journal/jericho-rose",
+    image: "rose-of-jericho.jpg",
+  },
+  {
+    title: "The Apurin\u00e3",
+    category: "History",
+    excerpt: "Names, traditions and life along the Purus River in the Brazilian Amazon.",
+    href: "/journal/apurina",
+    image: "apurina-1.webp",
+  },
+  {
+    title: "The Nukini",
+    category: "Culture",
+    excerpt: "The story of a community in Acre and its efforts to revive cultural traditions.",
+    href: "/journal/nukini",
+    image: "nukini-1.webp",
+  },
+];
+
 export default async function Home() {
   const categories = await getCategories().catch(() => []);
   const available = departments.filter((item) =>
@@ -292,8 +322,6 @@ export default async function Home() {
     const hasBanner = /^[a-z0-9_-]+$/.test(collection.slug) && existsSync(path.join(process.cwd(), "public", banner));
     return { ...collection, image: hasBanner ? banner : null };
   });
-  const journalPicks = ["/journal/jericho-rose", "/journal/applicators", "/journal/palosanto"]
-    .flatMap((href) => archiveStories.filter((story) => story.href === href));
   const productCampaigns = campaignProducts.flatMap((product, index) =>
     product ? [{
       product: {
@@ -555,23 +583,23 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <section className="mh-wrap mh-journal" aria-label="From the Journal">
-        <SectionTitle title="From the Journal" href="/journal" link="View all articles" />
-        <div className="mh-journal-grid">
-          {journalPicks.map((story) => (
-            <article key={story.href}>
-              <img src={story.image} alt="" loading="lazy" />
-              <div>
+      <section className="mh-journal" aria-labelledby="home-journal-title">
+        <div className="mh-wrap">
+          <h2 id="home-journal-title">From the Journal</h2>
+          <div className="mh-journal-grid">
+            {journalPicks.map((story) => (
+              <article key={story.href}>
+                <img src={"/images/home/journal/" + story.image} alt="" loading="lazy" />
                 <span>{story.category}</span>
-                <h3>
-                  <Link href={story.href}>
-                    {story.title} <ArrowUpRight size={20} aria-hidden="true" />
-                  </Link>
-                </h3>
+                <h3><Link href={story.href}>{story.title}</Link></h3>
                 <p>{story.excerpt}</p>
-              </div>
-            </article>
-          ))}
+                <strong aria-hidden="true">Read article <ArrowUpRight size={16} /></strong>
+              </article>
+            ))}
+          </div>
+          <Link className="mh-button" href="/journal">
+            View all articles <ChevronRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
       <ConexaoAncestral />
