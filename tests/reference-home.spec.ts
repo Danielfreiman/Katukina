@@ -30,21 +30,41 @@ test("reviewed homepage links, responsive order and unique products", async ({
   await expect(
     page.getByRole("link", { name: "Projects Supported by Katukina.com" }),
   ).toHaveAttribute("href", "/projects");
-  expect(await page.locator("#featured-products .rh-product").count()).toBeLessThanOrEqual(6);
+  const featured = page.locator("#featured-products");
+  await expect(featured.locator(".rh-product").first()).toBeVisible();
+  const viewAll = featured.getByRole("link", { name: "View all" });
+  if (await viewAll.getAttribute("href") === "/shop") {
+    await expect(featured.locator(".rh-product")).toHaveCount(6);
+  } else {
+    await expect(viewAll).toHaveAttribute("href", "/shop?selection=best-sellers");
+    expect(await featured.locator(".rh-product").count()).toBeLessThanOrEqual(6);
+  }
   await expect(page.getByRole("tablist", { name: "Product collections" })).toHaveCount(0);
   const ids = await page
     .locator(".rh-product")
     .evaluateAll((els) => els.map((el) => el.getAttribute("data-product-id")));
   expect(new Set(ids).size).toBe(ids.length);
-  for (const width of [1440, 1024, 768, 390, 320]) {
+  for (const width of [1440, 1024, 768, 701, 700, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
-    await expect(
-      page.locator(width <= 700 ? ".review-story-mobile" : ".review-story"),
-    ).toBeVisible();
+    await expect(page.locator('main a[href="/about"]')).toHaveCount(1);
+    const sections = [
+      ".mh-hero", ".review-categories", "#featured-products", ".mh-banner-incense",
+      '.rh-rail[aria-label="New Arrivals"]',
+      ...(width <= 700 ? [".review-gift", ".review-story"] : [".review-story", ".review-gift"]),
+      "#conexao-ancestral",
+    ];
+    const boxes = await Promise.all(sections.map(selector => page.locator(selector).boundingBox()));
+    for (let i = 1; i < sections.length; i++) {
+      const before = boxes[i - 1]!;
+      const current = boxes[i]!;
+      const sideBySide = width > 700 && sections[i] === ".review-gift";
+      expect(sideBySide ? current.x - before.x - before.width : current.y - before.y - before.height,
+        sections[i] + " at " + width).toBeGreaterThanOrEqual(-1);
+    }
   }
 });

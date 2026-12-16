@@ -1,6 +1,5 @@
 .review-categories,
-.review-story-gifts,
-.review-story-mobile {
+.review-story-gifts {
   margin-block: clamp(32px, 5vw, 72px);
 }
 .review-categories {
@@ -44,33 +43,61 @@
   text-decoration: none;
   background: #f7f7f2;
 }
-.review-story-gifts a span,
-.review-story-mobile a {
+.review-story-gifts a span {
   text-decoration: underline;
   font-weight: 600;
 }
 .review-story-gifts .review-gift {
-  padding-right: 36%;
-  background: white url("/images/collections/banners/desktop/giftshop.webp")
-    right center/auto 100% no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: clamp(20px, 2vw, 28px);
+  color: var(--warm-white);
+  background: var(--leaf) url("/images/home/giftshop-banner/giftshop-desktop.webp")
+    center / cover no-repeat;
 }
-.review-story-mobile {
-  display: none;
+.modern-home :is(.mh-banner-incense, .review-gift)::after {
+  border: 2px solid rgb(255 255 255 / 32%);
+}
+.review-gift h2 {
+  color: inherit;
+  margin-bottom: 12px;
+}
+.review-gift p {
+  max-width: min(60%, 26ch);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.review-story-gifts .review-gift .mh-button {
+  margin-top: auto;
+  text-decoration: none;
+}
+.review-gift:is(:hover, :focus-visible) .mh-button {
+  background: var(--ink);
+  color: var(--warm-white);
+}
+@container (max-width: 340px) {
+  .review-gift p {
+    max-width: 48%;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 65%);
+  }
 }
 @media (max-width: 700px) {
   .review-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .review-story-mobile {
-    display: block;
-  }
-  .review-story {
-    display: none;
-  }
   .review-story-gifts {
     grid-template-columns: 1fr;
   }
-  .review-story-mobile p {
-    margin-bottom: 4px;
+  .review-story-gifts .review-gift {
+    order: -1;
   }
 }

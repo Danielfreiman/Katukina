@@ -1,5 +1,5 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
+import { RitualArt } from "@/components/home/ritual-art";
+import { getRitualArt } from "@/lib/ritual-art";
 import { productPath } from "@/lib/commerce/public-paths";
 import Link from "next/link";
 import { getHomeHeroSlides } from "@/lib/home-hero-media";
@@ -9,7 +9,7 @@ import {
   type HomeProduct,
 } from "@/components/home/reference-widgets";
 import { ConexaoAncestral } from "@/components/home/conexao-ancestral";
-import { getVariations } from "@/lib/commerce/catalog";
+import { getProducts, getVariations } from "@/lib/commerce/catalog";
 import { packageLabel } from "@/lib/commerce/package-label";
 import { getSelectionProducts } from "@/lib/commerce/discovery";
 import {
@@ -28,21 +28,21 @@ export const dynamic = "force-dynamic";
 const campaigns = [
   [
     "02",
-    "Indigenous Rapé from Brazil",
+    <><span className="mh-hero-rape-title">Indigenous</span> <span><em className="mh-hero-rape-title">Rapé</em> from Brazil</span></>,
     "Here you’ll find Rapé made by our tribal and non-tribal partners, alongside Katukina’s own house blends.",
     "Explore Rapé",
     "rape",
   ],
   [
     "01",
-    "Sacred Incense & Ceremonial Objects",
+    <><em>Sacred Incense</em> &amp; Ceremonial Objects</>,
     "Sometimes a ceremony begins with a single leaf of sage, a sliver of Palo Santo or a few grains of myrrh.",
     "Explore the Collection",
     "sacred-incense",
   ],
   [
     "03",
-    "The Spirit of Sananga",
+    <>The Spirit of <em className="mh-hero-sananga-title">Sananga</em></>,
     "Discover Sananga from the Matsés, Nukini and Kuntanawa tribes, as well as our own Katukina range.",
     "Explore Sananga",
     "sananga",
@@ -124,15 +124,37 @@ async function card(product: Product): Promise<HomeProduct> {
   };
 }
 
+async function catalogueHighlights(arrivals: Product[]) {
+  const excluded = new Set(arrivals.slice(0, 6).map(product => product.id));
+  const { data } = await getProducts({ per_page: 30, orderby: "date", order: "desc" })
+    .catch(() => ({ data: [] as Product[] }));
+  const categoriesSeen = new Set<number>();
+  const highlights: Product[] = [];
+  const remaining: Product[] = [];
+  for (const product of data) {
+    if (excluded.has(product.id)) continue;
+    const category = product.categories[0]?.id;
+    if (product.images[0]?.src && category && !categoriesSeen.has(category)) {
+      categoriesSeen.add(category);
+      highlights.push(product);
+    } else {
+      remaining.push(product);
+    }
+  }
+  return [...highlights, ...remaining].slice(0, 6);
+}
+
 export default async function Home() {
-  const [slides, best, arrivals] = await Promise.all([
+  const [slides, best, arrivals, ritualArt] = await Promise.all([
     getHomeHeroSlides(),
     getSelectionProducts("best-sellers", 6),
     getSelectionProducts("new-arrivals", 12),
+    getRitualArt(),
   ]);
-  const featuredIds = new Set(best.map((product) => product.id));
+  const featured = best.length ? best : await catalogueHighlights(arrivals);
+  const featuredIds = new Set(featured.map((product) => product.id));
   const [featuredCards, arrivalCards] = await Promise.all([
-    Promise.all(best.map(card)),
+    Promise.all(featured.map(card)),
     Promise.all(
       arrivals
         .filter((p) => !featuredIds.has(p.id))
@@ -179,33 +201,21 @@ export default async function Home() {
       <div className="mh-wrap" id="featured-products">
         <HomeRail
           title="Featured Products"
-          href="/shop?selection=best-sellers"
+          href={best.length ? "/shop?selection=best-sellers" : "/shop"}
           products={featuredCards}
         />
       </div>
-      <aside className="mh-wrap review-story-mobile">
-        <p>In 2015, we opened one of the first online shops for Rapé.</p>
-        <Link href="/about">Read Our Story</Link>
-      </aside>
       <div className="mh-wrap">
         <Link
           className="mh-banner mh-banner-incense mh-banner-artwork-layout"
           href="/collections/sacred-incense"
         >
-          {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-desktop.webp")) && (
-            <picture className="mh-ritual-art" aria-hidden="true">
-              {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-mobile.webp")) && (
-                <source media="(max-width: 640px)" srcSet="/images/home/ritual-banner/ritual-mobile.webp" />
-              )}
-              <img src="/images/home/ritual-banner/ritual-desktop.webp" alt="" width={2400} height={560} loading="lazy" />
-            </picture>
-          )}
+          <RitualArt initial={ritualArt} />
           <div className="mh-ritual-content">
-            <h2>Make Room for a Little Ritual</h2>
+            <h2>Make room for a little ritual.</h2>
+            <p>Explore sacred woods, fragrant resins and incense for your daily rituals.</p>
             <span className="mh-cta-lift">
-              <span className="mh-button mh-button-primary">
-                Explore Incense
-              </span>
+              <span className="mh-button mh-button-primary">Explore incense</span>
             </span>
           </div>
         </Link>
@@ -230,12 +240,9 @@ export default async function Home() {
           <span>Read Our Story</span>
         </Link>
         <Link href="/collections/giftshop" className="review-gift">
-          <h2>Gift Shop</h2>
-          <p>
-            Meaningful gifts for everyday rituals, special occasions and the
-            people you care about.
-          </p>
-          <span>Visit the Gift Shop</span>
+          <h2>Giftshop</h2>
+          <p>Discover shells, incense accessories and gifts for everyday rituals.</p>
+          <span className="mh-button">Giftshop</span>
         </Link>
       </section>
       <ConexaoAncestral />
