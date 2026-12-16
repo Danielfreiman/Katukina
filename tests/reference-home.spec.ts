@@ -30,6 +30,8 @@ test("reviewed homepage links, responsive order and unique products", async ({
   await expect(
     page.getByRole("link", { name: "Projects Supported by Katukina.com" }),
   ).toHaveAttribute("href", "/projects");
+  expect(await page.locator("#featured-products .rh-product").count()).toBeLessThanOrEqual(6);
+  await expect(page.getByRole("tablist", { name: "Product collections" })).toHaveCount(0);
   const ids = await page
     .locator(".rh-product")
     .evaluateAll((els) => els.map((el) => el.getAttribute("data-product-id")));

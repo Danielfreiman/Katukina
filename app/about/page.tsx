@@ -21,6 +21,7 @@ export default async function About() {
     <main id="content" className={styles.page}>
       <EditorialBreadcrumb title={title} />
       <header className={`editorial-band ${styles.intro}`}>
+        <div className={`shell ${styles.inner} ${styles.introInner}`}>
         <Image className={styles.symbol} src="/images/brand/katukina-tree.svg" width={108} height={56} alt="" />
         <h1>{title}</h1>
         <div>
@@ -29,6 +30,7 @@ export default async function About() {
             <h2>{opening.title}</h2>
             {opening.content}
           </section>}
+        </div>
         </div>
       </header>
       {sections.length > 0 && <div className={`shell ${styles.inner} ${styles.layout}`}>

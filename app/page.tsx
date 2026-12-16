@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { productPath } from "@/lib/commerce/public-paths";
 import Link from "next/link";
 import { getHomeHeroSlides } from "@/lib/home-hero-media";
@@ -125,8 +127,8 @@ async function card(product: Product): Promise<HomeProduct> {
 export default async function Home() {
   const [slides, best, arrivals] = await Promise.all([
     getHomeHeroSlides(),
-    getSelectionProducts("best-sellers", 12),
-    getSelectionProducts("new-arrivals", 24),
+    getSelectionProducts("best-sellers", 6),
+    getSelectionProducts("new-arrivals", 12),
   ]);
   const featuredIds = new Set(best.map((product) => product.id));
   const [featuredCards, arrivalCards] = await Promise.all([
@@ -134,7 +136,7 @@ export default async function Home() {
     Promise.all(
       arrivals
         .filter((p) => !featuredIds.has(p.id))
-        .slice(0, 12)
+        .slice(0, 6)
         .map(card),
     ),
   ]);
@@ -190,23 +192,14 @@ export default async function Home() {
           className="mh-banner mh-banner-incense mh-banner-artwork-layout"
           href="/collections/sacred-incense"
         >
-          {
+          {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-desktop.webp")) && (
             <picture className="mh-ritual-art" aria-hidden="true">
-              {
-                <source
-                  media="(max-width: 640px)"
-                  srcSet="/images/home/ritual-banner/ritual-incense-mobile.webp"
-                />
-              }
-              <img
-                src="/images/home/ritual-banner/ritual-incense-desktop.webp"
-                alt=""
-                width={2400}
-                height={560}
-                loading="lazy"
-              />
+              {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-mobile.webp")) && (
+                <source media="(max-width: 640px)" srcSet="/images/home/ritual-banner/ritual-mobile.webp" />
+              )}
+              <img src="/images/home/ritual-banner/ritual-desktop.webp" alt="" width={2400} height={560} loading="lazy" />
             </picture>
-          }
+          )}
           <div className="mh-ritual-content">
             <h2>Make Room for a Little Ritual</h2>
             <span className="mh-cta-lift">

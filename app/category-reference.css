@@ -2,8 +2,11 @@
 .category-reference .category-rail {
   position: relative;
   min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .category-reference .category-rail nav {
+  grid-area: 1 / 1;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
 }
@@ -26,6 +29,7 @@
 }
 .category-reference .category-rail-arrow {
   position: absolute;
+  grid-area: 1 / 1;
   z-index: 2;
   top: 50%;
   transform: translateY(-50%);
@@ -184,12 +188,14 @@
 .category-reference .category-discovery > a {
   position: relative;
   isolation: isolate;
-  flex: 0 0 clamp(104px, 9vw, 132px);
+  flex: 0 0 clamp(128px, 10vw, 148px);
+  min-height: 202px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px 8px;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 16px;
   color: var(--on-color);
   background: var(--leaf);
   border-radius: var(--radius-card);
@@ -200,6 +206,11 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
   text-decoration: none;
+}
+.category-reference .category-discovery > a > span:last-child {
+  display: grid;
+  align-content: center;
+  min-height: 2.5em;
 }
 .category-reference .category-discovery > a:is(:hover, :focus-visible) {
   background: var(--support-hover);
@@ -279,14 +290,6 @@
   filter: contrast(1.6);
   opacity: 1;
 }
-.category-reference .category-discovery > a::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgb(255 255 255 / 26%);
-  border-radius: calc(var(--radius-card) - 4px);
-  pointer-events: none;
-}
 .category-reference .category-subscribe h2 {
   color: inherit;
   font-family: var(--font-display);
@@ -325,7 +328,10 @@
     gap: 8px;
   }
   .category-reference .category-discovery > a {
-    flex-basis: 112px;
+    flex-basis: 124px;
+    min-height: 174px;
+    padding: 18px 14px;
+    gap: 12px;
   }
   .category-reference .category-discovery-photo {
     width: 64px;

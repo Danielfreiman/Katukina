@@ -61,31 +61,33 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   return (
     <>
       <header className="journal-intro editorial-band">
-        <Image
-          className="journal-symbol"
-          src="/images/brand/katukina-tree.svg"
-          alt=""
-          width={132}
-          height={72}
-        />
-        <h1>The Katukina Journal</h1>
-        <p>
-          Stories about botanicals, traditional tools and the communities behind
-          them.
-        </p>
-        <Link href="/about" className="text-link">
-          Our Story
-        </Link>
-        <label className="journal-search">
-          <Search size={18} aria-hidden="true" />
-          <input
-            type="search"
-            aria-label="Search the journal"
-            placeholder="Search the journal"
-            value={query}
-            onChange={(event) => updateSearch(event.target.value)}
+        <div className="shell journal-shell">
+          <Image
+            className="journal-symbol"
+            src="/images/brand/katukina-tree.svg"
+            alt=""
+            width={132}
+            height={72}
           />
-        </label>
+          <h1>The Katukina Journal</h1>
+          <p>
+            Stories about botanicals, traditional tools and the communities behind
+            them.
+          </p>
+          <Link href="/about" className="text-link">
+            Our Story
+          </Link>
+          <label className="journal-search">
+            <Search size={18} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search the journal"
+              placeholder="Search the journal"
+              value={query}
+              onChange={(event) => updateSearch(event.target.value)}
+            />
+          </label>
+        </div>
       </header>
       <div className="shell journal-shell">
         <div role="status" className="journal-status">

@@ -131,6 +131,7 @@ html .header-categories::before {
 }
 .header-wrap .category-navigation {
   height: 52px;
+  padding-inline: 5px;
   justify-content: flex-start;
   gap: 30px;
   font-family: var(--font-body);
