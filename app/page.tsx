@@ -1,3 +1,4 @@
+import { archiveStories } from "./journal/archive";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -290,8 +291,7 @@ export default async function Home() {
     const hasBanner = /^[a-z0-9_-]+$/.test(collection.slug) && existsSync(path.join(process.cwd(), "public", banner));
     return { ...collection, image: hasBanner ? banner : null };
   });
-  const beautyDesktop = existsSync(path.join(process.cwd(), "public/images/home/beauty-body-banner/beauty-body-desktop.webp"));
-  const beautyMobile = existsSync(path.join(process.cwd(), "public/images/home/beauty-body-banner/beauty-body-mobile.webp"));
+  const story = archiveStories.find((item) => item.href === "/journal/jericho-rose") ?? archiveStories[0];
   const productCampaigns = campaignProducts.flatMap((product, index) =>
     product ? [{
       product: {
@@ -553,26 +553,20 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <div className="mh-wrap">
-        <Link
-          className="mh-banner mh-banner-body mh-banner-artwork-layout"
-          href="/collections/beauty-and-body"
-        >
-          {(beautyDesktop || beautyMobile) && (
-            <picture className="mh-ritual-art" aria-hidden="true">
-              {beautyMobile && <source media="(max-width: 640px)" srcSet="/images/home/beauty-body-banner/beauty-body-mobile.webp" />}
-              <img src={`/images/home/beauty-body-banner/beauty-body-${beautyDesktop ? "desktop" : "mobile"}.webp`} alt="" width={2400} height={560} loading="lazy" />
-            </picture>
-          )}
-          <div className="mh-ritual-content">
-            <h2>A little nature. Every day.</h2>
-            <p>Botanical care for <span className="mh-body-copy-ending">your everyday rituals.</span></p>
-            <span className="mh-button">
-              Shop the collection
-            </span>
+      <section className="mh-wrap mh-journal" aria-label="From the Journal">
+        <SectionTitle title="From the Journal" href="/journal" link="View all articles" />
+        <article>
+          <img src={story.image} alt="" loading="lazy" />
+          <div>
+            <span>{story.category}</span>
+            <h3>{story.title}</h3>
+            <p>{story.excerpt}</p>
+            <Link href={story.href}>
+              Read article <ChevronRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-        </Link>
-      </div>
+        </article>
+      </section>
       <ConexaoAncestral />
       <ServiceStrip />
     </main>

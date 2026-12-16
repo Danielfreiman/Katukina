@@ -52,9 +52,9 @@ test("modern home uses real products and keeps rails, collections and responsive
     .toBeLessThan(2);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.getByRole("tablist", { name: "Product collections" })).toHaveCount(0);
-  await expect(page.locator(".mh-arrivals-layout + .mh-wrap .mh-banner-body")).toHaveAttribute(
+  await expect(page.locator(".mh-arrivals-layout + .mh-journal article a")).toHaveAttribute(
     "href",
-    "/collections/beauty-and-body",
+    "/journal/jericho-rose",
   );
   const firstProduct = rail.locator(".rh-product").first();
   const target = await firstProduct
