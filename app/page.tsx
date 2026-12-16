@@ -7,6 +7,7 @@ import {
   Truck,
   Package,
   Globe2,
+  ArrowUpRight,
   ChevronRight,
 } from "lucide-react";
 import { getCategories, getProduct, getProducts } from "@/lib/commerce/catalog";
@@ -291,7 +292,8 @@ export default async function Home() {
     const hasBanner = /^[a-z0-9_-]+$/.test(collection.slug) && existsSync(path.join(process.cwd(), "public", banner));
     return { ...collection, image: hasBanner ? banner : null };
   });
-  const story = archiveStories.find((item) => item.href === "/journal/jericho-rose") ?? archiveStories[0];
+  const journalPicks = ["/journal/jericho-rose", "/journal/applicators", "/journal/palosanto"]
+    .flatMap((href) => archiveStories.filter((story) => story.href === href));
   const productCampaigns = campaignProducts.flatMap((product, index) =>
     product ? [{
       product: {
@@ -555,17 +557,22 @@ export default async function Home() {
       </section>
       <section className="mh-wrap mh-journal" aria-label="From the Journal">
         <SectionTitle title="From the Journal" href="/journal" link="View all articles" />
-        <article>
-          <img src={story.image} alt="" loading="lazy" />
-          <div>
-            <span>{story.category}</span>
-            <h3>{story.title}</h3>
-            <p>{story.excerpt}</p>
-            <Link href={story.href}>
-              Read article <ChevronRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
+        <div className="mh-journal-grid">
+          {journalPicks.map((story) => (
+            <article key={story.href}>
+              <img src={story.image} alt="" loading="lazy" />
+              <div>
+                <span>{story.category}</span>
+                <h3>
+                  <Link href={story.href}>
+                    {story.title} <ArrowUpRight size={20} aria-hidden="true" />
+                  </Link>
+                </h3>
+                <p>{story.excerpt}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
       <ConexaoAncestral />
       <ServiceStrip />
