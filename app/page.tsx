@@ -508,17 +508,17 @@ export default async function Home() {
           className="mh-banner mh-banner-incense mh-banner-artwork-layout"
           href="/collections/sacred-incense"
         >
-          {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-incense-desktop.webp")) && (
+          {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-desktop.webp")) && (
             <picture className="mh-ritual-art" aria-hidden="true">
-              {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-incense-mobile.webp")) && (
-                <source media="(max-width: 640px)" srcSet="/images/home/ritual-banner/ritual-incense-mobile.webp" />
+              {existsSync(path.join(process.cwd(), "public/images/home/ritual-banner/ritual-mobile.webp")) && (
+                <source media="(max-width: 640px)" srcSet="/images/home/ritual-banner/ritual-mobile.webp" />
               )}
-              <img src="/images/home/ritual-banner/ritual-incense-desktop.webp" alt="" width={2400} height={560} loading="lazy" />
+              <img src="/images/home/ritual-banner/ritual-desktop.webp" alt="" width={2400} height={560} loading="lazy" />
             </picture>
           )}
           <div className="mh-ritual-content">
             <h2>Make room for a little ritual.</h2>
-            <p>Explore sacred woods, resins and aromatic discoveries.</p>
+            <p>Explore sacred woods, fragrant resins and incense for your daily rituals.</p>
             <span className="mh-cta-lift">
               <span className="mh-button mh-button-primary">Explore incense</span>
             </span>

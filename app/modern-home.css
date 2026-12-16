@@ -1601,6 +1601,12 @@
   border-radius: 12px;
   isolation: isolate;
 }
+.mh-banner-incense:not(:has(.mh-ritual-art)) {
+  background-image: url("/images/home/ritual-banner/ritual-incense-desktop.webp");
+  background-size: max(155%, 1400px) auto;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
 .mh-ritual-content { position: relative; max-width: 560px; }
 .mh-banner-artwork-layout h2 {
   max-width: 19ch;
