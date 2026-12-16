@@ -422,6 +422,12 @@
   position: relative;
   min-width: 0;
 }
+#featured-products .rh-rail-body:not(:has(.rh-arrow:enabled)) .rh-arrow {
+  display: none;
+}
+#featured-products .rh-rail-body:not(:has(.rh-arrow:enabled)) .rh-product-track {
+  cursor: auto;
+}
 .rh-product-track {
   display: grid;
   grid-auto-flow: column;

@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 test("modern home uses real products and keeps rails, collections and responsive layouts working", async ({
   page,
@@ -26,7 +26,11 @@ test("modern home uses real products and keeps rails, collections and responsive
     name: "Featured products",
     exact: true,
   });
-  expect(await rail.locator(".rh-product").count()).toBeGreaterThan(6);
+  await expect(rail.locator(".rh-product")).toHaveCount(6);
+  await expect(rail.locator(".rh-arrow:visible")).toHaveCount(0);
+  await expect(rail.locator(".carousel-hint")).toHaveCount(0);
+  await expect(rail.getByRole("link", { name: "View all" })).toHaveAttribute("href", "/shop");
+  await page.setViewportSize({ width: 390, height: 844 });
   await rail.scrollIntoViewIfNeeded();
   await rail.getByRole("button", { name: "Next Featured products" }).click();
   await expect
@@ -42,6 +46,7 @@ test("modern home uses real products and keeps rails, collections and responsive
       rail.locator(".rh-product-track").evaluate((el) => el.scrollLeft),
     )
     .toBeLessThan(2);
+  await page.setViewportSize({ width: 1440, height: 1000 });
   const tabs = page.getByRole("tablist", { name: "Product collections" });
   await tabs.getByRole("tab").first().focus();
   await page.keyboard.press("ArrowRight");

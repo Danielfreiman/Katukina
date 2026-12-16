@@ -246,8 +246,8 @@ export default async function Home() {
           : await products({ category: category.id, per_page: 6 }),
       }))),
   ];
-  const featured = selection.length ? selection : newest;
-  const featuredIds = new Set(featured.slice(0, 12).map((product) => product.id));
+  const featured = (selection.length ? selection : newest).slice(0, 6);
+  const featuredIds = new Set(featured.map((product) => product.id));
   const discoveryCollections = collections
     .map((collection) => ({
       ...collection,
@@ -460,7 +460,7 @@ export default async function Home() {
         <HomeRail
           title="Featured products"
           href="/shop"
-          products={featured.slice(0, 12)}
+          products={featured}
         />
       </div>
       <div className="mh-wrap">
