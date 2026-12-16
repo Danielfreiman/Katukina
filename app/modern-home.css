@@ -967,14 +967,6 @@
   margin-top: 7px;
   font-variant-numeric: tabular-nums;
 }
-.mh-arrivals-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr);
-  gap: var(--layout-section) 28px;
-}
-.mh-arrivals-layout > * {
-  min-width: 0;
-}
 .mh-arrivals-grid {
   display: grid;
   grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
@@ -1043,41 +1035,6 @@
 }
 .mh-arrivals-grid .rh-photo-category {
   font-size: 0.625rem;
-}
-.mh-edit {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 24px;
-}
-.mh-edit .rh-section-title {
-  flex-wrap: wrap;
-}
-.mh-edit .rh-section-title h2 {
-  font-size: 1.1875rem;
-}
-.mh-edit .rh-section-title > a {
-  display: none;
-}
-@media (width > 1200px) {
-  .mh-arrivals-layout > div {
-    display: flex;
-    flex-direction: column;
-  }
-  .mh-arrivals-grid {
-    flex: 1;
-  }
-  .mh-edit {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .mh-edit .rh-section-title {
-    margin-bottom: 0;
-  }
-}
-.mh-edit .mh-small-product > div {
-  max-width: 85px;
 }
 .rh-tabbed .rh-section-title h2 {
   margin-right: auto;
@@ -1220,21 +1177,6 @@
   .mh-stacked-campaigns .mh-campaign {
     min-height: 260px;
   }
-  .mh-arrivals-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .mh-edit {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .mh-edit .rh-section-title {
-    grid-column: 1/-1;
-    margin: 0;
-  }
-  .mh-edit .mh-small-product {
-    margin: 0;
-  }
 }
 @media (max-width: 800px) {
   .mh-hero-inner {
@@ -1356,9 +1298,6 @@
   }
   .mh-giftshop-banner[data-portrait-fallback="true"] .mh-giftshop-copy p {
     max-width: 100%;
-  }
-  .mh-edit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mh-service-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1534,16 +1473,6 @@
   }
   .mh-giftshop-banner {
     padding: 24px;
-  }
-  .mh-edit {
-    display: block;
-    padding: 22px;
-  }
-  .mh-edit .mh-small-product {
-    margin-top: 22px;
-  }
-  .mh-edit .mh-small-product > div {
-    width: 80px;
   }
   .mh-service-group {
     gap: 10px 12px;

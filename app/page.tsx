@@ -528,33 +528,25 @@ export default async function Home() {
         </div>
       </section>
       <section className="mh-wrap mh-arrivals-layout" aria-label="New arrivals">
-        <div>
-          <SectionTitle title="New in the catalogue" href="/shop?sort=newest" />
-          <div className="mh-arrivals-grid">
-            <Link className="mh-giftshop-banner" href="/collections/giftshop" data-portrait-fallback={Boolean(giftshopDesktop && !giftshopMobile)}>
-              {(giftshopDesktop || giftshopMobile) && (
-                <picture className="mh-giftshop-art" aria-hidden="true">
-                  {giftshopMobile && <source media="(max-width: 800px)" srcSet={giftshopMobile} />}
-                  <img src={(giftshopDesktop || giftshopMobile)!} alt="" width={1000} height={2000} loading="lazy" />
-                </picture>
-              )}
-              <div className="mh-giftshop-copy">
-                <h3>Giftshop</h3>
-                <p>Shells, incense accessories and meaningful gifts for everyday rituals, special occasions and people you care about.</p>
-              </div>
-              <span className="mh-button">Giftshop</span>
-            </Link>
-            {newest.slice(0, 6).map((product) => (
-              <HomeCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-        <aside className="mh-edit">
-          <SectionTitle title="More new arrivals" href="/shop?sort=newest" />
-          {newest.slice(6, 12).map((product) => (
-            <SmallProduct key={product.id} product={product} />
+        <SectionTitle title="New in the catalogue" href="/shop?sort=newest" />
+        <div className="mh-arrivals-grid">
+          <Link className="mh-giftshop-banner" href="/collections/giftshop" data-portrait-fallback={Boolean(giftshopDesktop && !giftshopMobile)}>
+            {(giftshopDesktop || giftshopMobile) && (
+              <picture className="mh-giftshop-art" aria-hidden="true">
+                {giftshopMobile && <source media="(max-width: 800px)" srcSet={giftshopMobile} />}
+                <img src={(giftshopDesktop || giftshopMobile)!} alt="" width={1000} height={2000} loading="lazy" />
+              </picture>
+            )}
+            <div className="mh-giftshop-copy">
+              <h3>Giftshop</h3>
+              <p>Shells, incense accessories and meaningful gifts for everyday rituals, special occasions and people you care about.</p>
+            </div>
+            <span className="mh-button">Giftshop</span>
+          </Link>
+          {newest.slice(0, 6).map((product) => (
+            <HomeCard key={product.id} product={product} />
           ))}
-        </aside>
+        </div>
       </section>
       {offers.length > 0 && (
         <div className="mh-wrap">
