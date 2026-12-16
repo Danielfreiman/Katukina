@@ -43,6 +43,8 @@ add_action( 'before_woocommerce_init', static function () {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
     }
 } );
+require_once __DIR__ . '/src/StorefrontDiscovery.php';
+StorefrontDiscovery::register();
 Headless::register();
 NativeAdmin::register();
 NativeCatalog::register();

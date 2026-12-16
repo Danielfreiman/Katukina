@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import type { Cart } from "@/lib/commerce/types";
 import Link from "next/link";
 import { invalidateCommerceReads } from "@/lib/commerce/client";
 export function AddToCart({
@@ -58,11 +59,39 @@ export function AddToCart({
         );
         return;
       }
+      const lines = (data as Cart).items.filter((line) => line.id === id);
+      const matching =
+        lines.length === 1
+          ? lines
+          : lines.filter(
+              (line) =>
+                variation.length &&
+                variation.every((option) =>
+                  line.variation?.some(
+                    (field) =>
+                      field.value === option.value &&
+                      field.attribute.toLowerCase() ===
+                        option.attribute
+                          .replace(/^attribute_(pa_)?/, "")
+                          .toLowerCase(),
+                  ),
+                ),
+            );
+      const undo =
+        matching.length === 1
+          ? {
+              key: matching[0].key,
+              quantity: matching[0].quantity,
+              added: quantity,
+            }
+          : undefined;
       setAdded(true);
       invalidateCommerceReads();
       setMessage("Added to your bag.");
       window.dispatchEvent(new Event("katukina-cart-updated"));
-      window.dispatchEvent(new CustomEvent("katukina-cart-open", { detail: data }));
+      window.dispatchEvent(
+        new CustomEvent("katukina-cart-open", { detail: { ...data, undo } }),
+      );
     } catch {
       invalidateCommerceReads();
       setUncertain(true);
@@ -97,8 +126,7 @@ export function AddToCart({
               : "Currently unavailable"}
       </button>
       <p role="status">
-        {message}{" "}
-        {(added || uncertain) && <Link href="/cart">View your bag</Link>}
+        {message} {(added || uncertain) && <Link href="/cart">View bag</Link>}
       </p>
     </div>
   );

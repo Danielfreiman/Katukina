@@ -1,5 +1,7 @@
 # Discovery Katukina
 
+**16/12/2026 · Revisão da vitrine.** Página inicial, categorias, busca, compra e textos originais foram revisados no ambiente local. [Entregas, testes e pendências](REVISAO-VITRINE-2026-12-16.md)
+
 **09/12/2026 · Backend e pagamentos.** A revisão cobre reservas por pedido, atendimento, volume de pedidos, prévia contábil, transferências e protótipo de cartão Worldpay. [Entregas, evidências e dependências](BACKEND-2026-12-09.md)
 
 **09/12/2026 · Fundo da About Us.** O responsável solicitou a remoção do grafismo. A página usa fundo branco liso.

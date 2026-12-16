@@ -1,4 +1,5 @@
 "use client";
+import { cartPackage } from "@/lib/commerce/package-label";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
@@ -38,7 +39,15 @@ export function Totals({ cart }: { cart: Cart }) {
         <dd>{money(t.total_tax)}</dd>
       </div>
       <div className="commerce-grand-total">
-        <dt>Total · {t.currency_code}</dt>
+        <dt>
+          {cart.needs_shipping &&
+          !cart.shipping_rates.some((p) =>
+            p.shipping_rates.some((r) => r.selected),
+          )
+            ? "Subtotal"
+            : "Total"}{" "}
+          · {t.currency_code}
+        </dt>
         <dd>{money(t.total_price)}</dd>
       </div>
     </dl>
@@ -59,7 +68,10 @@ export function CartView() {
       const current = ++revision;
       try {
         const next = await commerceRequest<Cart>("cart");
-        if (mounted && current === revision) setCart(next);
+        if (mounted && current === revision) {
+          setCart(next);
+          setCountry(next.shipping_address.country || "");
+        }
       } catch {
         /* Keep the existing cart; the initiating control reports errors. */
       }
@@ -76,9 +88,11 @@ export function CartView() {
         setCart(c);
         setConfig(settings);
         setCountry(
-          settings.countries[c.shipping_address?.country]
-            ? c.shipping_address.country
-            : Object.keys(settings.countries)[0] || "",
+          settings.destination ||
+            (c.shipping_address?.address_1 &&
+            settings.countries[c.shipping_address.country]
+              ? c.shipping_address.country
+              : ""),
         );
         setPostcode(c.shipping_address?.postcode || "");
       })
@@ -101,8 +115,8 @@ export function CartView() {
       <p role={error ? "alert" : "status"}>{error || "Loading your bag…"}</p>
     );
   const notice = config?.local_checkout
-          ? "Local preview. Orders are for testing; no payment or dispatch takes place."
-          : "Prices and availability are confirmed by the shop at checkout.";
+    ? "Local preview. Orders are for testing; no payment or dispatch takes place."
+    : "Prices and availability are confirmed by the shop at checkout.";
   return (
     <>
       {cart.items.length > 0 && <p className="commerce-notice">{notice}</p>}
@@ -116,8 +130,12 @@ export function CartView() {
           <ShoppingBag size={44} strokeWidth={1.4} aria-hidden="true" />
           <h2 id="empty-bag-title">Your bag is empty.</h2>
           <nav aria-label="Continue shopping">
-            <Link href="/shop" className="button primary">Explore the collection</Link>
-            <Link href="/collections" className="text-link">Browse by category</Link>
+            <Link href="/shop" className="button primary">
+              Explore the collection
+            </Link>
+            <Link href="/collections" className="text-link">
+              Browse by category
+            </Link>
           </nav>
           <p>{notice}</p>
         </section>
@@ -136,6 +154,7 @@ export function CartView() {
                 )}
                 <div>
                   <h2>{item.name}</h2>
+                  <p>{cartPackage(item)}</p>
                   <p>
                     {formatMoney(
                       item.totals.line_total,
@@ -205,6 +224,7 @@ export function CartView() {
                   onChange={(e) => setCountry(e.target.value)}
                   required
                 >
+                  <option value="">Choose country</option>
                   {Object.entries(config?.countries || {}).map(
                     ([code, name]) => (
                       <option key={code} value={code}>
@@ -299,7 +319,7 @@ export function CartView() {
               </p>
             ))}
             <Link className="button primary" href="/checkout">
-              Review and checkout
+              Checkout
             </Link>
           </aside>
         </div>

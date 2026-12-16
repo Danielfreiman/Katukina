@@ -1,3 +1,4 @@
+import { journalTitle } from "@/lib/wordpress/journal-copy";
 import { notFound } from "next/navigation";
 import { EditorialPage } from "@/components/site/editorial";
 import { getEditorial } from "@/lib/wordpress/content";
@@ -8,7 +9,7 @@ export async function generateMetadata({ params }: Props) {
   const article = await getEditorial("posts", slug);
   if (!article) notFound();
   return {
-    title: plainText(article.title.rendered),
+    title: journalTitle(slug, plainText(article.title.rendered)),
     description: plainText(article.excerpt.rendered).slice(0, 160),
     alternates: { canonical: `/journal/${slug}` },
   };

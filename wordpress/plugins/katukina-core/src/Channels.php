@@ -44,7 +44,7 @@ final class Channels {
         add_filter( 'rest_request_before_callbacks', static function ( $response, $handler, $request ) {
             $route = $request->get_route();
             self::$store_request = str_starts_with( $route, '/wc/store/v1/' );
-            if ( ! self::$store_request && ! str_starts_with( $route, '/katukina/v1/commerce/' ) ) { return $response; }
+            if ( ! self::$store_request && ! str_starts_with( $route, '/katukina/v1/commerce/' ) && ! str_starts_with( $route, '/katukina/v1/storefront/' ) ) { return $response; }
             try {
                 self::$context = self::resolve( (string) $request->get_header( 'X-Katukina-Channel' ) );
                 $primary = self::resolve( '' );

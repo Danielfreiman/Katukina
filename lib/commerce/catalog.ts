@@ -47,9 +47,19 @@ export const getCategories = cache(async () => {
       { per_page: 100, page, hide_empty: "false" },
     );
     items.push(...result.data);
-    if (result.pages ? page >= result.pages : result.data.length < 100)
-      return items;
+    if (result.pages ? page >= result.pages : result.data.length < 100) break;
   }
+  const remaining = items.find((c) => c.slug === "kambo-stock");
+  if (remaining) {
+    const available = await getProducts({
+      category: remaining.id,
+      "stock_status[0]": "instock",
+      per_page: 1,
+      _fields: "id",
+    });
+    remaining.count = available.total;
+  }
+  return items;
 });
 export type Brand = { id: number; name: string; slug: string; count: number };
 export const getBrands = cache(async () => {

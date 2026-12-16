@@ -5,6 +5,7 @@ const publicOrigin = new URL(
 ).origin;
 const cookieName = "katukina_cart";
 const actions: Record<string, { path: string; method: string }> = {
+  contact: { path: "katukina/v1/storefront/contact", method: "POST" },
   cart: { path: "wc/store/v1/cart", method: "GET" },
   config: { path: "katukina/v1/commerce/config", method: "GET" },
   currency: { path: "katukina/v1/commerce/config", method: "POST" },
@@ -100,7 +101,7 @@ async function handle(request: NextRequest, context: Context) {
     if (
       !token &&
       target.method === "POST" &&
-      !["currency", "subscribe"].includes(action)
+      !["currency", "subscribe", "contact"].includes(action)
     ) {
       const initial = await fetch(`${backend}/wp-json/wc/store/v1/cart`, {
         headers: {

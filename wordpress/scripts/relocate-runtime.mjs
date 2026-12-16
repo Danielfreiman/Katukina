@@ -13,7 +13,10 @@ const yaml = wpEnvRequire("js-yaml");
 export function relativeBind(source, composeDirectory, root = wordpressRoot) {
   const normalized = source.replaceAll("\\", "/");
   if (!/^(?:[a-z]:\/|\/)/i.test(normalized)) return source;
-  const marker = "/website-katukina-2027/wordpress/";
+  const currentRoot = resolve(root).replaceAll("\\", "/") + "/";
+  const marker = normalized.toLowerCase().startsWith(currentRoot.toLowerCase())
+    ? currentRoot.toLowerCase()
+    : "/website-katukina-2027/wordpress/";
   const position = normalized.toLowerCase().lastIndexOf(marker);
   if (position < 0)
     throw new Error(`Unrecognized WordPress bind mount: ${source}`);

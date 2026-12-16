@@ -12,10 +12,15 @@ import { plainText } from "@/lib/wordpress/text";
 import { BrandMark } from "@/components/site/brand-mark";
 import { AddToCart } from "@/components/commerce/add-to-cart";
 import { CatalogImage } from "./catalog-image";
+import { productPath } from "@/lib/commerce/public-paths";
 export function ProductGrid({
   products,
+  variation,
   ...gridProps
-}: { products: Product[] } & Omit<ComponentPropsWithRef<"div">, "children" | "className">) {
+}: { products: Product[]; variation?: number } & Omit<
+  ComponentPropsWithRef<"div">,
+  "children" | "className"
+>) {
   if (!products.length)
     return (
       <div className="no-results">
@@ -30,14 +35,17 @@ export function ProductGrid({
   return (
     <div className="product-grid product-grid-v2" {...gridProps}>
       {products.map((product) => {
-        const href = `/products/${product.slug}`;
+        const href =
+          productPath(product) + (variation ? `?variation=${variation}` : "");
         return (
           <article
             className="product-card"
             key={product.id}
             data-product-id={product.id}
           >
-            <FavoriteButton product={{ id: product.id, name: productName(product), href }} />
+            <FavoriteButton
+              product={{ id: product.id, name: productName(product), href }}
+            />
             <Link
               href={href}
               className="product-card-link"
@@ -45,7 +53,9 @@ export function ProductGrid({
               aria-hidden="true"
             >
               <div className="product-photo">
-                <span className="card-photo-category">{plainText(product.categories[0]?.name || "Collection")}</span>
+                <span className="card-photo-category">
+                  {plainText(product.categories[0]?.name || "Collection")}
+                </span>
                 {product.on_sale && (
                   <span className="product-sale-badge">Sale</span>
                 )}
@@ -74,13 +84,17 @@ export function ProductGrid({
                 <h3>
                   <Link href={href}>{productName(product)}</Link>
                 </h3>
-                <CardRating rating={Number(product.average_rating)} count={product.review_count || 0} />
-                {product.type === "variable" && !!product.variations?.length && (
-                  <Link className="product-more-options" href={href}>
-                    {product.variations.length}{" "}
-                    {product.variations.length === 1 ? "option" : "options"}
-                  </Link>
-                )}
+                <CardRating
+                  rating={Number(product.average_rating)}
+                  count={product.review_count || 0}
+                />
+                {product.type === "variable" &&
+                  !!product.variations?.length && (
+                    <Link className="product-more-options" href={href}>
+                      {product.variations.length}{" "}
+                      {product.variations.length === 1 ? "option" : "options"}
+                    </Link>
+                  )}
               </div>
               <p className="product-price">
                 {product.type === "simple" &&

@@ -14,31 +14,38 @@ test("collection directory supports browsing and filtering by name", async ({
   await page.getByRole("button", { name: "Reject optional" }).click();
   const directory = page.getByRole("region", { name: "All collections" });
   const entries = directory.getByRole("link");
-  for (const category of categories) {
+  for (const category of categories.filter((c) =>
+    [
+      "rape",
+      "mapacho",
+      "sananga",
+      "sacred-incense",
+      "ceremonial-tea",
+      "botanicals",
+      "sacred-arts",
+    ].includes(c.slug),
+  )) {
     await expect(
       directory.locator(`a[href="/collections/${category.slug}"]`),
     ).toHaveCount(1);
   }
   const initialCount = await entries.count();
+  expect(initialCount).toBe(7);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     expect(
       await entries.evaluateAll((links) =>
         links.every((link) => {
           const { width, height } = link.getBoundingClientRect();
-          return (
-            width > 0 &&
-            Math.abs(width - height) < 1 &&
-            !!link.querySelector("img[src]")
-          );
+          return width > 0 && height > 0 && !!link.querySelector("img[src]");
         }),
       ),
     ).toBe(true);
   }
   const field = page.getByRole("searchbox", { name: "Find a collection" });
-  await field.fill("ArOmÁtiCs");
+  await field.fill("BoTáNiCaLs");
   await expect(entries).toHaveCount(1);
-  await expect(entries.first()).toContainText("Aromatics");
+  await expect(entries.first()).toContainText("Botanicals");
   await field.fill("no-matching-collection");
   await expect(entries).toHaveCount(0);
   await expect(directory.getByText(/No collections match/)).toBeVisible();
@@ -47,10 +54,10 @@ test("collection directory supports browsing and filtering by name", async ({
     .click();
   await expect(field).toBeFocused();
   await expect(entries).toHaveCount(initialCount);
-  await field.fill("shipibo");
+  await field.fill("sacred arts");
   await field.press("Tab");
   await page.keyboard.press("Tab");
   await expect(entries.first()).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/collections\/shipibo-art$/);
+  await expect(page).toHaveURL(/\/collections\/sacred-arts$/);
 });

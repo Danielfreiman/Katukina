@@ -1,19 +1,17 @@
 "use client";
+import { AddToCart } from "@/components/commerce/add-to-cart";
 import { FavoriteButton } from "@/components/catalog/favorites";
 import { CardRating } from "@/components/catalog/card-rating";
 import Link from "next/link";
 import { CarouselHint } from "@/components/site/carousel-hint";
 import { useDragScroll } from "./use-drag-scroll";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 export type HomeProduct = {
   id: number;
+  quickId?: number;
+  choices?: { id: number; label: string; price: string }[];
   name: string;
   href: string;
   image: string | null;
@@ -31,13 +29,13 @@ export type HomeProduct = {
   backorder: boolean;
 };
 export function HomeCard({ product }: { product: HomeProduct }) {
+  const [choice, setChoice] = useState(0);
+  const selected = product.choices?.find((option) => option.id === choice);
+  const quickId = selected?.id || product.quickId;
   return (
     <article className="rh-product" data-product-id={product.id}>
       <FavoriteButton product={product} />
-            <Link
-        className="rh-product-photo"
-        href={product.href}
-      >
+      <Link className="rh-product-photo" href={product.href}>
         <span className="rh-photo-category">{product.category}</span>
         <span className="sr-only">{product.name}</span>
         {product.image ? (
@@ -68,7 +66,7 @@ export function HomeCard({ product }: { product: HomeProduct }) {
         <CardRating rating={product.rating} count={product.reviews} />
         <div className="rh-product-purchase">
           <p className="rh-product-price">
-            {product.price}
+            {selected?.price ?? product.price}
             {product.regular && <del>{product.regular}</del>}
           </p>
           <small
@@ -80,12 +78,36 @@ export function HomeCard({ product }: { product: HomeProduct }) {
                 : "In stock"
               : "Out of stock"}
           </small>
-          <Link className="rh-product-cta" href={product.href}>
-            {product.variable && product.inStock
-              ? "Choose options"
-              : "View product"}
-            <span className="sr-only"> for {product.name}</span>
-          </Link>
+          {!!product.choices?.length && (
+            <label>
+              Choose Size
+              <select
+                value={choice}
+                onChange={(event) => setChoice(Number(event.target.value))}
+              >
+                <option value={0}>Choose options</option>
+                {product.choices.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.label} · {option.price}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {quickId || product.choices?.length ? (
+            <AddToCart
+              id={quickId ?? 0}
+              available={!!quickId}
+              simple={!!quickId}
+            />
+          ) : (
+            <Link className="rh-product-cta" href={product.href}>
+              {product.variable && product.inStock
+                ? "Choose options"
+                : "View product"}
+              <span className="sr-only"> for {product.name}</span>
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -142,7 +164,14 @@ export function HomeRail({
         >
           <ChevronLeft size={20} />
         </button>
-        <div {...dragScroll} ref={track} className="rh-product-track" onScroll={update} role="region" aria-label={`${title}: use arrow keys to browse`}>
+        <div
+          {...dragScroll}
+          ref={track}
+          className="rh-product-track"
+          onScroll={update}
+          role="region"
+          aria-label={`${title}: use arrow keys to browse`}
+        >
           {children ??
             products?.map((product) => (
               <HomeCard key={product.id} product={product} />
@@ -288,7 +317,11 @@ export function HomeCollectionTabs({
   const [edges, setEdges] = useState({ start: true, end: true });
   const updateEdges = () => {
     const el = panelRefs.current[active];
-    if (el) setEdges({ start: el.scrollLeft < 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
+    if (el)
+      setEdges({
+        start: el.scrollLeft < 2,
+        end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2,
+      });
   };
   useEffect(() => {
     const el = panelRefs.current[active];
@@ -300,7 +333,12 @@ export function HomeCollectionTabs({
   }, [active, collections]);
   const move = (direction: number) => {
     const el = panelRefs.current[active];
-    el?.scrollBy({ left: direction * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    el?.scrollBy({
+      left: direction * el.clientWidth,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   };
   const dragScroll = useDragScroll();
   const collection = collections[active];
@@ -349,33 +387,47 @@ export function HomeCollectionTabs({
         ))}
       </div>
       <div className="rh-rail-body">
-        <button className="rh-arrow rh-prev" aria-label={`Previous ${collection.name} products`} aria-controls={`rh-panel-${collection.slug}`} disabled={edges.start} onClick={() => move(-1)}>
+        <button
+          className="rh-arrow rh-prev"
+          aria-label={`Previous ${collection.name} products`}
+          aria-controls={`rh-panel-${collection.slug}`}
+          disabled={edges.start}
+          onClick={() => move(-1)}
+        >
           <ChevronLeft size={20} />
         </button>
-      {collections.map((item, index) => (
-        <div
-          key={item.slug}
-          {...dragScroll}
-          ref={(el) => { panelRefs.current[index] = el; }}
-          onScroll={index === active ? updateEdges : undefined}
-          id={`rh-panel-${item.slug}`}
-          role="tabpanel"
-          aria-labelledby={`rh-tab-${item.slug}`}
-          hidden={index !== active}
-          className="rh-tab-products"
+        {collections.map((item, index) => (
+          <div
+            key={item.slug}
+            {...dragScroll}
+            ref={(el) => {
+              panelRefs.current[index] = el;
+            }}
+            onScroll={index === active ? updateEdges : undefined}
+            id={`rh-panel-${item.slug}`}
+            role="tabpanel"
+            aria-labelledby={`rh-tab-${item.slug}`}
+            hidden={index !== active}
+            className="rh-tab-products"
+          >
+            {item.products.map((product) => (
+              <HomeCard key={product.id} product={product} />
+            ))}
+            {!item.products.length && (
+              <p>
+                No products available in this collection.{" "}
+                <Link href={`/collections/${item.slug}`}>View collection</Link>
+              </p>
+            )}
+          </div>
+        ))}
+        <button
+          className="rh-arrow rh-next"
+          aria-label={`Next ${collection.name} products`}
+          aria-controls={`rh-panel-${collection.slug}`}
+          disabled={edges.end}
+          onClick={() => move(1)}
         >
-          {item.products.map((product) => (
-            <HomeCard key={product.id} product={product} />
-          ))}
-          {!item.products.length && (
-            <p>
-              No products available in this collection.{" "}
-              <Link href={`/collections/${item.slug}`}>View collection</Link>
-            </p>
-          )}
-        </div>
-      ))}
-        <button className="rh-arrow rh-next" aria-label={`Next ${collection.name} products`} aria-controls={`rh-panel-${collection.slug}`} disabled={edges.end} onClick={() => move(1)}>
           <ChevronRight size={20} />
         </button>
       </div>

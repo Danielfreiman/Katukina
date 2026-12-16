@@ -26,3 +26,7 @@ if (mode === 'lint') {
 } else {
   runWp(runtime, ['eval-file', '/var/www/html/wp-content/katukina-tools/import-product-workbook.php', mode], { maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'inherit', 'pipe'] });
 }
+
+if (mode === 'apply') {
+  console.log(runWp(runtime, ['eval-file', '/var/www/html/wp-content/plugins/katukina-core/data/apply-storefront.php']));
+}

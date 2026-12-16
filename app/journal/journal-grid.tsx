@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { PhotoCreditControl } from "./photo-credit";
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
 
 type Story = {
@@ -21,43 +21,119 @@ function normalize(value: string) {
 }
 
 export function JournalGrid({ stories }: { stories: Story[] }) {
+  const restore = useRef<{ href: string; y: number } | null>(null);
+  const [restored, setRestored] = useState(false);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(pageSize);
+  useLayoutEffect(() => {
+    const saved = window.history.state?.katukinaJournal;
+    if (saved) {
+      setQuery(saved.query);
+      setLimit(saved.limit);
+      restore.current = saved;
+    }
+    setRestored(true);
+  }, []);
+  useLayoutEffect(() => {
+    if (!restored || !restore.current) return;
+    const { href, y } = restore.current;
+    restore.current = null;
+    document.getElementById("story-" + href)?.focus({ preventScroll: true });
+    window.scrollTo({ top: y, behavior: "instant" });
+  }, [restored, limit]);
+  function remember(href: string) {
+    window.history.replaceState(
+      {
+        ...window.history.state,
+        katukinaJournal: { query, limit, href, y: window.scrollY },
+      },
+      "",
+    );
+  }
   function updateSearch(value: string) {
     setQuery(value);
     setLimit(pageSize);
   }
   const term = normalize(query.trim());
-  const matches = stories.filter(s => normalize([s.title, s.category, s.excerpt].join(" ")).includes(term));
-  return <>
-    <header className="journal-intro editorial-band">
-      <Image className="journal-symbol" src="/images/brand/katukina-tree.svg" alt="" width={132} height={72} />
-      <h1>The Katukina Journal</h1>
-      <p>Stories about botanicals, traditional tools and the communities behind them.</p>
-      <label className="journal-search"><Search size={18} aria-hidden="true" />
-        <input type="search" aria-label="Search the journal" placeholder="Search the journal" value={query} onChange={event => updateSearch(event.target.value)} />
-      </label>
-    </header>
-    <div className="shell journal-shell">
-    <div role="status" className="journal-status">{term && `${matches.length} ${matches.length === 1 ? "article" : "articles"} found`}</div>
-    <div className="journal-stories" id="journal-stories">
-      {matches.slice(0, limit).map(story => <article key={story.href} className="story-card">
-        {story.image && <div className="story-media">
-          <img className="story-cover" src={story.image} alt="" />
-          <PhotoCreditControl photo={story.image} />
-        </div>}
-        <span className="story-tag">{story.category}</span>
-        <h2><Link className="story-link" href={story.href}>{story.title}</Link><ArrowUpRight size={20} aria-hidden="true" /></h2>
-        <p>{story.excerpt}</p>
-        <footer>Read article</footer>
-      </article>)}
-    </div>
-    {limit < matches.length && (
-      <button type="button" className="journal-more" aria-controls="journal-stories"
-        onClick={() => setLimit(current => current + pageSize)}>
-        <ArrowDown size={16} aria-hidden="true" /> Load more
-      </button>
-    )}
-    {!matches.length && <button className="journal-reset" onClick={() => updateSearch("")}>Show all articles</button>}
-  </div></>;
+  const matches = stories.filter((s) =>
+    normalize([s.title, s.category, s.excerpt].join(" ")).includes(term),
+  );
+  return (
+    <>
+      <header className="journal-intro editorial-band">
+        <Image
+          className="journal-symbol"
+          src="/images/brand/katukina-tree.svg"
+          alt=""
+          width={132}
+          height={72}
+        />
+        <h1>The Katukina Journal</h1>
+        <p>
+          Stories about botanicals, traditional tools and the communities behind
+          them.
+        </p>
+        <Link href="/about" className="text-link">
+          Our Story
+        </Link>
+        <label className="journal-search">
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="Search the journal"
+            placeholder="Search the journal"
+            value={query}
+            onChange={(event) => updateSearch(event.target.value)}
+          />
+        </label>
+      </header>
+      <div className="shell journal-shell">
+        <div role="status" className="journal-status">
+          {term &&
+            `${matches.length} ${matches.length === 1 ? "article" : "articles"} found`}
+        </div>
+        <div className="journal-stories" id="journal-stories">
+          {matches.slice(0, limit).map((story) => (
+            <article key={story.href} className="story-card">
+              {story.image && (
+                <div className="story-media">
+                  <img className="story-cover" src={story.image} alt="" />
+                  <PhotoCreditControl photo={story.image} />
+                </div>
+              )}
+              <span className="story-tag">{story.category}</span>
+              <h2>
+                <Link
+                  className="story-link"
+                  id={"story-" + story.href}
+                  onClick={() => remember(story.href)}
+                  href={story.href}
+                >
+                  {story.title}
+                </Link>
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </h2>
+              <p>{story.excerpt}</p>
+              <footer>Read article</footer>
+            </article>
+          ))}
+        </div>
+        {limit < matches.length && (
+          <button
+            type="button"
+            className="journal-more"
+            aria-controls="journal-stories"
+            onClick={() => setLimit((current) => current + pageSize)}
+          >
+            <ArrowDown size={16} aria-hidden="true" /> Load more
+          </button>
+        )}
+        {!matches.length && (
+          <button className="journal-reset" onClick={() => updateSearch("")}>
+            Show all articles
+          </button>
+        )}
+      </div>
+    </>
+  );
 }

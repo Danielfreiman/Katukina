@@ -39,3 +39,9 @@ add_action(
         echo '<div class="notice notice-info"><p><strong>Katukina — local development.</strong> Search indexing and outgoing email are disabled. Commercial settings await validation.</p></div>';
     }
 );
+
+// wp-env owns the version-pinned bind mount. WordPress cannot swap that directory during an update.
+add_filter( 'auto_update_plugin', static function ( $update, $item ) {
+    if ( 'local' === wp_get_environment_type() && 'woocommerce/woocommerce.php' === ( $item->plugin ?? '' ) ) { return false; }
+    return $update;
+}, 99, 2 );

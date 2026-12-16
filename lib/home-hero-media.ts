@@ -9,7 +9,7 @@ export type HomeHeroSlide = {
 
 export async function getHomeHeroSlides(): Promise<HomeHeroSlide[]> {
   return Promise.all(
-    ["01", "02", "03"].map(async (id) => {
+    ["02", "01", "03"].map(async (id) => {
       const [desktop, mobile, legacyMobile] = await Promise.all([
         publicImageUrl(`/images/home/hero-slider/desktop/banner-${id}.webp`),
         publicImageUrl(

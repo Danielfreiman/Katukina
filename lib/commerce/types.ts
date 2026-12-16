@@ -8,6 +8,7 @@ export type Money = {
   total_price: string;
 };
 export type CartItem = {
+  sku?: string;
   key: string;
   id: number;
   name: string;

@@ -1,0 +1,228 @@
+{
+  "groups": [
+    {
+      "name": "Rapé",
+      "slug": "rape",
+      "subcategories": [
+        {
+          "name": "Rapé Kits & Sets",
+          "slug": "rape-kits-and-sets"
+        },
+        {
+          "name": "Kuripe & Tepi",
+          "slug": "kuripe-and-tepi"
+        },
+        {
+          "name": "Bottles & Spoons",
+          "slug": "snuff-bottles-and-spoons"
+        }
+      ]
+    },
+    {
+      "name": "Mapacho",
+      "slug": "mapacho",
+      "subcategories": [
+        {
+          "name": "Tobacco Rolls",
+          "slug": "raw-tabaco"
+        },
+        {
+          "name": "Tobacco Powders",
+          "slug": "tabaco-powders"
+        },
+        {
+          "name": "Mapacho Juices",
+          "slug": "mapacho-juices"
+        },
+        {
+          "name": "Ashes",
+          "slug": "ashes"
+        }
+      ]
+    },
+    {
+      "name": "Sananga",
+      "slug": "sananga",
+      "subcategories": [
+        {
+          "name": "Sananga Drops",
+          "slug": "sananga-drops"
+        },
+        {
+          "name": "Sananga Root Bark",
+          "slug": "sananga-root-bark"
+        },
+        {
+          "name": "Sananga Kits & Accessories",
+          "slug": "sananga-accessories"
+        }
+      ]
+    },
+    {
+      "name": "Sacred Incense",
+      "slug": "sacred-incense",
+      "subcategories": [
+        {
+          "name": "Woods",
+          "slug": "incense-woods"
+        },
+        {
+          "name": "Resins",
+          "slug": "incense-resins"
+        },
+        {
+          "name": "Herbs & Smudges",
+          "slug": "herbs-smudges"
+        },
+        {
+          "name": "Incense Sticks",
+          "slug": "incense-sticks-collection"
+        },
+        {
+          "name": "Floral Waters",
+          "slug": "floral-waters"
+        },
+        {
+          "name": "Oils & Aromatics",
+          "slug": "oils-aromatics"
+        }
+      ]
+    },
+    {
+      "name": "Ceremonial Tea",
+      "slug": "ceremonial-tea",
+      "subcategories": [
+        {
+          "name": "Herbal Teas",
+          "slug": "herbal-infusions"
+        },
+        {
+          "name": "Pu-erh Tea",
+          "slug": "puer-teas"
+        },
+        {
+          "name": "Teaware",
+          "slug": "teaware"
+        }
+      ]
+    },
+    {
+      "name": "Botanicals",
+      "slug": "botanicals",
+      "subcategories": [
+        {
+          "name": "Plant Extracts",
+          "slug": "plant-extracts"
+        },
+        {
+          "name": "Tinctures & Tonics",
+          "slug": "tinctures-tonics"
+        },
+        {
+          "name": "Chilcuague & Jambu",
+          "slug": "jambu-and-chilcuague"
+        },
+        {
+          "name": "Superfoods",
+          "slug": "superfoods"
+        },
+        {
+          "name": "Body Care",
+          "slug": "body-care"
+        },
+        {
+          "name": "Kambô",
+          "slug": "kambo-stock"
+        }
+      ]
+    },
+    {
+      "name": "Sacred Arts",
+      "slug": "sacred-arts",
+      "subcategories": [
+        {
+          "name": "Indigenous Handicrafts",
+          "slug": "indigenous-handicrafts"
+        },
+        {
+          "name": "Shipibo Art",
+          "slug": "shipibo-art"
+        },
+        {
+          "name": "Visionary Art",
+          "slug": "visionary-prints"
+        },
+        {
+          "name": "Ceremonial Objects",
+          "slug": "ceremonial-objects"
+        },
+        {
+          "name": "Musical Instruments",
+          "slug": "musical-instruments"
+        },
+        {
+          "name": "Jewellery",
+          "slug": "jewellery"
+        }
+      ]
+    }
+  ],
+  "producers": [
+    {
+      "name": "Apurinã",
+      "slug": "rape-apurina"
+    },
+    {
+      "name": "Arara",
+      "slug": "rape-arara"
+    },
+    {
+      "name": "Huni Kuin (Kaxinawá)",
+      "slug": "rape-huni-kuin"
+    },
+    {
+      "name": "Katukina",
+      "slug": "rape-katukina"
+    },
+    {
+      "name": "Kuntanawa",
+      "slug": "rape-kuntanawa"
+    },
+    {
+      "name": "Matsés",
+      "slug": "rape-matses"
+    },
+    {
+      "name": "Nukini",
+      "slug": "rape-nukini"
+    },
+    {
+      "name": "Pataxó",
+      "slug": "rape-pataxo"
+    },
+    {
+      "name": "Puyanawa",
+      "slug": "rape-puyanawa"
+    },
+    {
+      "name": "Shanenawa",
+      "slug": "rape-shanenawa"
+    },
+    {
+      "name": "Shawãdawa",
+      "slug": "rape-shawadawa"
+    },
+    {
+      "name": "Yawanawá",
+      "slug": "rape-yawanawa"
+    },
+    {
+      "name": "Caboclo",
+      "slug": "rape-caboclo"
+    },
+    {
+      "name": "Katukina Blends",
+      "slug": "rape-katukina-blends"
+    }
+  ]
+}

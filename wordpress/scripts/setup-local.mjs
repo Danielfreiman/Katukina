@@ -90,6 +90,8 @@ function main() {
     const output = runWp(runtime, ["eval-file", toolsDirectory + file]);
     if (output.trim()) console.log(output.trim());
   }
+  const storefront = runWp(runtime, ["eval-file", "/var/www/html/wp-content/plugins/katukina-core/data/apply-storefront.php"]);
+  if (storefront.trim()) console.log(storefront.trim());
   console.log(`Local setup complete. Start the storefront with npm run dev and open ${origin.origin}/.`);
 }
 

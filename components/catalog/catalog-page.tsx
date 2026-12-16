@@ -1,3 +1,14 @@
+import {
+  discoveryQuery,
+  categoryFacets,
+  facetNames,
+} from "@/lib/commerce/discovery";
+import {
+  departments,
+  producers,
+  selections,
+  isSelection,
+} from "@/lib/commerce/departments";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Mail, X } from "lucide-react";
@@ -33,12 +44,41 @@ export async function CatalogPage({
   const selectedCategory =
     category ?? categories.find((item) => item.slug === initial.category);
   const path = category ? `/collections/${category.slug}` : "/shop";
-  const universe = {
-    ...(selectedCategory ? { category: selectedCategory.id } : {}),
-    ...(initial.q ? { search: initial.q } : {}),
-  };
+  const resolved = await discoveryQuery(
+    initial.q,
+    initial.selection,
+    categories,
+    selectedCategory,
+  );
+  const universe = resolved.query;
+  const department = departments.find(
+    (d) =>
+      d.slug === selectedCategory?.slug ||
+      d.subcategories.some((c) => c.slug === selectedCategory?.slug) ||
+      (d.slug === "rape" &&
+        producers.some((p) => p.slug === selectedCategory?.slug)),
+  );
+  const fields = department ? (facetNames[department.slug] ?? []) : [];
+  const facetSelection = new URLSearchParams(initial.facets);
+  const facets =
+    selectedCategory && fields.length
+      ? await categoryFacets(selectedCategory, fields, facetSelection)
+      : { options: {}, ids: undefined };
+  if (facets.ids) {
+    const allowed = new Set(facets.ids);
+    const ids = universe.include
+      ? String(universe.include)
+          .split(",")
+          .map(Number)
+          .filter((id) => allowed.has(id))
+      : facets.ids;
+    resolved.empty = !ids.length;
+    universe.include = ids.join(",") || "0";
+  }
   const [baseData, brands] = await Promise.all([
-    getCollectionData(universe),
+    resolved.empty
+      ? Promise.resolve({ price_range: null, stock_status_counts: [] })
+      : getCollectionData(universe),
     getBrands(),
   ]);
   const currencyData =
@@ -55,9 +95,23 @@ export async function CatalogPage({
     query.brand = "";
     errors.push("That brand is unavailable. Showing all brands.");
   }
-  const apiQuery = catalogApiQuery(query, precision, selectedCategory?.id);
+  const apiQuery = {
+    ...catalogApiQuery({ ...query, q: "" }, precision),
+    ...universe,
+    ...(universe.include &&
+    query.sort === "name-asc" &&
+    ["best-sellers", "new-arrivals", "back-in-stock"].includes(query.selection)
+      ? { orderby: "include" }
+      : {}),
+  };
   const [products, aggregate] = await Promise.all([
-    getProducts({ ...apiQuery, page: query.page, per_page: query.per_page }),
+    resolved.empty
+      ? Promise.resolve({ data: [], pages: 0, total: 0 })
+      : getProducts({
+          ...apiQuery,
+          page: query.page,
+          per_page: query.per_page,
+        }),
     query.min_price ||
     query.max_price ||
     query.stock ||
@@ -74,6 +128,17 @@ export async function CatalogPage({
       ?.count ?? 0,
   );
   const active = [
+    ...(isSelection(query.selection)
+      ? [{ key: "selection", text: selections[query.selection] }]
+      : []),
+    ...(query.facets
+      ? [
+          {
+            key: "facets",
+            text: Array.from(facetSelection.values()).join(" · "),
+          },
+        ]
+      : []),
     ...(query.q ? [{ key: "q", text: `Search: ${query.q}` }] : []),
     ...(query.category && selectedCategory
       ? [{ key: "category", text: plainText(selectedCategory.name) }]
@@ -109,7 +174,8 @@ export async function CatalogPage({
       pages,
     ]),
   ).sort((a, b) => a - b);
-  const pageHref = (page: number) => `${catalogHref(path, query, { page })}#category-products`;
+  const pageHref = (page: number) =>
+    `${catalogHref(path, query, { page })}#category-products`;
   return (
     <main
       id="content"
@@ -149,6 +215,44 @@ export async function CatalogPage({
           </p>
         )}
       </header>
+      {department && category?.slug === department.slug && (
+        <nav className="review-subcategories" aria-label="Subcategories">
+          {department.subcategories
+            .filter(
+              (c) =>
+                c.slug !== "kambo-stock" ||
+                categories.some((cat) => cat.slug === c.slug && cat.count > 0),
+            )
+            .map((c) => (
+              <Link key={c.slug} href={`/collections/${c.slug}`}>
+                {c.name}
+              </Link>
+            ))}
+          {department.slug === "sacred-incense" && (
+            <Link href="/collections/ceremonial-objects">
+              Ceremonial Objects
+            </Link>
+          )}
+          {department.slug === "rape" && (
+            <>
+              <Link href="/collections/rape">All Rapé</Link>
+              <details open>
+                <summary>By Tribe</summary>
+                {producers.slice(0, 12).map((p) => (
+                  <Link key={p.slug} href={`/collections/${p.slug}`}>
+                    {p.name}
+                  </Link>
+                ))}
+              </details>
+              {producers.slice(12).map((p) => (
+                <Link key={p.slug} href={`/collections/${p.slug}`}>
+                  {p.name}
+                </Link>
+              ))}
+            </>
+          )}
+        </nav>
+      )}
       {category && (
         <CategoryDiscovery
           category={category}
@@ -156,8 +260,9 @@ export async function CatalogPage({
           query={query}
         />
       )}
-      <div className="catalog-layout">
+      <div id="more-filters" className="catalog-layout">
         <CatalogFilters
+          facets={facets.options}
           key={catalogHref(path, query)}
           path={path}
           query={query}
@@ -174,7 +279,14 @@ export async function CatalogPage({
           tabIndex={-1}
           aria-labelledby="catalog-results-heading"
         >
-          <h2 id="catalog-results-heading" className="sr-only">Product results</h2>
+          <h2 id="catalog-results-heading" className="sr-only">
+            Product results
+          </h2>
+          {resolved.category && (
+            <Link href={`/collections/${resolved.category}`}>
+              {categories.find((c) => c.slug === resolved.category)?.name}
+            </Link>
+          )}
           <div className="catalog-results-toolbar">
             <p className="catalog-result-count" role="status">
               <strong>{products.total}</strong>{" "}
@@ -210,21 +322,44 @@ export async function CatalogPage({
                   <X size={13} />
                 </Link>
               ))}
-              <Link href={path}>Clear all</Link>
+              <Link
+                href={
+                  category
+                    ? path
+                    : selectedCategory
+                      ? `/collections/${selectedCategory.slug}`
+                      : path
+                }
+              >
+                Clear Filters
+              </Link>
             </nav>
           )}
           {products.data.length ? (
-            <ProductGrid products={products.data} />
+            <ProductGrid
+              products={products.data}
+              variation={resolved.variation}
+            />
           ) : (
             <div className="no-results">
-              <h2>No discoveries here just yet.</h2>
+              <h2>No products found for this search.</h2>
               <p>
                 No products match these filters. Try a different search or price
                 range.
               </p>
-              <Link className="button secondary" href={path}>
-                Clear filters
-              </Link>
+              <Link
+                className="button secondary"
+                href={
+                  category
+                    ? path
+                    : selectedCategory
+                      ? `/collections/${selectedCategory.slug}`
+                      : path
+                }
+              >
+                Clear Filters
+              </Link>{" "}
+              <Link href="/shop">View All Products</Link>
             </div>
           )}
           {pages > 1 && (
@@ -252,10 +387,7 @@ export async function CatalogPage({
                 </span>
               ))}
               {query.page < pages && (
-                <Link
-                  href={pageHref(query.page + 1)}
-                  aria-label="Next page"
-                >
+                <Link href={pageHref(query.page + 1)} aria-label="Next page">
                   Next
                 </Link>
               )}

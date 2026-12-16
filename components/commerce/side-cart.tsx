@@ -1,4 +1,5 @@
 "use client";
+import { cartPackage } from "@/lib/commerce/package-label";
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -18,6 +19,11 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [undo, setUndo] = useState<{
+    key: string;
+    quantity: number;
+    added: number;
+  }>();
   const [uncertain, setUncertain] = useState(false);
   const refresh = useCallback(async () => {
     if (changing.current) return;
@@ -40,6 +46,7 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
     }
   }, []);
   const show = useCallback(() => {
+    setUndo(undefined);
     onOpen();
     dialog.current?.showModal();
     setOpen(true);
@@ -56,6 +63,9 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
       // Invalidate any older read instead of immediately fetching it again.
       ++generation.current;
       setCart(confirmed);
+      setUndo(
+        (event as CustomEvent<Cart & { undo?: typeof undo }>).detail.undo,
+      );
       setLoading(false);
       setUncertain(false);
       setError("");
@@ -82,6 +92,7 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
   const close = () => dialog.current?.close();
   async function change(action: "update" | "remove", body: object) {
     if (changing.current || loading || uncertain) return;
+    setUndo(undefined);
     changing.current = true;
     ++generation.current;
     setBusy(true);
@@ -149,7 +160,11 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
           <div>
             <ShoppingBag size={28} strokeWidth={1.5} />
             <h2 id="side-cart-title">Your bag</h2>
-            {cart && <span>{cart.items_count} items</span>}
+            {cart && (
+              <span>
+                {cart.items_count} {cart.items_count === 1 ? "item" : "items"}
+              </span>
+            )}
           </div>
           <button
             type="button"
@@ -162,6 +177,29 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
           </button>
         </div>
         <div className="side-cart-body" aria-busy={busy || loading}>
+          {undo &&
+            cart?.items.find((item) => item.key === undo.key)?.quantity ===
+              undo.quantity && (
+              <p role="status">
+                Added to your bag{" "}
+                <button
+                  type="button"
+                  className="text-link"
+                  disabled={disabled}
+                  onClick={() => {
+                    const quantity = undo.quantity - undo.added;
+                    void change(
+                      quantity ? "update" : "remove",
+                      quantity
+                        ? { key: undo.key, quantity }
+                        : { key: undo.key },
+                    );
+                  }}
+                >
+                  Undo
+                </button>
+              </p>
+            )}
           {loading && <p role="status">Updating your bag…</p>}
           {error && (
             <div className="side-cart-error" role="alert">
@@ -204,15 +242,8 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
                   )}
                   <div>
                     <h3>{item.name}</h3>
-                    {!!item.variation?.length && (
-                      <p className="side-cart-variation">
-                        {item.variation
-                          .map(
-                            (option) =>
-                              `${plainText(option.attribute)}: ${plainText(option.value)}`,
-                          )
-                          .join(" · ")}
-                      </p>
+                    {cartPackage(item) && (
+                      <p className="side-cart-variation">{cartPackage(item)}</p>
                     )}
                     <p>
                       {formatMoney(
@@ -289,15 +320,15 @@ export function SideCart({ onOpen }: { onOpen: () => void }) {
             <p>Delivery and availability are confirmed at checkout.</p>
             {disabled ? (
               <button className="button primary" disabled>
-                Review and checkout
+                Checkout
               </button>
             ) : (
               <Link href="/checkout" className="button primary" onClick={close}>
-                Review and checkout
+                Checkout
               </Link>
             )}
             <Link href="/cart" className="side-cart-full" onClick={close}>
-              View bag &amp; delivery options
+              View bag
             </Link>
           </div>
         )}

@@ -26,8 +26,8 @@ export function SiteFooter() {
             <h3>Explore</h3>
             <Link href="/shop">The shop</Link>
             <Link href="/collections">Collections</Link>
-            <Link href="/about">Our story</Link>
-            <Link href="/journal">The journal</Link>
+            <Link href="/about">Our Story</Link>
+            <Link href="/journal">Journal</Link>
           </div>
           <div>
             <h3>Your account</h3>
@@ -39,6 +39,9 @@ export function SiteFooter() {
           </div>
           <div>
             <h3>A little guidance</h3>
+            <Link href="/contact">Contact</Link>
+            <Link href="/faq">Frequently Asked Questions</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
             <Link href="/privacy">Privacy notice</Link>
             <Link href="/cookies">Cookie policy</Link>
             <Link href="/shipping">Delivery information</Link>
@@ -66,10 +69,19 @@ export function SiteFooter() {
               ["MAESTRO", "Maestro"],
               ["VISA_DELTA", "Visa Debit"],
             ].map(([file, brand]) => (
-              <img key={file} src={`/images/payments/${file}.gif`} alt={brand} />
+              <img
+                key={file}
+                src={`/images/payments/${file}.gif`}
+                alt={brand}
+              />
             ))}
           </div>
-          <img src="/images/payments/worldpay.gif" alt="Payments powered by Worldpay" width={139} height={33} />
+          <img
+            src="/images/payments/worldpay.gif"
+            alt="Payments powered by Worldpay"
+            width={139}
+            height={33}
+          />
         </div>
         <a href="#content">Back to the top</a>
       </div>

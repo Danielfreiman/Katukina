@@ -2,14 +2,21 @@ import { getConexaoAncestralMedia } from "@/lib/conexao-ancestral-media";
 import styles from "./conexao-ancestral.module.css";
 
 export async function ConexaoAncestral() {
-  const [logo, upperRight, lowerLeft, upperLeft, lowerRight, background] = await getConexaoAncestralMedia();
+  const [logo, upperRight, lowerLeft, upperLeft, lowerRight, background] =
+    await getConexaoAncestralMedia();
 
   return (
     <section
       id="conexao-ancestral"
       className={styles.section}
       aria-label="Conexão Ancestral"
-      style={background ? { backgroundImage: `var(--ca-background-tint), url("${background}")` } : undefined}
+      style={
+        background
+          ? {
+              backgroundImage: `var(--ca-background-tint), url("${background}")`,
+            }
+          : undefined
+      }
     >
       <div className={`mh-wrap ${styles.layout}`}>
         <div className={styles.copy}>
@@ -20,18 +27,25 @@ export async function ConexaoAncestral() {
             height={75}
             loading="lazy"
           />
-          <h2>Support Indigenous-led projects in the Amazon</h2>
+          <h2>Conexão Ancestral</h2>
           <p>
-            Conexão Ancestral is a Brazilian nonprofit that works alongside Indigenous
-            peoples and traditional communities. Each community sets its priorities,
-            from access to drinking water to passing on its language and traditions.
+            Conexão Ancestral is a Brazilian nonprofit that works alongside
+            Indigenous peoples and traditional communities. Each community sets
+            its priorities, from access to drinking water to passing on its
+            language and traditions.
           </p>
           <p>
-            You can help provide water filters for Nawa families or support the Kuntanawa
-            people as they build their cultural centre.
+            You can help provide water filters for Nawa families or support the
+            Kuntanawa people as they build their cultural centre.
           </p>
-          <a className={styles.link} href="https://www.conexaoancestral.org/projects">
-            Choose a project to support
+          <a
+            className={styles.link}
+            href="https://www.conexaoancestral.org/projects"
+          >
+            Explore All Projects
+          </a>
+          <a className={styles.link} href="/projects">
+            Projects Supported by Katukina.com
           </a>
         </div>
         <div className={styles.gallery}>

@@ -79,6 +79,8 @@ export function productPrice(product: Product) {
   if (!price || !currency_code) return null;
   const format = (value: string) =>
     formatPrice(value, currency_code, currency_minor_unit);
+  if (product.slug === "yawanawa-tsunu" && price_range)
+    return `From ${format(price_range.min_amount)}`;
   return price_range && price_range.min_amount !== price_range.max_amount
     ? `${format(price_range.min_amount)} – ${format(price_range.max_amount)}`
     : format(price);

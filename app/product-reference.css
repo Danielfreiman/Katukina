@@ -344,3 +344,10 @@
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+
+@media(max-width:700px){
+  .pdp-reference .product-overview .product-summary,.pdp-reference .product-overview .pdp-key-details{display:none}
+  .pdp-reference .gallery-main img{max-height:36svh;object-fit:contain}
+  .pdp-reference .gallery-navigation button[hidden]{display:none}
+  .pdp-reference .product-overview h1{overflow-wrap:anywhere}
+}

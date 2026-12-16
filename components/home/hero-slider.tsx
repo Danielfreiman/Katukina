@@ -23,7 +23,10 @@ export function HomeHeroSlider({
   const [hovered, setHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [dragging, setDragging] = useState(false);
-  const touch = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const skipClick = useRef(false);
+  const touch = useRef<{ x: number; y: number; pointerId: number } | null>(
+    null,
+  );
   const rotationBeforePointer = useRef<boolean | null>(null);
   const current = count ? active % count : 0;
 
@@ -107,9 +110,21 @@ export function HomeHeroSlider({
       aria-label="Katukina highlights"
       aria-roledescription="carousel"
       data-active-slide={available[current]?.id || "none"}
-      data-has-images={Boolean(available[current]?.desktop || available[current]?.mobile)}
+      data-has-images={Boolean(
+        available[current]?.desktop || available[current]?.mobile,
+      )}
       data-draggable={count > 1}
       data-dragging={dragging}
+      onClick={(event) => {
+        if (skipClick.current) {
+          skipClick.current = false;
+          return;
+        }
+        if (!(event.target as HTMLElement).closest("button,a"))
+          event.currentTarget
+            .querySelector<HTMLAnchorElement>(".mh-hero-copy a")
+            ?.click();
+      }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setPaused(true)}
@@ -121,11 +136,18 @@ export function HomeHeroSlider({
       }}
       onPointerDown={(event) => {
         if (
-          count < 2 || !event.isPrimary || event.button !== 0 ||
+          count < 2 ||
+          !event.isPrimary ||
+          event.button !== 0 ||
           (event.target as HTMLElement).closest("a,button")
         )
           return;
-        touch.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+        skipClick.current = false;
+        touch.current = {
+          x: event.clientX,
+          y: event.clientY,
+          pointerId: event.pointerId,
+        };
         event.currentTarget.setPointerCapture(event.pointerId);
         setDragging(true);
       }}
@@ -148,32 +170,37 @@ export function HomeHeroSlider({
         if (
           Math.abs(dx) > 50 &&
           Math.abs(dx) > Math.abs(event.clientY - start.y)
-        )
+        ) {
+          skipClick.current = true;
           move(dx < 0 ? 1 : -1);
+        }
       }}
     >
       <div className="mh-hero-slides" aria-hidden="true">
-        {available.map((slide, index) => (slide.desktop || slide.mobile) && (
-          <picture
-            key={`${slide.id}:${slide.desktop}:${slide.mobile}`}
-            className="mh-hero-slide"
-            data-active={index === current}
-          >
-            {slide.mobile && (
-              <source media="(max-width: 640px)" srcSet={slide.mobile} />
-            )}
-            <img
-              src={(slide.desktop || slide.mobile)!}
-              alt=""
-              width={2400}
-              height={900}
-              fetchPriority={index === 0 ? "high" : "low"}
-              onError={(event) => {
-                event.currentTarget.style.visibility = "hidden";
-              }}
-            />
-          </picture>
-        ))}
+        {available.map(
+          (slide, index) =>
+            (slide.desktop || slide.mobile) && (
+              <picture
+                key={`${slide.id}:${slide.desktop}:${slide.mobile}`}
+                className="mh-hero-slide"
+                data-active={index === current}
+              >
+                {slide.mobile && (
+                  <source media="(max-width: 640px)" srcSet={slide.mobile} />
+                )}
+                <img
+                  src={(slide.desktop || slide.mobile)!}
+                  alt=""
+                  width={2400}
+                  height={900}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  onError={(event) => {
+                    event.currentTarget.style.visibility = "hidden";
+                  }}
+                />
+              </picture>
+            ),
+        )}
       </div>
       {contentBySlide?.[available[current]?.id] ?? children}
       {count > 1 && (
@@ -190,7 +217,7 @@ export function HomeHeroSlider({
               key={slide.id}
               type="button"
               className="mh-hero-dot"
-              aria-label={`Show banner ${Number(slide.id)}`}
+              aria-label={`Show banner ${index + 1}`}
               aria-pressed={index === current}
               onClick={() => {
                 setPaused(true);

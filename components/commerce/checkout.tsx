@@ -1,4 +1,5 @@
 "use client";
+import { cartPackage } from "@/lib/commerce/package-label";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -46,9 +47,12 @@ export function CheckoutView() {
         if (!active) return;
         setCart(c);
         setConfig(settings);
-        const country = settings.countries[c.shipping_address?.country]
-          ? c.shipping_address.country
-          : Object.keys(settings.countries)[0] || "";
+        const country =
+          settings.destination ||
+          (c.shipping_address?.address_1 &&
+          settings.countries[c.shipping_address.country]
+            ? c.shipping_address.country
+            : "");
         setAddress({
           ...empty,
           ...c.shipping_address,
@@ -147,8 +151,16 @@ export function CheckoutView() {
           : {},
       });
       if (payment === "katukina_worldpay_try") {
-        const url = new URL(result.payment_result?.redirect_url || "", window.location.origin);
-        if (url.origin !== "https://payments.worldpay.com" || url.username || url.password || !url.pathname.startsWith("/app/hpp/")) {
+        const url = new URL(
+          result.payment_result?.redirect_url || "",
+          window.location.origin,
+        );
+        if (
+          url.origin !== "https://payments.worldpay.com" ||
+          url.username ||
+          url.password ||
+          !url.pathname.startsWith("/app/hpp/")
+        ) {
           throw new Error("Worldpay did not return a valid payment link.");
         }
         window.location.assign(url.href);
@@ -209,6 +221,7 @@ export function CheckoutView() {
             onChange={(e) => update("country", e.target.value, isBilling)}
             required
           >
+            <option value="">Choose country</option>
             {Object.entries(config?.countries || {}).map(([code, name]) => (
               <option key={code} value={code}>
                 {name}
@@ -228,14 +241,21 @@ export function CheckoutView() {
             : "ORDER RECORDED"}
         </p>
         <h2>Order #{order} is recorded.</h2>
+        <ul>
+          {cart?.items.map((item) => (
+            <li key={item.key}>
+              {item.quantity} × {item.name} {cartPackage(item)}
+            </li>
+          ))}
+        </ul>
         <p>
           {payment === "katukina_local_test"
             ? "No payment was collected. This order is on hold in WooCommerce and will not be dispatched."
             : payment === "katukina_wise"
               ? "Your order is awaiting a Wise transfer. Check your order email for the transfer instructions."
-            : payment === "bacs"
-              ? "Your order is awaiting bank transfer. Follow the payment instructions from the shop."
-              : "Your order has been recorded. You can follow its progress in your account."}
+              : payment === "bacs"
+                ? "Your order is awaiting bank transfer. Follow the payment instructions from the shop."
+                : "Your order has been recorded. You can follow its progress in your account."}
         </p>
         <Link href="/shop" className="button primary">
           Back to the collection
@@ -254,6 +274,7 @@ export function CheckoutView() {
     );
   return (
     <>
+      <Link href="/terms">Terms &amp; Conditions</Link>
       <p className="commerce-notice">
         {config.local_checkout
           ? "Local test checkout. Use test details. No payment, tax validation or dispatch takes place."
@@ -313,7 +334,7 @@ export function CheckoutView() {
           {cart.items.map((item) => (
             <div className="checkout-line" key={item.key}>
               <span>
-                {item.quantity} × {item.name}
+                {item.quantity} × {item.name} {cartPackage(item)}
               </span>
               <span>
                 {formatMoney(

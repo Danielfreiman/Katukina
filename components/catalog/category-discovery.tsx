@@ -28,8 +28,14 @@ export async function CategoryDiscovery({
           item.id !== category.id &&
           item.count > 0,
       );
+  const bannerSlugs: Record<string, string> = {
+    "ceremonial-tea": "herbal-teas",
+    mapacho: "raw-tabaco",
+    botanicals: "plant-extracts",
+    "sacred-arts": "shipibo-art",
+  };
   const bannerFile = /^[a-z0-9][a-z0-9_-]*$/.test(category.slug)
-    ? `${category.slug}.webp`
+    ? `${bannerSlugs[category.slug] ?? category.slug}.webp`
     : null;
   const copy = getCollectionBannerCopy(category);
   const [desktop, mobile, cards] = await Promise.all([

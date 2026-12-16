@@ -1,3 +1,4 @@
+import { categoryPath } from "@/lib/commerce/public-paths";
 import { notFound } from "next/navigation";
 import { getCategories } from "@/lib/commerce/catalog";
 import { getCollectionBannerCopy } from "@/lib/collection-banner-copy";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
       plainText(category.description) ||
       getCollectionBannerCopy(category).description
     ).slice(0, 160),
-    alternates: { canonical: `/collections/${slug}` },
+    alternates: { canonical: categoryPath(slug) },
     ...(Object.keys(await searchParams).length
       ? { robots: { index: false, follow: true } }
       : {}),

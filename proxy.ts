@@ -15,6 +15,7 @@ export function proxy(request: NextRequest) {
   if (
     path.length > 1 &&
     path.endsWith("/") &&
+    !/^\/products\/[^/]+\/$/.test(path) &&
     !/^\/(wp-admin|wp-json|wp-content|wp-includes|wc-api)(\/|$)/.test(path)
   ) {
     const url = request.nextUrl.clone();

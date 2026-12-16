@@ -33,18 +33,53 @@ const textElements = new Set([
 ]);
 
 function readingImage(node: DefaultTreeAdapterTypes.Element) {
-  const src = node.attrs.find(attr => attr.name === "src")?.value;
+  const src = node.attrs.find((attr) => attr.name === "src")?.value;
   // The original Caboclo illustration is unavailable from the archive (HTTP 403).
-  if (src === "https://katukina.com/upload/images/ChatGPT%20Image%208%20okt%202025%2C%2013_09_23%281%29.jpg") return;
-  if (src && Object.hasOwn(journalPhotos, src)) return journalPhotos[src as keyof typeof journalPhotos];
-  if (src?.startsWith("https://katukina.com/upload/images/") || src?.startsWith("/images/")) return src;
+  if (
+    src ===
+    "https://katukina.com/upload/images/ChatGPT%20Image%208%20okt%202025%2C%2013_09_23%281%29.jpg"
+  )
+    return;
+  if (src && Object.hasOwn(journalPhotos, src))
+    return journalPhotos[src as keyof typeof journalPhotos];
+  if (
+    src?.startsWith("https://katukina.com/upload/images/") ||
+    src?.startsWith("/images/")
+  )
+    return src;
+}
+
+export function productDescription(html: string) {
+  const nodes = Array.from(blocks(parseFragment(html).childNodes));
+  return nodes.map((node, index) => {
+    if ("tagName" in node && node.tagName === "p") {
+      const children = node.childNodes.filter(
+        (c) => !("value" in c) || c.value.trim(),
+      );
+      if (
+        children.length === 1 &&
+        "tagName" in children[0] &&
+        ["b", "strong"].includes(children[0].tagName)
+      ) {
+        return <h3 key={index}>{headingText(children[0])}</h3>;
+      }
+    }
+    if ("tagName" in node && /^h[1-6]$/.test(node.tagName))
+      return createElement(
+        node.tagName === "h4" ? "h4" : "h3",
+        { key: index },
+        headingText(node),
+      );
+    return renderText(node, index);
+  });
 }
 
 export function firstReadingImage(html: string) {
   function find(nodes: Node[]): string | undefined {
     for (const node of nodes) {
       if (!("tagName" in node) || ignored.has(node.tagName)) continue;
-      const src = node.tagName === "img" ? readingImage(node) : find(node.childNodes);
+      const src =
+        node.tagName === "img" ? readingImage(node) : find(node.childNodes);
       if (src) return src;
     }
   }
@@ -59,12 +94,25 @@ function renderText(node: Node, key: number): ReactNode {
   if (node.tagName === "img") {
     const src = readingImage(node);
     if (!src) return null;
-    const alt = node.attrs.find(attr => attr.name === "alt")?.value ?? "";
-    return <img key={key} src={src} alt={alt} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} />;
+    const alt = node.attrs.find((attr) => attr.name === "alt")?.value ?? "";
+    return (
+      <img
+        key={key}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        style={{ maxWidth: "100%", height: "auto" }}
+      />
+    );
   }
   if (node.tagName === "a") {
-    const href = node.attrs.find(attr => attr.name === "href")?.value;
-    if (href && /^(?:https?:\/\/|\/(?![\/\\]))/i.test(href)) return <a key={key} href={href}>{children}</a>;
+    const href = node.attrs.find((attr) => attr.name === "href")?.value;
+    if (href && /^(?:https?:\/\/|\/(?![\/\\]))/i.test(href))
+      return (
+        <a key={key} href={href}>
+          {children}
+        </a>
+      );
   }
   const tag = textElements.has(node.tagName) ? node.tagName : Fragment;
   return createElement(tag, { key }, children);
@@ -87,25 +135,60 @@ function* blocks(nodes: Node[]): Generator<Node> {
 }
 
 const pataxoHeadings = new Set([
-  "Cultural and Spiritual Identity", "Land and Environmental Stewardship",
-  "Use of Medicinal Plants and Sacred Practices", "Challenges and Cultural Revival", "Conclusion",
+  "Cultural and Spiritual Identity",
+  "Land and Environmental Stewardship",
+  "Use of Medicinal Plants and Sacred Practices",
+  "Challenges and Cultural Revival",
+  "Conclusion",
 ]);
 
 // These legacy product links were verified to redirect to the old storefront home.
-const unavailableProducts = new Set(["1584", "1743", "1862", "1733", "1696", "1749", "1917", "1873", "1915", "1854"]);
+const unavailableProducts = new Set([
+  "1584",
+  "1743",
+  "1862",
+  "1733",
+  "1696",
+  "1749",
+  "1917",
+  "1873",
+  "1915",
+  "1854",
+]);
 
-export function readingContent(html: string, postSlug?: string, products?: Map<string, string>, cover?: ReactNode) {
+export function readingContent(
+  html: string,
+  postSlug?: string,
+  products?: Map<string, string>,
+  cover?: ReactNode,
+) {
   const nodes = Array.from(blocks(parseFragment(html).childNodes));
   if (postSlug) {
     function resolveLinks(nodes: Node[]) {
       for (const node of nodes) {
         if (!("tagName" in node) || ignored.has(node.tagName)) continue;
-        const href = node.tagName === "a" && node.attrs.find(attr => attr.name === "href");
-        const sku = href && /^https:\/\/katukina\.com\/i\/(\d+)\/?$/.exec(href.value)?.[1];
+        const href =
+          node.tagName === "a" &&
+          node.attrs.find((attr) => attr.name === "href");
+        const sku =
+          href &&
+          /^https:\/\/katukina\.com\/i\/(\d+)\/?$/.exec(href.value)?.[1];
         if (sku && href) {
           const slug = products?.get(sku);
+          if (
+            slug === "caboclo-daime" &&
+            /^Yawanawa Daime$/i.test(headingText(node).trim())
+          )
+            node.childNodes = [
+              {
+                nodeName: "#text",
+                value: "Caboclo Daime (formerly Yawanawa Daime)",
+                parentNode: node,
+              },
+            ];
           if (slug) href.value = `/products/${encodeURIComponent(slug)}`;
-          else if (unavailableProducts.has(sku)) node.attrs = node.attrs.filter(attr => attr !== href);
+          else if (unavailableProducts.has(sku))
+            node.attrs = node.attrs.filter((attr) => attr !== href);
         }
         resolveLinks(node.childNodes);
       }
@@ -113,17 +196,25 @@ export function readingContent(html: string, postSlug?: string, products?: Map<s
     resolveLinks(nodes);
   }
   const headings = new Map<Node, { level: number; title: string }>();
-  const first = nodes.find(node => "tagName" in node);
+  const first = nodes.find((node) => "tagName" in node);
   let subtitle: string | undefined;
   for (const node of nodes) {
     if (!("tagName" in node)) continue;
     if (postSlug && node.tagName === "p") {
       const text = headingText(node).trim();
-      const parts = node.childNodes.filter(child => !("value" in child) || child.value.trim());
-      const bold = parts.length === 1 && "tagName" in parts[0] &&
-        ["b", "strong"].includes(parts[0].tagName) && parts[0].childNodes.every(child => "value" in child);
+      const parts = node.childNodes.filter(
+        (child) => !("value" in child) || child.value.trim(),
+      );
+      const bold =
+        parts.length === 1 &&
+        "tagName" in parts[0] &&
+        ["b", "strong"].includes(parts[0].tagName) &&
+        parts[0].childNodes.every((child) => "value" in child);
       if (node === first && (bold || postSlug === "pataxo")) subtitle = text;
-      else if (text && (bold || (postSlug === "pataxo" && pataxoHeadings.has(text)))) {
+      else if (
+        text &&
+        (bold || (postSlug === "pataxo" && pataxoHeadings.has(text)))
+      ) {
         headings.set(node, { level: 2, title: text });
       }
       continue;
@@ -148,39 +239,75 @@ export function readingContent(html: string, postSlug?: string, products?: Map<s
   nodes.forEach((node, index) => {
     if ((subtitle && node === first) || captions.has(node)) return;
     if (postSlug && "tagName" in node && node.tagName === "figure") {
-      figures.push(<Fragment key={`figure-${index}`}>{renderText(node, index)}</Fragment>);
+      figures.push(
+        <Fragment key={`figure-${index}`}>{renderText(node, index)}</Fragment>,
+      );
       return;
     }
     if (postSlug && "tagName" in node && node.tagName === "p") {
-      const photos = node.childNodes.filter(child => "tagName" in child && child.tagName === "img" && readingImage(child));
+      const photos = node.childNodes.filter(
+        (child) =>
+          "tagName" in child && child.tagName === "img" && readingImage(child),
+      );
       if (photos.length) {
-        const rest = node.childNodes.filter(child => !photos.includes(child));
-        const next = nodes.slice(index + 1).find(child => "tagName" in child);
+        const rest = node.childNodes.filter((child) => !photos.includes(child));
+        const next = nodes.slice(index + 1).find((child) => "tagName" in child);
         let caption: ReactNode;
         const accompanyingText = rest.map(headingText).join("").trim();
         const firstPhoto = node.childNodes.indexOf(photos[0]);
         const beforePhoto = node.childNodes.slice(0, firstPhoto);
-        if (beforePhoto.some(child => headingText(child).trim()) && !/^(?:Fig\.|Image:|Copyright:)/i.test(accompanyingText)) {
+        if (
+          beforePhoto.some((child) => headingText(child).trim()) &&
+          !/^(?:Fig\.|Image:|Copyright:)/i.test(accompanyingText)
+        ) {
           // Keep prose that introduces a photograph in its original chapter.
-          content.push(<p key={`text-${index}`}>{beforePhoto.map(renderText)}</p>);
-          const following = node.childNodes.slice(firstPhoto + 1).filter(child => !photos.includes(child));
-          content.push(<figure key={index}>{photos.map(renderText)}{following.some(child => headingText(child).trim()) && <figcaption>{following.map(renderText)}</figcaption>}</figure>);
+          content.push(
+            <p key={`text-${index}`}>{beforePhoto.map(renderText)}</p>,
+          );
+          const following = node.childNodes
+            .slice(firstPhoto + 1)
+            .filter((child) => !photos.includes(child));
+          content.push(
+            <figure key={index}>
+              {photos.map(renderText)}
+              {following.some((child) => headingText(child).trim()) && (
+                <figcaption>{following.map(renderText)}</figcaption>
+              )}
+            </figure>,
+          );
           return;
         }
         if (accompanyingText) caption = rest.map(renderText);
-        else if (next && "tagName" in next && next.tagName === "p" &&
-          /^(?:Fig\.|Image:|Kuntanawa gathering$)|Copyright:/i.test(headingText(next).trim())) {
+        else if (
+          next &&
+          "tagName" in next &&
+          next.tagName === "p" &&
+          /^(?:Fig\.|Image:|Kuntanawa gathering$)|Copyright:/i.test(
+            headingText(next).trim(),
+          )
+        ) {
           captions.add(next);
           caption = next.childNodes.map(renderText);
         }
-        figures.push(<figure key={`photo-${index}`}>{photos.map(renderText)}{caption && <figcaption>{caption}</figcaption>}</figure>);
+        figures.push(
+          <figure key={`photo-${index}`}>
+            {photos.map(renderText)}
+            {caption && <figcaption>{caption}</figcaption>}
+          </figure>,
+        );
         return;
       }
     }
     const heading = headings.get(node);
     if (!heading) {
       content.push(renderText(node, index));
-      if (postSlug && editorialSection && "tagName" in node && node.tagName === "p" && headingText(node).trim()) {
+      if (
+        postSlug &&
+        editorialSection &&
+        "tagName" in node &&
+        node.tagName === "p" &&
+        headingText(node).trim()
+      ) {
         paragraphs.push({ group: content, after: content.length });
       }
       return;
@@ -206,12 +333,17 @@ export function readingContent(html: string, postSlug?: string, products?: Map<s
     for (let suffix = 2; used.has(id); suffix++) id = `${base}-${suffix}`;
     used.add(id);
     content = [];
-    editorialSection = !/disclaimer|copyright|references|bibliography/i.test(heading.title);
+    editorialSection = !/disclaimer|copyright|references|bibliography/i.test(
+      heading.title,
+    );
     chapters.push({ id, title: heading.title, content });
   });
   // Space unanchored photos through the prose, leaving text after the last one.
   for (let i = figures.length - 1; i >= 0; i--) {
-    const position = Math.max(0, Math.round((i + 1) * paragraphs.length / (figures.length + 1)) - 1);
+    const position = Math.max(
+      0,
+      Math.round(((i + 1) * paragraphs.length) / (figures.length + 1)) - 1,
+    );
     const target = paragraphs[position];
     if (target) target.group.splice(target.after, 0, figures[i]);
     else introduction.unshift(figures[i]);

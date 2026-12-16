@@ -92,6 +92,7 @@ final class Communications {
             try {
                 $channel = Registry::get( (int) $s['channel_id'], 'channel' ); $form = Registry::get( (int) $s['form_id'], 'form' ); $product = wc_get_product( $form['data']['product_id'] );
                 if ( ! $product || 'publish' !== $product->get_status() || ! Channels::listed( $product, (int) $channel['id'] ) || ( Commerce::tracked_form( $product->get_id() ) ? Channels::available( $product->get_id(), $channel ) < 1000 : ! $product->is_in_stock() ) ) { continue; }
+                if ( has_term( 'kambo-stock', 'product_cat', $product->get_parent_id() ?: $product->get_id() ) ) { continue; }
                 $mailbox = Subscriptions::mailbox( (int) $channel['id'] );
                 self::queue( 'restock:' . $row['id'] . ':' . $row['version'], array( 'to' => $s['email'], 'from' => $mailbox['data']['email'], 'transport' => $mailbox['data']['provider'], 'subject' => $product->get_name() . ' is available again', 'body' => $product->get_name() . " is available again. Availability may change before checkout.\n" . trailingslashit( $channel['data']['url'] ?: home_url() ) . 'products/' . $product->get_slug() . "\n\nUnsubscribe: " . Subscriptions::unsubscribe_url( (int) $row['id'] ) ), (int) $row['id'] );
             } catch ( DomainError $error ) { /* Unconfigured/inactive channels never send or leak internal configuration. */ }
@@ -223,7 +224,7 @@ final class Communications {
         global $wpdb;
         $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Database::table( 'inbox' ) . ' WHERE id=%d', $id ), ARRAY_A );
         if ( ! $row ) { throw new DomainError( 'Message not found.', 404 ); }
-        $box = Registry::get( (int) $row['mailbox_id'], 'mailbox' )['data'];
+        $box = $row['mailbox_id'] ? Registry::get( (int) $row['mailbox_id'], 'mailbox' )['data'] : Subscriptions::mailbox( (int) get_option( 'katukina_storefront_channel' ) )['data'];
         $transports = apply_filters( 'katukina_message_transports', array() );
         if ( ! ( ( $transports[ $box['provider'] ] ?? null ) instanceof MessageTransport ) ) { throw new DomainError( 'Configure an outgoing transport for this mailbox first.', 409 ); }
         $subject = sanitize_text_field( $subject ); $body = sanitize_textarea_field( $body );

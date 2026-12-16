@@ -1,37 +1,43 @@
 "use client";
+import legacyCategories from "@/lib/commerce/legacy-categories.json";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, ChevronDown, UserRound, X } from "lucide-react";
 import { SideCart } from "@/components/commerce/side-cart";
-import { plainText } from "@/lib/wordpress/text";
+import { departments, selections } from "@/lib/commerce/departments";
 import { DestinationSelector } from "@/components/commerce/destination";
 import { ProductSearch } from "./product-search";
-const navigation = [
-  ["All categories", "/shop"],
-  ["Our story", "/about"],
-] as const;
-const categoryNavigation = [
-  ["Rapé", "/collections/rape"],
-  ["Kuripe & Tepi", "/collections/kuripe-and-tepi"],
-  ["Sacred Incense", "/collections/sacred-incense"],
-  ["Herbal Teas", "/collections/herbal-teas"],
-  ["Shamanic Tools", "/collections/shamanic-tools"],
-  ["Beauty & Body", "/collections/beauty-and-body"],
-  ["Giftshop", "/collections/giftshop"],
-] as const;
-export function SiteHeader({
-  categories,
-}: {
-  categories: { id: number; name: string; slug: string; count: number }[];
-}) {
+const categoryNavigation = departments.map(({ name, slug }) => [
+  name,
+  `/collections/${slug}`,
+]);
+export function SiteHeader() {
   const pathname = usePathname();
   const isActive = (href: string) =>
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
     (href === "/shop" && pathname.startsWith("/products/"));
   const [panel, setPanel] = useState<"categories" | "menu" | null>(null);
+  const [context, setContext] = useState("/shop");
+  function toggleFilters() {
+    const loc = new URL(window.location.href);
+    const oldCategory = loc.pathname.match(/^\/products\/([^/]+)\/?$/)?.[1];
+    const catalog =
+      loc.pathname === "/shop" || loc.pathname.startsWith("/collections/");
+    const base = catalog
+      ? loc.pathname
+      : oldCategory && legacyCategories.includes(oldCategory)
+        ? `/collections/${oldCategory}`
+        : "/shop";
+    const params =
+      catalog || base !== "/shop" ? loc.searchParams : new URLSearchParams();
+    params.delete("page");
+    params.delete("selection");
+    setContext(base + (params.size ? "?" + params : ""));
+    setPanel(panel === "categories" ? null : "categories");
+  }
   const categoryButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -76,6 +82,15 @@ export function SiteHeader({
               unoptimized
             />
           </a>
+          <button
+            ref={categoryButton}
+            className="review-filter-trigger"
+            aria-expanded={panel === "categories"}
+            aria-controls="all-categories-panel"
+            onClick={toggleFilters}
+          >
+            <Menu size={17} /> Filters
+          </button>
           <div className="header-search-slot" onFocus={() => setPanel(null)}>
             <ProductSearch inline onNavigate={() => setPanel(null)} />
           </div>
@@ -106,33 +121,19 @@ export function SiteHeader({
             className="shell category-navigation"
             aria-label="Main navigation"
           >
-            <button
-              ref={categoryButton}
-              className="departments-trigger"
-              aria-expanded={panel === "categories"}
-              aria-controls="all-categories-panel"
-              onClick={() =>
-                setPanel(panel === "categories" ? null : "categories")
-              }
-            >
-              <Menu size={17} /> All categories <ChevronDown size={14} />
-            </button>
-            {[
-              ["Home", "/"],
-              ...categoryNavigation.slice(0, 4),
-              ["Our story", "/about"],
-              ["Journal", "/journal"],
-            ].map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                data-active={isActive(href)}
-                onClick={() => setPanel(null)}
-              >
-                {label}
-              </Link>
-            ))}
+            {[...categoryNavigation, ["Journal", "/journal"]].map(
+              ([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  data-active={isActive(href)}
+                  onClick={() => setPanel(null)}
+                >
+                  {label}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
         {panel === "categories" && (
@@ -140,43 +141,32 @@ export function SiteHeader({
             className="header-panel departments-panel"
             id="all-categories-panel"
           >
-            <div className="shell departments-layout">
-              <div className="departments-intro">
-                <h2>Explore Katukina</h2>
-                <p>
-                  Browse botanicals, incense and meaningful objects by category.
-                </p>
+            <nav className="shell review-filters" aria-label="Filters">
+              {Object.entries(selections).map(([key, label]) => (
                 <Link
-                  className="button primary"
-                  href="/shop"
+                  key={key}
+                  href={
+                    context +
+                    (context.includes("?") ? "&" : "?") +
+                    "selection=" +
+                    key
+                  }
                   onClick={() => setPanel(null)}
                 >
-                  Shop all products
+                  {label}
                 </Link>
-              </div>
-              <nav
-                className="departments-grid"
-                aria-label="All product categories"
+              ))}
+              <Link
+                href={context + "#more-filters"}
+                onClick={() => {
+                  setPanel(null);
+                  if (location.hash === "#more-filters")
+                    window.dispatchEvent(new Event("katukina-more-filters"));
+                }}
               >
-                {categories
-                  .filter((category) => category.count > 0)
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((category) => (
-                    <Link
-                      key={category.id}
-                      href={`/collections/${category.slug}`}
-                      onClick={() => setPanel(null)}
-                    >
-                      {plainText(category.name)} <span>{category.count}</span>
-                    </Link>
-                  ))}
-                {!categories.length && (
-                  <Link href="/collections" onClick={() => setPanel(null)}>
-                    Browse collections
-                  </Link>
-                )}
-              </nav>
-            </div>
+                More Filters
+              </Link>
+            </nav>
           </div>
         )}
         {panel === "menu" && (
@@ -192,26 +182,20 @@ export function SiteHeader({
                 links: [
                   ["My account", "/account"],
                   ["Shipping & destinations", "/shipping"],
-                  ...navigation.slice(1),
+                  ["Journal", "/journal"],
                 ],
               },
               {
                 title: "Product categories",
-                links: [navigation[0], ...categoryNavigation, ...categories
-                .filter(
-                  (category) =>
-                    category.count > 0 &&
-                    !categoryNavigation.some(
-                      ([, href]) => href === `/collections/${category.slug}`,
-                    ),
-                )
-                .map((category) => [
-                  plainText(category.name),
-                  `/collections/${category.slug}`,
-                ])],
+                links: categoryNavigation,
               },
             ].map(({ title, appearance, links }) => (
-              <section className="mobile-navigation-group" data-appearance={appearance} key={title} aria-label={title}>
+              <section
+                className="mobile-navigation-group"
+                data-appearance={appearance}
+                key={title}
+                aria-label={title}
+              >
                 <h2>{title}</h2>
                 {links.map(([label, href]) => (
                   <Link

@@ -29,6 +29,7 @@ final class Subscriptions {
         $mailbox = self::mailbox( (int) $channel['id'] ); $form_id = 0;
         if ( 'back_in_stock' === $input['purpose'] ) {
             $product = wc_get_product( absint( $input['product_id'] ?? 0 ) );
+            if ( $product && has_term( 'kambo-stock', 'product_cat', $product->get_parent_id() ?: $product->get_id() ) ) { throw new DomainError( 'Restock notifications are unavailable for this item.', 400 ); }
             if ( ! $product || 'publish' !== $product->get_status() || ! Channels::listed( $product, (int) $channel['id'] ) ) { throw new DomainError( 'Product unavailable.', 404 ); }
             $form_id = (int) get_post_meta( $product->get_id(), '_kat_form_record_id', true );
             if ( ! $form_id ) { throw new DomainError( 'Select a product presentation.' ); }

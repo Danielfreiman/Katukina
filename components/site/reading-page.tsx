@@ -35,13 +35,16 @@ export function ReadingPage({
       className={`shell ${styles.page} ${journal ? styles.journal : ""} ${indexed ? "" : styles.single}`}
     >
       {breadcrumb}
-      {!guidance && <header className={styles.masthead}>
-        <h1>{title}</h1>
-        {meta && <p>{meta}</p>}
-      </header>}
+      {!guidance && (
+        <header className={styles.masthead}>
+          <h1>{title}</h1>
+          {meta && <p>{meta}</p>}
+        </header>
+      )}
       <div className={styles.layout}>
         {indexed && (
           <ChapterIndex
+            label={journal ? "In This Article" : undefined}
             chapters={chapters.map(({ id, title }) => ({ id, title }))}
           />
         )}
@@ -50,7 +53,9 @@ export function ReadingPage({
           {chapters.map(({ id, title, content }) => (
             <section key={id} aria-labelledby={id}>
               <h2 id={id} tabIndex={-1}>
-                {id.includes("disclaimer") && <Info className={styles.noticeIcon} aria-hidden="true" />}
+                {id.includes("disclaimer") && (
+                  <Info className={styles.noticeIcon} aria-hidden="true" />
+                )}
                 {title}
               </h2>
               {content}
@@ -62,8 +67,10 @@ export function ReadingPage({
     </Container>
   );
   if (!guidance) return reading;
-  return <main id="content">
-    <EditorialHeader title={title}>{meta && <p>{meta}</p>}</EditorialHeader>
-    {reading}
-  </main>;
+  return (
+    <main id="content">
+      <EditorialHeader title={title}>{meta && <p>{meta}</p>}</EditorialHeader>
+      {reading}
+    </main>
+  );
 }

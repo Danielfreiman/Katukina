@@ -6,11 +6,19 @@ import "./storefront.css";
 import "./layout-refinement.css";
 import "./side-cart.css";
 import "./modern-storefront.css";
-import { getCategories } from "@/lib/commerce/catalog";
 import { Sora, Source_Sans_3 } from "next/font/google";
 
-const sora = Sora({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-sora" });
-const sourceSans = Source_Sans_3({ style: ["normal", "italic"], subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-source-sans" });
+const sora = Sora({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-sora",
+});
+const sourceSans = Source_Sans_3({
+  style: ["normal", "italic"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-source-sans",
+});
 import { siteUrl } from "@/lib/config/site";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
@@ -18,7 +26,8 @@ import { CookieConsentProvider } from "@/components/privacy/cookie-consent";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Katukina | Find your natural rhythm",
+    default:
+      "Katukina - Tribal Rapé, Mapacho, Kambo, Sananga, Shamanic Tools & Incenses",
     template: "%s | Katukina",
   },
   description:
@@ -29,7 +38,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     siteName: "Katukina",
-    title: "Katukina — Find your natural rhythm",
+    title:
+      "Katukina - Tribal Rapé, Mapacho, Kambo, Sananga, Shamanic Tools & Incenses",
     description: "Nature, tradition and connection in every discovery.",
     images: [
       {
@@ -40,19 +50,23 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Katukina — Find your natural rhythm",
+    title:
+      "Katukina - Tribal Rapé, Mapacho, Kambo, Sananga, Shamanic Tools & Incenses",
     images: ["/images/original-background.jpg"],
   },
 };
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const categories = await getCategories().catch(() => []);
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth" className={`${sora.variable} ${sourceSans.variable}`}>
+    <html
+      lang="en-GB"
+      data-scroll-behavior="smooth"
+      className={`${sora.variable} ${sourceSans.variable}`}
+    >
       <body>
         <CookieConsentProvider>
-          <SiteHeader categories={categories.map(({ id, name, slug, count }) => ({ id, name, slug, count }))} />
+          <SiteHeader />
           {children}
           <SiteFooter />
         </CookieConsentProvider>

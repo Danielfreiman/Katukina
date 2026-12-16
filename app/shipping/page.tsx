@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EditorialHeader } from "@/components/site/editorial-header";
 import { ShippingCalculator } from "@/components/commerce/shipping";
 import { wordpressGet } from "@/lib/wordpress/client";
@@ -16,6 +17,9 @@ export default async function Shipping() {
       <EditorialHeader title="Shipping & destinations" />
       <div className="shell page-content commerce-page shipping-page">
         <ShippingCalculator config={data} />
+        <Link className="text-link" href="/faq">
+          Frequently Asked Questions
+        </Link>
       </div>
     </main>
   );

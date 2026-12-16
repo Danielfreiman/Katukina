@@ -8,6 +8,8 @@ export const sortOptions = {
   rating: "Top rated",
 } as const;
 export type CatalogQuery = {
+  selection: string;
+  facets: string;
   q: string;
   category: string;
   min_price: string;
@@ -61,6 +63,8 @@ export function parseCatalogQuery(params: SearchParams, precision = 2) {
   const rawSort = singleParam(params.sort);
   const page = singleParam(params.page);
   const query: CatalogQuery = {
+    selection: singleParam(params.selection).slice(0, 40),
+    facets: singleParam(params.facets).slice(0, 500),
     q: singleParam(params.q).trim().slice(0, 100),
     category: singleParam(params.category).slice(0, 200),
     min_price,
@@ -89,6 +93,8 @@ export function catalogHref(
   const result = { ...query, ...changes };
   const params = new URLSearchParams();
   for (const key of [
+    "selection",
+    "facets",
     "q",
     "category",
     "min_price",

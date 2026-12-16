@@ -140,14 +140,13 @@ test("side cart serializes mutations, reconciles failures and uses authoritative
   ).toHaveText("3");
   expect(writes).toBe(2);
   await expect(increase).toBeDisabled();
-  await expect(
-    drawer.getByRole("link", { name: "Review and checkout" }),
-  ).toHaveAttribute("href", "/checkout");
+  await expect(drawer.getByRole("link", { name: "Checkout" })).toHaveAttribute(
+    "href",
+    "/checkout",
+  );
   await drawer.getByRole("button", { name: "Remove Palo Santo beads" }).click();
   await expect(
     drawer.getByRole("heading", { name: "Your bag is empty." }),
   ).toBeVisible();
-  await expect(
-    drawer.getByRole("link", { name: "Review and checkout" }),
-  ).toHaveCount(0);
+  await expect(drawer.getByRole("link", { name: "Checkout" })).toHaveCount(0);
 });

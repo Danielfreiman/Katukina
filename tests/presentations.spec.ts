@@ -64,6 +64,7 @@ test("native variation selection, destination preference and currency guard reac
     expect(variation.status(), await variation.text()).toBe(201);
     const variant = await variation.json();
     await page.goto(`/products/presentation-${suffix}`);
+    await page.getByRole("button", { name: "Reject optional" }).click();
     await page.getByLabel("Shopping destination").selectOption("GB");
     await expect(page.getByLabel("Shopping destination")).toBeEnabled({
       timeout: 30000,
@@ -79,7 +80,7 @@ test("native variation selection, destination preference and currency guard reac
     await presentation.check();
     await expect(presentation).toBeChecked();
     await expect(
-      page.getByRole("button", { name: "Choose a presentation", exact: true }),
+      page.getByRole("button", { name: "Choose an option", exact: true }),
     ).toBeDisabled();
     await page
       .getByRole("combobox", { name: "Finish", exact: true })
@@ -90,6 +91,16 @@ test("native variation selection, destination preference and currency guard reac
     ).toContainText("Added to your bag.", {
       timeout: 30000,
     });
+    const drawer = page.getByRole("dialog", { name: "Your bag" });
+    await expect(drawer).toContainText("Raw");
+    await drawer.getByRole("button", { name: "Undo", exact: true }).click();
+    await expect(drawer).toContainText("Your bag is empty");
+    await drawer.getByRole("button", { name: "Close bag" }).click();
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await drawer.getByRole("link", { name: "View bag", exact: true }).click();
+    await expect(page.locator(".cart-line")).toContainText("Raw");
+    await page.locator("main").getByRole("link", { name: "Checkout", exact: true }).click();
+    await expect(page.locator("main")).toContainText("Raw");
     const cart = await (await page.request.get("/api/commerce/cart")).json();
     expect(cart.items[0].id).toBe(variant.id);
     expect(cart.items[0].totals.line_total).toBe("1350");

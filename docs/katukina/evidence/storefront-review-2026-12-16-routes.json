@@ -1,0 +1,518 @@
+[
+  {
+    "path": "/collections/aromatherapy-pendants",
+    "status": 200,
+    "title": "Aromatherapy Pendants | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/aromatics",
+    "status": 200,
+    "title": "Aromatics | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/ashes",
+    "status": 200,
+    "title": "Ashes | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/essential-oils",
+    "status": 200,
+    "title": "Essential Oils | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/beauty-and-body",
+    "status": 200,
+    "title": "Beauty And Body | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/exclusive-sale",
+    "status": 200,
+    "title": "Exclusive Sale | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/floral-waters",
+    "status": 200,
+    "title": "Floral Waters | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/giftshop",
+    "status": 200,
+    "title": "Giftshop | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/herbal-teas",
+    "status": 200,
+    "title": "Herbal Teas | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/incense-herbs",
+    "status": 200,
+    "title": "Incense Herbs | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/incense-smudge",
+    "status": 200,
+    "title": "Incense Smudge | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/incense-sticks",
+    "status": 200,
+    "title": "Incense Sticks | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/jambu-and-chilcuague",
+    "status": 200,
+    "title": "Chilcuague &amp; Jambu | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/kambo",
+    "status": 200,
+    "title": "Kambo | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/life-tonics",
+    "status": 200,
+    "title": "Life Tonics | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/kuripe-and-tepi",
+    "status": 200,
+    "title": "Kuripe &amp; Tepi | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/mapacho-and-rape-juice",
+    "status": 200,
+    "title": "Mapacho And Rapé Juice | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/music",
+    "status": 200,
+    "title": "Music | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/packaging",
+    "status": 200,
+    "title": "Packaging | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/plant-extracts",
+    "status": 200,
+    "title": "Plant Extracts | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/pouches-and-purses",
+    "status": 200,
+    "title": "Pouches And Purses | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/puer-tea-accessories",
+    "status": 200,
+    "title": "Puer Tea Accessories | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/puer-teas",
+    "status": 200,
+    "title": "Pu-erh Tea | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/rape-kits-and-sets",
+    "status": 200,
+    "title": "Rapé Kits &amp; Sets | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/rape",
+    "status": 200,
+    "title": "Rapé | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/raw-tabaco",
+    "status": 200,
+    "title": "Tobacco Rolls | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/sacred-incense",
+    "status": 200,
+    "title": "Sacred Incense | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/sananga",
+    "status": 200,
+    "title": "Sananga | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/shamanic-tools",
+    "status": 200,
+    "title": "Shamanic Tools | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/shipibo-art",
+    "status": 200,
+    "title": "Shipibo Art | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/snuff-bottles-and-spoons",
+    "status": 200,
+    "title": "Bottles &amp; Spoons | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/specials",
+    "status": 200,
+    "title": "Specials | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/superfoods",
+    "status": 200,
+    "title": "Superfoods | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/tabaco-powders",
+    "status": 200,
+    "title": "Tobacco Powders | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/tinctures",
+    "status": 200,
+    "title": "Tinctures | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/visionary-art",
+    "status": 200,
+    "title": "Visionary Art | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections/tools",
+    "status": 200,
+    "title": "Tools | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/account",
+    "status": 200,
+    "title": "My account | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/shipping",
+    "status": 200,
+    "title": "Shipping &amp; destinations | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/about",
+    "status": 200,
+    "title": "About Us | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/journal",
+    "status": 200,
+    "title": "Journal | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/shop",
+    "status": 200,
+    "title": "The collection | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/collections",
+    "status": 200,
+    "title": "Collections | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/favorites",
+    "status": 200,
+    "title": "Favorites | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/cart",
+    "status": 200,
+    "title": "Your bag | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/checkout",
+    "status": 200,
+    "title": "Checkout | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/privacy",
+    "status": 200,
+    "title": "Privacy notice | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/cookies",
+    "status": 200,
+    "title": "Cookie policy | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/shop?sort=newest",
+    "status": 200,
+    "title": "The collection | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/mulungu-bark",
+    "status": 200,
+    "title": "Mulungu bark | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/sacred-incense-sahumerios",
+    "status": 200,
+    "title": "Sacred Incense – Sahumerios | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/sacred-incense-white-sage",
+    "status": 200,
+    "title": "Sacred Incense – White Sage | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/sarsaparilla",
+    "status": 200,
+    "title": "Sarsaparilla | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/small-chilean-cactus-rainstick",
+    "status": 200,
+    "title": "Small Chilean Cactus Rainstick | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/smudge-feather-turkey",
+    "status": 200,
+    "title": "Smudge feather – Turkey | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/smudge-incense-sticks",
+    "status": 200,
+    "title": "Smudge incense sticks | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/sweetgrass-braid",
+    "status": 200,
+    "title": "Sweetgrass braid | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tea-set-purple-clay-5-pcs",
+    "status": 200,
+    "title": "Tea set Purple clay 5 pcs | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tepi-bamboo-and-resin",
+    "status": 200,
+    "title": "Tepi Bamboo &amp; Resin | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tibetan-buddha-incense",
+    "status": 200,
+    "title": "Tibetan Buddha Incense | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tibetan-flower-incense",
+    "status": 200,
+    "title": "Tibetan Flower Incense | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tibetan-herbal-incense",
+    "status": 200,
+    "title": "Tibetan Herbal Incense | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tibetan-incense-gift-pack",
+    "status": 200,
+    "title": "Tibetan Incense gift pack | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tibetan-prayer-flags-paper",
+    "status": 200,
+    "title": "Tibetan Prayer Flags – Paper | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tibetan-prayer-flags-textile",
+    "status": 200,
+    "title": "Tibetan Prayer Flags – Textile | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tiger-balm",
+    "status": 200,
+    "title": "Tiger Balm | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tourmaline-pendant-with-cord",
+    "status": 200,
+    "title": "Tourmaline Pendant with Cord | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tourmaline-raw-stone-in-pouch",
+    "status": 200,
+    "title": "Tourmaline Raw Stone in Pouch | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/tubes-glass",
+    "status": 200,
+    "title": "Tubes Glass | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/urucum-coconut-creme",
+    "status": 200,
+    "title": "Urucum Coconut Creme | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/wooden-stand-abalone-shell",
+    "status": 200,
+    "title": "Wooden stand Abalone Shell | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yarsa-gumba",
+    "status": 200,
+    "title": "Yarsa Gumba | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-kapakuru",
+    "status": 200,
+    "title": "Yawanawa Kapakuru | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-mulateiro",
+    "status": 200,
+    "title": "Yawanawa Mulateiro | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-moi",
+    "status": 200,
+    "title": "Yawanawa Moi | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-nawashahu",
+    "status": 200,
+    "title": "Yawanawa Nawashahu | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-parika",
+    "status": 200,
+    "title": "Yawanawa Parika | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-pau-mulata",
+    "status": 200,
+    "title": "Yawanawa Pau Mulata | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-pau-pereira",
+    "status": 200,
+    "title": "Yawanawa Pau Pereira | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-peu",
+    "status": 200,
+    "title": "Yawanawa Peu | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-shaneihu",
+    "status": 200,
+    "title": "Yawanawa Shaneihu | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-tonka",
+    "status": 200,
+    "title": "Yawanawa Tonka | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-tsunu",
+    "status": 200,
+    "title": "Yawanawa Tsunu | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yawanawa-tsunu-classic",
+    "status": 200,
+    "title": "Yawanawa Tsunu Classic | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yerba-santa-smudge-bundle",
+    "status": 200,
+    "title": "Yerba Santa smudge bundle | Katukina",
+    "ok": true
+  },
+  {
+    "path": "/products/yunnan-puer-gold-from-2003",
+    "status": 200,
+    "title": "Yunnan Puer Gold from 2003 | Katukina",
+    "ok": true
+  }
+]

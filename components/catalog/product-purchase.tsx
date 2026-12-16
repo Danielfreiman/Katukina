@@ -14,16 +14,28 @@ import { plainText } from "@/lib/wordpress/text";
 import { ProductGallery } from "./product-gallery";
 import { AddToCart } from "@/components/commerce/add-to-cart";
 import { SubscriptionForm } from "@/components/commerce/subscription";
+import { packageLabel } from "@/lib/commerce/package-label";
 import { describeOptions } from "@/lib/commerce/option-display";
 import { TypeWeightOptions } from "./type-weight-options";
 
 const tobaccoCategories = new Set(["raw-tabaco", "tabaco-powders", "rape"]);
 const tobaccoPreparations = new Set([
-  "gift-sets-rape", "rape-wooden-box-set", "suco-de-solaris", "suco-de-rustica",
-  "suco-de-nirvana", "suco-de-muna", "suco-de-menta", "suco-de-forca",
-  "suco-de-clarity", "suco-de-amazonian",
+  "gift-sets-rape",
+  "rape-wooden-box-set",
+  "suco-de-solaris",
+  "suco-de-rustica",
+  "suco-de-nirvana",
+  "suco-de-muna",
+  "suco-de-menta",
+  "suco-de-forca",
+  "suco-de-clarity",
+  "suco-de-amazonian",
 ]);
-const tobaccoFreeBlends = new Set(["apurina-awiry", "apurina-purus", "apurina-verde"]);
+const tobaccoFreeBlends = new Set([
+  "apurina-awiry",
+  "apurina-purus",
+  "apurina-verde",
+]);
 
 export function ProductPurchase({
   product,
@@ -34,10 +46,17 @@ export function ProductPurchase({
   variations: ProductVariation[];
   initialVariation: number;
 }) {
-  const [selectedId, setSelectedId] = useState(initialVariation);
+  const availableOptions = variations.filter(canPurchase);
+  const defaultId =
+    variations.length === 1
+      ? variations[0].id
+      : availableOptions.length === 1
+        ? availableOptions[0].id
+        : 0;
+  const [selectedId, setSelectedId] = useState(initialVariation || defaultId);
   const [selectedType, setSelectedType] = useState(
-    variations.find((option) => option.id === initialVariation)?.optionType ??
-      "",
+    variations.find((option) => option.id === (initialVariation || defaultId))
+      ?.optionType ?? "",
   );
   const groupedOptions =
     variations.length > 0 &&
@@ -48,7 +67,7 @@ export function ProductPurchase({
   useEffect(() => {
     const restore = () => {
       const params = new URL(window.location.href).searchParams;
-      const id = Number(params.get("variation")) || 0;
+      const id = Number(params.get("variation")) || defaultId;
       const type =
         variations.find((option) => option.id === id)?.optionType ??
         params.get("option_type") ??
@@ -63,12 +82,21 @@ export function ProductPurchase({
     restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
-  }, [variations]);
+  }, [variations, defaultId]);
   const optionDescription = describeOptions(
     productName(product),
     variations.map((option) => option.optionLabel),
   );
-  const optionLabels = optionDescription.labels;
+  const optionLabels = variations.map((v, i) =>
+    packageLabel(
+      v.sku,
+      variations.length === 1 &&
+        /(?:tea.*set|set.*tea)/i.test(product.name) &&
+        !/black|red|green|blue|yellow|white/i.test(v.optionLabel)
+        ? "Complete Set"
+        : optionDescription.labels[i],
+    ),
+  );
   const orderedOptions = variations
     .map((option, index) => ({ option, index }))
     .sort((a, b) =>
@@ -147,17 +175,19 @@ export function ProductPurchase({
           {variable && (
             <fieldset className="presentation-field">
               <legend>
-                {groupedOptions
-                  ? "Choose your option"
-                  : optionDescription.heading !== "Option"
-                    ? optionDescription.heading
-                    : product.attributes?.filter((a) => a.has_variations)
-                          .length === 1
-                      ? plainText(
-                          product.attributes.find((a) => a.has_variations)!
-                            .name,
-                        ).replace(/^presentations?$/i, "Option")
-                      : "Option"}
+                {product.slug === "katukina-menta"
+                  ? "Choose Size"
+                  : groupedOptions
+                    ? "Choose your option"
+                    : optionDescription.heading !== "Option"
+                      ? optionDescription.heading
+                      : product.attributes?.filter((a) => a.has_variations)
+                            .length === 1
+                        ? plainText(
+                            product.attributes.find((a) => a.has_variations)!
+                              .name,
+                          ).replace(/^presentations?$/i, "Option")
+                        : "Option"}
               </legend>
               {groupedOptions ? (
                 <TypeWeightOptions
@@ -169,11 +199,12 @@ export function ProductPurchase({
                 />
               ) : (
                 <>
-                  {!!optionDescription.shared.length && (
-                    <p className="option-shared-details">
-                      {optionDescription.shared.join(" · ")}
-                    </p>
-                  )}
+                  {product.slug !== "katukina-menta" &&
+                    !!optionDescription.shared.length && (
+                      <p className="option-shared-details">
+                        {optionDescription.shared.join(" · ")}
+                      </p>
+                    )}
                   <p className="presentation-selection">
                     {selectedLabel ?? "Choose an option"}
                   </p>
@@ -354,12 +385,19 @@ export function ProductPurchase({
         )}
         {!tobaccoFreeBlends.has(product.slug) &&
           (tobaccoPreparations.has(product.slug) ||
-            product.categories.some(category => tobaccoCategories.has(category.slug))) && (
-          <p className="pdp-age-notice">
-            IT IS ILLEGAL TO SELL TABACO PRODUCTS TO ANYONE UNDER THE AGE OF 18.
-          </p>
-        )}
-        {item && !item.is_in_stock && <SubscriptionForm productId={item.id} />}
+            product.categories.some((category) =>
+              tobaccoCategories.has(category.slug),
+            )) && (
+            <p className="pdp-age-notice">
+              IT IS ILLEGAL TO SELL TABACO PRODUCTS TO ANYONE UNDER THE AGE OF
+              18.
+            </p>
+          )}
+        {item &&
+          !item.is_in_stock &&
+          !product.categories.some((c) => c.slug === "kambo-stock") && (
+            <SubscriptionForm productId={item.id} />
+          )}
         <p className="purchase-delivery">
           <Truck size={20} aria-hidden />
           <span>

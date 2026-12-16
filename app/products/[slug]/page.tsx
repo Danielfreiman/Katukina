@@ -1,3 +1,5 @@
+import { productPath } from "@/lib/commerce/public-paths";
+import { productDescription } from "@/lib/wordpress/reading-content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
     description: plainText(
       product.short_description || product.description,
     ).slice(0, 160),
-    alternates: { canonical: `/products/${slug}` },
+    alternates: { canonical: productPath(product) },
   };
 }
 export default async function ProductPage({ params, searchParams }: Props) {
@@ -40,9 +42,13 @@ export default async function ProductPage({ params, searchParams }: Props) {
     getCategories(),
     searchParams,
   ]);
-  const related = product.categories[0]
+  const relatedCategory =
+    product.categories.find((c) =>
+      ["teaware", "puer-tea-accessories", "puer-teas"].includes(c.slug),
+    ) ?? product.categories[0];
+  const related = relatedCategory
     ? await getProducts({
-        category: product.categories[0].id,
+        category: relatedCategory.id,
         per_page: 4,
         exclude: String(product.id),
         orderby: "title",
@@ -60,8 +66,31 @@ export default async function ProductPage({ params, searchParams }: Props) {
       name: plainText(item.name),
       url: `/collections/${item.slug}`,
     })),
-    { name: productName(product), url: `/products/${slug}` },
+    { name: productName(product), url: productPath(product) },
   ];
+  const description = productDescription(
+    product.description || product.short_description,
+  );
+  const offers = (product.type === "variable" ? variations : [product])
+    .filter(
+      (p) => p.prices.price && p.is_purchasable !== false && p.is_in_stock,
+    )
+    .map((p) => ({
+      "@type": "Offer",
+      priceCurrency: p.prices.currency_code,
+      price: (
+        Number(p.prices.price) /
+        10 ** p.prices.currency_minor_unit
+      ).toFixed(p.prices.currency_minor_unit),
+      availability: p.is_on_backorder
+        ? "https://schema.org/BackOrder"
+        : "https://schema.org/InStock",
+      sku: p.sku,
+      url:
+        siteUrl +
+        productPath(product) +
+        (p.id === product.id ? "" : `?variation=${p.id}`),
+    }));
   const schema = [
     {
       "@context": "https://schema.org",
@@ -69,8 +98,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
       name: productName(product),
       description: plainText(product.description),
       ...(product.sku ? { sku: product.sku } : {}),
+      ...(offers.length ? { offers } : {}),
       image: product.images.map((image) => image.src),
-      url: `${siteUrl}/products/${slug}`,
+      url: `${siteUrl}${productPath(product)}`,
     },
     {
       "@context": "https://schema.org",
@@ -115,20 +145,17 @@ export default async function ProductPage({ params, searchParams }: Props) {
         initialVariation={Number(singleParam(query.variation)) || 0}
       />
       <nav className="pdp-section-navigation" aria-label="Product sections">
-        <a href="#product-description">Product information</a>
+        <a href="#product-description">Product Information</a>
         <a href="#product-specifications">Specifications</a>
         {!!related?.data.length && (
           <a href="#related-products">More to discover</a>
         )}
       </nav>
-      <section className="product-information" aria-label="Product information">
+      <section className="product-information" aria-label="Product Information">
         <div id="product-description">
-          <p className="eyebrow">GET TO KNOW YOUR DISCOVERY</p>
-          <h2>Product information</h2>
+          <h2>Product Information</h2>
           {product.description || product.short_description ? (
-            <p className="product-description-text">
-              {plainText(product.description || product.short_description)}
-            </p>
+            <div className="product-description-text">{description}</div>
           ) : (
             <p className="product-description-text">
               Additional product information is not available yet.
@@ -168,7 +195,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
             <h2>More to discover</h2>
             <Link
               className="text-link"
-              href={`/collections/${product.categories[0].slug}`}
+              href={`/collections/${relatedCategory.slug}`}
             >
               Explore the category
             </Link>

@@ -1,53 +1,28 @@
-﻿import { test, expect } from "@playwright/test";
-test("departments, permanent search and home shelves work across screen sizes", async ({
+import { test, expect } from "@playwright/test";
+test("filters preserve the collection and mobile menu exposes all seven departments", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Reject optional", exact: true })
-    .click();
-  await page
-    .getByRole("button", { name: "All categories", exact: true })
-    .click();
-  const departments = page.getByRole("navigation", {
-    name: "All product categories",
-  });
-  await expect(departments).toBeVisible();
-  expect(await departments.getByRole("link").count()).toBeGreaterThan(7);
-  await page.keyboard.press("Escape");
-  await expect(
-    page.getByRole("button", { name: "All categories", exact: true }),
-  ).toBeFocused();
-  const shelf = page.getByRole("region", {
-    name: "Featured products",
+  test.setTimeout(120000);
+  await page.goto("/collections/sananga");
+  await page.getByRole("button", { name: "Reject optional" }).click();
+  const toggle = page.locator(".review-filter-trigger");
+  await toggle.click();
+  const shortcuts = page.getByRole("navigation", {
+    name: "Filters",
     exact: true,
   });
-  await shelf.scrollIntoViewIfNeeded();
-  await shelf.getByRole("button", { name: "Next Featured products" }).click();
-  await expect
-    .poll(() =>
-      shelf.locator(".rh-product-track").evaluate((el) => el.scrollLeft),
-    )
-    .toBeGreaterThan(100);
-  for (const width of [1440, 1024, 801, 390, 320]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(
-      page.getByRole("combobox", { name: "Search the collection" }),
-    ).toBeVisible();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBeTruthy();
-    await page.screenshot({
-      path: `artifacts/storefront-structure-${width}.png`,
-    });
-  }
-  await page.getByRole("button", { name: "Open menu", exact: true }).click();
-  const mobile = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(mobile).toBeVisible();
-  await mobile.getByRole("link", { name: "Giftshop", exact: true }).click();
-  await expect(page).toHaveURL(/\/collections\/giftshop$/);
-  await expect(mobile).toHaveCount(0);
+  await expect(shortcuts.getByRole("link")).toHaveCount(7);
+  await expect(
+    shortcuts.getByRole("link", { name: "Gift Shop" }),
+  ).toHaveAttribute("href", "/collections/sananga?selection=gift-shop");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(
+    menu.getByRole("region", { name: "Product categories" }).getByRole("link"),
+  ).toHaveCount(7);
+  await menu.getByRole("link", { name: "Ceremonial Tea" }).click();
+  await expect(page).toHaveURL(/collections\/ceremonial-tea$/);
 });

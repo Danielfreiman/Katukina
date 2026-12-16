@@ -1,5 +1,6 @@
 "use client";
-import { useId, useRef, useState } from "react";
+import { departments } from "@/lib/commerce/departments";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Form from "next/form";
 import { SlidersHorizontal, X, Search } from "lucide-react";
@@ -13,6 +14,7 @@ import {
 import { plainText } from "@/lib/wordpress/text";
 
 type Props = {
+  facets?: Record<string, string[]>;
   path: string;
   query: CatalogQuery;
   categories: Category[];
@@ -25,8 +27,12 @@ type Props = {
 function CategoryLinks({ query, categories, selectedCategory }: Props) {
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
+  const catalogGroups = departments.map((group) => group.slug);
   const children = categories.filter(
-    (item) => item.parent === (selectedCategory?.id ?? 0) && item.count > 0,
+    (item) =>
+      item.parent === (selectedCategory?.id ?? 0) &&
+      item.count > 0 &&
+      (selectedCategory ? true : catalogGroups.includes(item.slug)),
   );
   const siblings = categories.filter(
     (item) => item.parent === (selectedCategory?.parent ?? 0) && item.count > 0,
@@ -38,6 +44,7 @@ function CategoryLinks({ query, categories, selectedCategory }: Props) {
   const href = (slug?: string) =>
     catalogHref(slug ? `/collections/${slug}` : "/shop", query, {
       category: "",
+      facets: "",
       page: 1,
     });
   return (
@@ -99,10 +106,52 @@ function FilterForm(props: Props) {
   return (
     <>
       <CategoryLinks {...props} />
-      <Form action={path} scroll={false} className="catalog-filter-form">
-        {(["sort", "per_page", "category", "min_price", "max_price", "stock", "sale", "rating"] as const).map((key) => (
-          query[key] && <input key={key} type="hidden" name={key} value={query[key]} />
+      {Object.entries(props.facets ?? {})
+        .filter(([, values]) => values.length)
+        .map(([field, values]) => (
+          <details className="filter-section" open key={field}>
+            <summary>{field}</summary>
+            {values.map((value) => {
+              const next = new URLSearchParams(query.facets);
+              const active = next.get(field) === value;
+              if (active) next.delete(field);
+              else next.set(field, value);
+              return (
+                <Link
+                  className="facet-choice"
+                  key={value}
+                  aria-current={active ? "true" : undefined}
+                  href={catalogHref(path, query, {
+                    facets: next.toString(),
+                    page: 1,
+                  })}
+                >
+                  {value}
+                </Link>
+              );
+            })}
+          </details>
         ))}
+      <Form action={path} scroll={false} className="catalog-filter-form">
+        {(
+          [
+            "selection",
+            "facets",
+            "sort",
+            "per_page",
+            "category",
+            "min_price",
+            "max_price",
+            "stock",
+            "sale",
+            "rating",
+          ] as const
+        ).map(
+          (key) =>
+            query[key] && (
+              <input key={key} type="hidden" name={key} value={query[key]} />
+            ),
+        )}
         <label htmlFor={`${id}-search`}>Search products</label>
         <div className="catalog-search-field">
           <button type="submit" aria-label="Search products">
@@ -173,6 +222,24 @@ function FilterForm(props: Props) {
 }
 export function CatalogFilters(props: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const show = () => {
+      if (
+        location.hash === "#more-filters" &&
+        document.querySelector<HTMLElement>(".mobile-filters-button")
+          ?.offsetParent &&
+        !dialog.current?.open
+      )
+        dialog.current?.showModal();
+    };
+    show();
+    window.addEventListener("hashchange", show);
+    window.addEventListener("katukina-more-filters", show);
+    return () => {
+      window.removeEventListener("hashchange", show);
+      window.removeEventListener("katukina-more-filters", show);
+    };
+  }, []);
   return (
     <>
       <aside className="catalog-sidebar">
@@ -216,6 +283,8 @@ export function CatalogSort({
     <Form action={path} scroll={false} className="catalog-sort">
       {(
         [
+          "selection",
+          "facets",
           "q",
           "category",
           "min_price",

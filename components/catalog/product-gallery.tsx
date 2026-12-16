@@ -61,6 +61,7 @@ export function ProductGallery({
             <button
               type="button"
               aria-label="Previous image"
+              hidden={images.length < 2}
               disabled={images.length < 2}
               onClick={() => move(-1)}
             >
@@ -72,6 +73,7 @@ export function ProductGallery({
             <button
               type="button"
               aria-label="Next image"
+              hidden={images.length < 2}
               disabled={images.length < 2}
               onClick={() => move(1)}
             >
@@ -124,6 +126,7 @@ export function ProductGallery({
               <button
                 type="button"
                 aria-label="Previous enlarged image"
+                hidden={images.length < 2}
                 disabled={images.length < 2}
                 onClick={() => move(-1)}
               >
@@ -135,6 +138,7 @@ export function ProductGallery({
               <button
                 type="button"
                 aria-label="Next enlarged image"
+                hidden={images.length < 2}
                 disabled={images.length < 2}
                 onClick={() => move(1)}
               >
