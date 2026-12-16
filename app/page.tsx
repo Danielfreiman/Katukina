@@ -197,7 +197,7 @@ export default async function Home() {
     heroSlides,
     campaignProducts,
   ] = await Promise.all([
-    products({ orderby: "date", order: "desc" }),
+    products({ orderby: "date", order: "desc", per_page: 14 }),
     Promise.all(
       available.map(async (item) => ({
         slug: item.slug,
@@ -220,13 +220,24 @@ export default async function Home() {
       getProduct("yerba-santa-smudge-bundle").catch(() => null),
     ]),
   ]);
-  const selection = Array.from(
-    new Map(
-      collections
-        .flatMap((collection) => collection.products.slice(0, 2))
-        .map((product) => [product.id, product]),
-    ).values(),
-  );
+  // Keep the fixed campaign artwork paired with its product.
+  const usedIds = new Set(campaignProducts.flatMap((item) => item ? [item.id] : []));
+  function takeUnique(candidates: HomeProduct[]) {
+    const items: HomeProduct[] = [];
+    for (const item of candidates) {
+      if (usedIds.has(item.id)) continue;
+      usedIds.add(item.id);
+      items.push(item);
+      if (items.length === 6) break;
+    }
+    return items;
+  }
+  const featured = takeUnique([
+    ...collections.flatMap((collection) => collection.products.slice(0, 2)),
+    ...collections.flatMap((collection) => collection.products.slice(2)),
+    ...newest,
+  ]);
+  const arrivals = takeUnique(newest);
   const categoryCandidates = [
     ...collections,
     ...await Promise.all(categories
@@ -240,15 +251,15 @@ export default async function Home() {
           : await products({ category: category.id, per_page: 6 }),
       }))),
   ];
-  const featured = (selection.length ? selection : newest).slice(0, 6);
-  const featuredIds = new Set(featured.map((product) => product.id));
   const discoveryCollections = collections
     .map((collection) => ({
       ...collection,
-      products: collection.products.filter((product) => !featuredIds.has(product.id)),
+      products: collection.products.filter((product) => !usedIds.has(product.id)),
     }))
     .filter((collection) => collection.products.length > 0);
-  const discovery = discoveryCollections[Math.floor(Math.random() * discoveryCollections.length)];
+  const fullCollections = discoveryCollections.filter((item) => item.products.length >= 6);
+  const pool = fullCollections.length ? fullCollections : discoveryCollections;
+  const discovery = pool[Math.floor(Math.random() * pool.length)];
   const find = (slug: string) =>
     collections.find((collection) => collection.slug === slug)?.products[0];
   const main =
@@ -537,7 +548,7 @@ export default async function Home() {
             </div>
             <span className="mh-button">Giftshop</span>
           </Link>
-          {newest.slice(0, 6).map((product) => (
+          {arrivals.map((product) => (
             <HomeCard key={product.id} product={product} />
           ))}
         </div>

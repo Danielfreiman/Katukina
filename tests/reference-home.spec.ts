@@ -22,6 +22,10 @@ test("modern home uses real products and keeps rails, collections and responsive
   expect(await page.locator(".mh-category-grid > a").count()).toBeGreaterThan(
     6,
   );
+  const productPaths = await page
+    .locator("main .rh-product h3 a, main .mh-small-product, main .mh-stacked-campaigns a")
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(new Set(productPaths).size).toBe(productPaths.length);
   const rail = page.getByRole("region", {
     name: "Featured products",
     exact: true,
