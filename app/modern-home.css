@@ -1325,14 +1325,34 @@
     height: 55%;
   }
   .mh-small-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px 14px;
   }
-  .mh-small-grid .mh-small-product:nth-child(n + 5) {
-    display: none;
+  .mh-small-product {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    overflow-wrap: anywhere;
   }
   .mh-small-product > div {
-    max-width: 95px;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1.65;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .mh-small-product img {
+    min-height: 0;
+    padding: 6px;
+  }
+  .mh-small-product strong {
+    display: block;
+    line-height: 1.3;
+  }
+  .mh-small-product small {
+    font-size: 0.75rem;
+    margin-bottom: 3px;
+  }
+  .mh-small-product b {
+    margin-top: 4px;
   }
   .mh-arrivals-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1499,24 +1519,6 @@
   .mh-campaign-tall > img {
     width: 40%;
     height: 95%;
-  }
-  .mh-small-grid {
-    grid-template-columns: 1fr;
-  }
-  .mh-small-grid .mh-small-product:nth-child(n + 5) {
-    display: flex;
-  }
-  .mh-small-product > div {
-    width: 95px;
-  }
-  .mh-small-product strong {
-    font-size: 0.9375rem;
-  }
-  .mh-small-product small {
-    font-size: 0.75rem;
-  }
-  .mh-small-product b {
-    font-size: 1rem;
   }
   .mh-stacked-campaigns {
     grid-template-columns: 1fr;

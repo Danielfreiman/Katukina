@@ -61,8 +61,20 @@ test("modern home uses real products and keeps rails, collections and responsive
     .locator(".rh-product-cta")
     .getAttribute("href");
   expect(target).toMatch(/^\/products\//);
+  const discovery = page.locator(".mh-small-grid .mh-small-product");
+  const desktopIds = await discovery.evaluateAll((items) =>
+    items.map((item) => item.getAttribute("data-product-id")),
+  );
+  expect(desktopIds).toHaveLength(6);
   for (const width of [1780, 1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
+    const cards = await discovery.evaluateAll((items) => items.map((item) => ({
+      id: item.getAttribute("data-product-id"),
+      x: item.getBoundingClientRect().left,
+      visible: item.getBoundingClientRect().width > 0,
+    })));
+    expect(cards.filter((card) => card.visible).map((card) => card.id)).toEqual(desktopIds);
+    expect(new Set(cards.map((card) => card.x)).size).toBe(2);
     await page
       .locator(".modern-home img")
       .evaluateAll((images) =>

@@ -291,7 +291,12 @@ export default async function Home() {
     .filter((collection) => collection.products.length > 0);
   const fullCollections = discoveryCollections.filter((item) => item.products.length >= 6);
   const pool = fullCollections.length ? fullCollections : discoveryCollections;
-  const discovery = pool[Math.floor(Math.random() * pool.length)];
+  // Use the same calendar day for every visitor, regardless of device time zone.
+  const localDate = new Date().toLocaleDateString("sv-SE", {
+    timeZone: "America/Sao_Paulo",
+  });
+  const dayIndex = Math.floor(Date.parse(localDate) / 86_400_000);
+  const discovery = pool.length ? pool[dayIndex % pool.length] : undefined;
   const find = (slug: string) =>
     collections.find((collection) => collection.slug === slug)?.products[0];
   const main =
