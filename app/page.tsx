@@ -26,7 +26,6 @@ import { ServiceStrip } from "@/components/home/service-strip";
 import {
   HomeRail,
   HomeCard,
-  HomeCollectionTabs,
   type HomeProduct,
 } from "@/components/home/reference-widgets";
 import "./modern-home.css";
@@ -543,11 +542,6 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      {collections.length > 0 && (
-        <div className="mh-wrap">
-          <HomeCollectionTabs collections={collections} />
-        </div>
-      )}
       <div className="mh-wrap">
         <Link
           className="mh-banner mh-banner-body mh-banner-artwork-layout"

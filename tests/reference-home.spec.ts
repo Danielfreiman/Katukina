@@ -47,14 +47,11 @@ test("modern home uses real products and keeps rails, collections and responsive
     )
     .toBeLessThan(2);
   await page.setViewportSize({ width: 1440, height: 1000 });
-  const tabs = page.getByRole("tablist", { name: "Product collections" });
-  await tabs.getByRole("tab").first().focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(tabs.getByRole("tab").nth(1)).toHaveAttribute(
-    "aria-selected",
-    "true",
+  await expect(page.getByRole("tablist", { name: "Product collections" })).toHaveCount(0);
+  await expect(page.locator(".mh-arrivals-layout + .mh-wrap .mh-banner-body")).toHaveAttribute(
+    "href",
+    "/collections/beauty-and-body",
   );
-  await expect(page.locator(".rh-tab-products:visible")).toHaveCount(1);
   const firstProduct = rail.locator(".rh-product").first();
   const target = await firstProduct
     .locator(".rh-product-cta")
