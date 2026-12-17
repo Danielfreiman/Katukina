@@ -17,6 +17,7 @@ export type HomeProduct = {
   image: string | null;
   price: string;
   regular: string | null;
+  restricted?: boolean;
   inStock: boolean;
   rating: number;
   reviews: number;
@@ -72,7 +73,7 @@ export function HomeCard({ product }: { product: HomeProduct }) {
           <small
             className={`rh-stock${product.inStock ? " is-available" : ""}`}
           >
-            {product.inStock
+            {product.restricted ? "Unavailable for your destination" : product.inStock
               ? product.backorder
                 ? "Available on backorder"
                 : "In stock"

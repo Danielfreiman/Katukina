@@ -1,33 +1,65 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Truck } from "lucide-react";
 import { Cart, CommerceConfig, formatMoney } from "@/lib/commerce/types";
 import { commerceRequest } from "./cart";
 export function ShippingCalculator({ config }: { config: CommerceConfig }) {
-  const [country, setCountry] = useState(
-    Object.keys(config.countries)[0] || "",
-  );
+  const [country, setCountry] = useState(config.destination || "");
   const [postcode, setPostcode] = useState("");
   const [cart, setCart] = useState<Cart>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const revision = useRef(0);
+  useEffect(() => {
+    let active = true;
+    const initialRevision = revision.current;
+    if (!config.destination) {
+      commerceRequest<CommerceConfig>("config").then((settings) => {
+        if (active && initialRevision === revision.current && settings.destination) {
+          setCountry(settings.destination);
+        }
+      }).catch(() => {});
+    }
+    function syncDestination(event: Event) {
+      revision.current++;
+      setCountry((event as CustomEvent<string>).detail);
+      setPostcode("");
+      setCart(undefined);
+      setError("");
+    }
+    window.addEventListener("katukina-destination-updated", syncDestination);
+    return () => {
+      active = false;
+      window.removeEventListener(
+        "katukina-destination-updated",
+        syncDestination,
+      );
+    };
+  }, [config.destination]);
   async function estimate(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError("");
+    const currentRevision = revision.current;
     try {
       const current = await commerceRequest<Cart>("cart");
+      if (currentRevision !== revision.current) return;
       if (!current.items.length)
         throw new Error(
           "Add an item to your bag to calculate delivery for its weight and destination.",
         );
-      setCart(
-        await commerceRequest<Cart>("address", {
-          shipping_address: { country, postcode },
-          billing_address: { country, postcode },
-        }),
+      const updated = await commerceRequest<Cart>("address", {
+        shipping_address: { country, postcode },
+        billing_address: { country, postcode },
+      });
+      if (currentRevision !== revision.current) return;
+      window.dispatchEvent(
+        new CustomEvent("katukina-destination-updated", { detail: country }),
       );
+      setPostcode(postcode);
+      setCart(updated);
+      window.dispatchEvent(new Event("katukina-cart-updated"));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Please try again.");
     } finally {
@@ -44,9 +76,15 @@ export function ShippingCalculator({ config }: { config: CommerceConfig }) {
             autoComplete="shipping country"
             disabled={busy}
             value={country}
-            onChange={(e) => { setCountry(e.target.value); setCart(undefined); setError(""); }}
+            onChange={(e) => {
+              setCountry(e.target.value);
+              setPostcode("");
+              setCart(undefined);
+              setError("");
+            }}
             required
           >
+            <option value="">Choose country</option>
             {Object.entries(config.countries).map(([code, name]) => (
               <option key={code} value={code}>
                 {name}
@@ -60,7 +98,11 @@ export function ShippingCalculator({ config }: { config: CommerceConfig }) {
             autoComplete="shipping postal-code"
             disabled={busy}
             value={postcode}
-            onChange={(e) => { setPostcode(e.target.value); setCart(undefined); setError(""); }}
+            onChange={(e) => {
+              setPostcode(e.target.value);
+              setCart(undefined);
+              setError("");
+            }}
             required
           />
         </label>

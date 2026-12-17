@@ -8,6 +8,45 @@ import { plainText } from "@/lib/wordpress/text";
 import { CatalogImage } from "./catalog-image";
 import { CategoryRail } from "./category-rail";
 
+export async function CategoryCampaign({ category }: { category: Category }) {
+  const bannerSlugs: Record<string, string> = {
+    "ceremonial-tea": "herbal-teas",
+    mapacho: "raw-tabaco",
+    botanicals: "plant-extracts",
+    "sacred-arts": "shipibo-art",
+  };
+  const bannerFile = /^[a-z0-9][a-z0-9_-]*$/.test(category.slug)
+    ? `${bannerSlugs[category.slug] ?? category.slug}.webp`
+    : null;
+  const copy = getCollectionBannerCopy(category);
+  const [desktop, mobile] = await Promise.all([
+    bannerFile &&
+      publicImageUrl(`/images/collections/banners/desktop/${bannerFile}`),
+    bannerFile &&
+      publicImageUrl(`/images/collections/banners/mobile/${bannerFile}`),
+  ]);
+  const name = plainText(category.name);
+  const banner = desktop || mobile;
+  return (
+    <section className="category-campaign" aria-label={`${name} collection`}>
+      {banner && (
+        <picture>
+          <img
+            src={banner}
+            alt=""
+            width={desktop ? 2880 : 1080}
+            height={desktop ? 640 : 1080}
+          />
+        </picture>
+      )}
+      <div className="category-campaign-copy">
+        <h2>{copy.heading}</h2>
+        <p>{copy.description}</p>
+      </div>
+    </section>
+  );
+}
+
 export async function CategoryDiscovery({
   category,
   categories,
@@ -28,91 +67,44 @@ export async function CategoryDiscovery({
           item.id !== category.id &&
           item.count > 0,
       );
-  const bannerSlugs: Record<string, string> = {
-    "ceremonial-tea": "herbal-teas",
-    mapacho: "raw-tabaco",
-    botanicals: "plant-extracts",
-    "sacred-arts": "shipibo-art",
-  };
-  const bannerFile = /^[a-z0-9][a-z0-9_-]*$/.test(category.slug)
-    ? `${bannerSlugs[category.slug] ?? category.slug}.webp`
-    : null;
-  const copy = getCollectionBannerCopy(category);
-  const [desktop, mobile, cards] = await Promise.all([
-    bannerFile &&
-      publicImageUrl(`/images/collections/banners/desktop/${bannerFile}`),
-    bannerFile &&
-      publicImageUrl(`/images/collections/banners/mobile/${bannerFile}`),
-    Promise.all(
-      related.slice(0, 12).map(async (item) => {
-        const image =
-          item.image?.src ||
-          (await getProducts({ category: item.id, per_page: 1 })
-            .then((result) => result.data[0]?.images[0]?.src)
-            .catch(() => undefined));
-        return { ...item, image };
-      }),
-    ),
-  ]);
-  const name = plainText(category.name);
-  const banner = desktop || mobile;
+  const cards = await Promise.all(
+    related.slice(0, 12).map(async (item) => {
+      const image =
+        item.image?.src ||
+        (await getProducts({ category: item.id, per_page: 1 })
+          .then((result) => result.data[0]?.images[0]?.src)
+          .catch(() => undefined));
+      return { ...item, image };
+    }),
+  );
+  if (!cards.length) return null;
   return (
-    <>
-      <section className="category-campaign" aria-label={`${name} collection`}>
-        {banner && (
-          <picture>
-            {mobile && (
-              <source
-                media="(max-width: 640px)"
-                srcSet={mobile}
-                width={1080}
-                height={1080}
-              />
-            )}
-            <img
-              src={banner}
-              alt=""
-              width={desktop ? 2880 : 1080}
-              height={desktop ? 640 : 1080}
-            />
-          </picture>
-        )}
-        <div className="category-campaign-copy">
-          <h2>{copy.heading}</h2>
-          <p>{copy.description}</p>
-        </div>
-      </section>
-      {cards.length > 0 && (
-        <CategoryRail
-          className="category-discovery"
-          label={
-            children.length
-              ? "Explore subcategories"
-              : "Explore related categories"
-          }
+    <CategoryRail
+      className="category-discovery"
+      label={
+        children.length ? "Explore subcategories" : "Explore related categories"
+      }
+    >
+      {cards.map((item) => (
+        <Link
+          key={item.id}
+          href={catalogHref(`/collections/${item.slug}`, query, {
+            category: "",
+            page: 1,
+          })}
         >
-          {cards.map((item) => (
-            <Link
-              key={item.id}
-              href={catalogHref(`/collections/${item.slug}`, query, {
-                category: "",
-                page: 1,
-              })}
-            >
-              <span className="category-discovery-photo">
-                <CatalogImage
-                  src={item.image || "/images/brand/katukina-tree.svg"}
-                  alt=""
-                  width={120}
-                  height={120}
-                  loading="lazy"
-                />
-              </span>
-              <span>{plainText(item.name)}</span>
-            </Link>
-          ))}
-        </CategoryRail>
-      )}
-    </>
+          <span className="category-discovery-photo">
+            <CatalogImage
+              src={item.image || "/images/brand/katukina-tree.svg"}
+              alt=""
+              width={120}
+              height={120}
+              loading="lazy"
+            />
+          </span>
+          <span>{plainText(item.name)}</span>
+        </Link>
+      ))}
+    </CategoryRail>
   );
 }

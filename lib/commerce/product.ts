@@ -25,6 +25,7 @@ export type Product = {
   sku: string;
   description: string;
   short_description: string;
+  extensions?: { katukina?: { destination: string; delivery_allowed: boolean } };
   is_in_stock: boolean;
   is_purchasable?: boolean;
   is_on_backorder?: boolean;
@@ -87,6 +88,7 @@ export function productPrice(product: Product) {
 }
 export function canPurchase(product: Product) {
   return (
+    product.extensions?.katukina?.delivery_allowed !== false &&
     product.is_in_stock &&
     product.is_purchasable !== false &&
     !!product.prices.price

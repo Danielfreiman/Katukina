@@ -125,6 +125,7 @@ async function card(product: Product): Promise<HomeProduct> {
             product.prices.currency_minor_unit,
           )
         : null,
+    restricted: product.extensions?.katukina?.delivery_allowed === false,
     inStock: product.is_in_stock,
     rating: Number(product.average_rating) || 0,
     reviews: product.review_count || 0,

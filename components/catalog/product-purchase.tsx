@@ -11,6 +11,10 @@ import {
   quantityLimits,
 } from "@/lib/commerce/product";
 import { plainText } from "@/lib/wordpress/text";
+import {
+  AvailableProductsLink,
+  openCountryPicker,
+} from "@/components/commerce/destination-filter";
 import { ProductGallery } from "./product-gallery";
 import { AddToCart } from "@/components/commerce/add-to-cart";
 import { SubscriptionForm } from "@/components/commerce/subscription";
@@ -109,6 +113,26 @@ export function ProductPurchase({
     optionLabels[variations.findIndex((item) => item.id === selectedId)];
   const variable = product.type === "variable";
   const item = variable ? selected : product;
+  const delivery = (item ?? product).extensions?.katukina;
+  const country = delivery?.destination;
+  const countryName =
+    country && new Intl.DisplayNames(["en-GB"], { type: "region" }).of(country);
+  const destinationName =
+    country && ["NL", "GB", "US", "AE", "PH"].includes(country)
+      ? `the ${countryName}`
+      : countryName;
+  const restricted =
+    delivery?.delivery_allowed === false ||
+    (!item &&
+      variations.length > 0 &&
+      variations.every(
+        (option) => option.extensions?.katukina?.delivery_allowed === false,
+      ));
+  const soldOut = !(item ?? product).is_in_stock;
+  const confirmed =
+    country &&
+    !restricted &&
+    (item ? canPurchase(item) : availableOptions.length > 0);
   const limits = quantityLimits(item ?? product);
   const qty = quantity === "" ? limits.min : Number(quantity);
   const validQuantity =
@@ -367,6 +391,28 @@ export function ProductPurchase({
             </div>
           )}
         </fieldset>
+        <div className="delivery-indication" aria-live="polite">
+          <span className={confirmed ? "delivery-confirmed" : undefined}>
+            {restricted
+              ? `Currently unavailable for delivery to ${destinationName}`
+              : soldOut
+                ? "Temporarily out of stock"
+                : !country
+                  ? "Check availability in your country"
+                  : confirmed
+                    ? `Available for delivery to ${destinationName}`
+                    : "Currently unavailable"}
+          </span>{" "}
+          <button type="button" onClick={openCountryPicker}>
+            Change country
+          </button>
+          {restricted && (
+            <p>
+              Unfortunately, we’re unable to ship this product to your selected
+              destination. <AvailableProductsLink />
+            </p>
+          )}
+        </div>
         {supported ? (
           <AddToCart
             key={`${item?.id ?? 0}:${qty}`}

@@ -1,15 +1,15 @@
 # Artes dos banners por categoria
 
-As categorias têm artes independentes por dispositivo. O site sobrepõe o título e a descrição em HTML. No desktop, o texto fica à esquerda. No celular, fica centralizado no topo da arte.
+No desktop e no celular, uma única arte horizontal preenche o banner de ponta a ponta. O título e a descrição ficam à esquerda e o produto fica à direita.
 
 | Versão | Pasta | Dimensões | Exibição |
 | --- | --- | --- | --- |
-| Desktop | desktop/ | 2880 × 640 px | Telas acima de 640 px |
-| Mobile | mobile/ | 1080 × 1080 px | Telas até 640 px |
+| Horizontal | desktop/ | 2880 × 640 px | Desktop e celular |
+| Quadrada | mobile/ | 1080 × 1080 px | Alternativa quando falta a arte horizontal |
 
 ### Guias para a arte mobile
 
-Medidas em pixels a partir do canto superior esquerdo. Reserve a metade superior (y = 0–540) para o texto do site, com fundo claro e poucos detalhes. O texto começa a cerca de 86 px do topo e tem margens laterais de 65 px. Centralize o produto no eixo x = 540. Para a foto, use como referência a região entre x = 90–990 e y = 540–990, com centro em (540, 765). Ajuste a escala ao formato do produto, mantendo rótulos e extremidades dentro dessa área.
+Na arte horizontal, reserve os primeiros 62% da largura para o texto em HTML. Continue o grafismo sob toda a composição e deixe margem ao redor do produto na parte direita.
 
 ## Como substituir
 

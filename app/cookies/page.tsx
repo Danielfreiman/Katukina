@@ -81,6 +81,16 @@ const chapters = [
             </thead>
             <tbody>
               <tr>
+                <td><code>katukina_destination</code>, <code>katukina_catalog</code></td>
+                <td>Remember your delivery country, including a cleared choice, and whether to show the full catalog.</td>
+                <td>Shopping preferences. Up to 14 days.</td>
+              </tr>
+              <tr>
+                <td><code>katukina_estimated_destination</code><br />HTTP-only cookie</td>
+                <td>Stores a suggested shipping country based on your device’s time zone. You can change it under “Ship to”.</td>
+                <td>Shopping preference. Browser session.</td>
+              </tr>
+              <tr>
                 <td>
                   <code>katukina_cart</code>
                   <br />

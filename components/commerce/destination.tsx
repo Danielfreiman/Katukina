@@ -7,34 +7,86 @@ import {
 } from "@/lib/commerce/client";
 import type { CommerceConfig } from "@/lib/commerce/types";
 
-export function DestinationSelector() {
+export function DestinationSelector({
+  initialCountry,
+}: {
+  initialCountry: string;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [refreshing, startRefresh] = useTransition();
   const [countries, setCountries] = useState<Record<string, string>>({});
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState(initialCountry);
   const [currencies, setCurrencies] = useState<string[]>([]);
   const [currency, setCurrency] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   useEffect(() => {
-    if (pathname === "/checkout") return;
+    if (pathname === "/checkout") {
+      const syncCheckout = (event: Event) => {
+        const data = (
+          event as CustomEvent<
+            Pick<CommerceConfig, "countries" | "destination">
+          >
+        ).detail;
+        setCountries(data.countries);
+        setCountry(data.destination);
+      };
+      window.addEventListener("katukina-checkout-country", syncCheckout);
+      return () =>
+        window.removeEventListener("katukina-checkout-country", syncCheckout);
+    }
     let active = true;
+    let destinationChanged = false;
+    function refreshCountries() {
+      if (document.hidden) return;
+      commerceRequest<CommerceConfig>("config")
+        .then((config) => {
+          if (active) setCountries(config.countries || {});
+        })
+        .catch(() => {});
+    }
+    function syncDestination(event: Event) {
+      destinationChanged = true;
+      setCountry((event as CustomEvent<string>).detail);
+    }
+    function onSelectorFocus(event: FocusEvent) {
+      if (
+        event.target instanceof HTMLSelectElement &&
+        event.target.closest(".destination-selector")
+      ) {
+        refreshCountries();
+      }
+    }
+    window.addEventListener("katukina-destination-updated", syncDestination);
+    window.addEventListener("focus", refreshCountries);
+    document.addEventListener("visibilitychange", refreshCountries);
+    document.addEventListener("focusin", onSelectorFocus);
     commerceRequest<CommerceConfig>("config")
       .then((config) => {
         if (!active) return;
         setCountries(config.countries || {});
-        setCountry(config.destination || "");
+        if (!destinationChanged) {
+          setCountry(config.destination || "");
+          if (config.destination !== initialCountry)
+            startRefresh(() => router.refresh());
+        }
         setCurrencies(config.currencies || []);
         setCurrency(config.currency || "");
       })
       .catch(() => {});
     return () => {
       active = false;
+      window.removeEventListener("focus", refreshCountries);
+      document.removeEventListener("visibilitychange", refreshCountries);
+      document.removeEventListener("focusin", onSelectorFocus);
+      window.removeEventListener(
+        "katukina-destination-updated",
+        syncDestination,
+      );
     };
-  }, [pathname]);
+  }, [pathname, router, initialCountry]);
   async function select(value: string) {
-    if (!value) return;
     invalidateCommerceReads();
     setBusy(true);
     setMessage("");
@@ -60,7 +112,15 @@ export function DestinationSelector() {
       const data = await response.json();
       if (!response.ok)
         throw new Error(data.message || "Destination could not be updated.");
-      setCountry(value);
+      window.dispatchEvent(
+        new CustomEvent("katukina-destination-updated", { detail: value }),
+      );
+      const picker =
+        document.querySelector<HTMLDetailsElement>("#delivery-country");
+      if (picker) {
+        picker.open = false;
+        picker.querySelector("summary")?.focus({ preventScroll: true });
+      }
       startRefresh(() => router.refresh());
       window.dispatchEvent(new Event("katukina-cart-updated"));
     } catch (error) {
@@ -70,7 +130,19 @@ export function DestinationSelector() {
       setBusy(false);
     }
   }
-  if (pathname === "/checkout" || !Object.keys(countries).length) return null;
+  if (!Object.keys(countries).length) return null;
+  if (pathname === "/checkout")
+    return (
+      <button
+        type="button"
+        className="checkout-country-link"
+        onClick={() =>
+          document.getElementById("checkout-shipping-country")?.focus()
+        }
+      >
+        Ship to {countries[country] || "Choose country"} &#9662;
+      </button>
+    );
   async function selectCurrency(value: string) {
     invalidateCommerceReads();
     setBusy(true);
@@ -95,23 +167,45 @@ export function DestinationSelector() {
     }
   }
   return (
-    <span className="destination-selector">
-      <label>
-        Ship to{" "}
-        <select
-          aria-label="Shopping destination"
-          value={country}
-          disabled={busy || refreshing}
-          onChange={(event) => select(event.target.value)}
-        >
-          <option value="">Choose country</option>
-          {Object.entries(countries).map(([code, name]) => (
-            <option key={code} value={code}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+    <div className="destination-selector">
+      <details
+        id="delivery-country"
+        className="country-picker"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            event.currentTarget.open = false;
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }}
+      >
+        <summary>Ship to {countries[country] || "Choose country"} ▾</summary>
+        <div className="country-options">
+          <strong>Where are we shipping to?</strong>
+          <p>
+            Select your delivery country to see which products are available to
+            you.
+          </p>
+          <label>
+            <select
+              aria-label="Shopping destination"
+              value={country}
+              disabled={busy || refreshing}
+              onChange={(event) => select(event.target.value)}
+            >
+              <option value="">Choose country</option>
+              {Object.entries(countries).map(([code, name]) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </details>
       {currencies.length > 1 && (
         <label>
           {" "}
@@ -129,6 +223,6 @@ export function DestinationSelector() {
         </label>
       )}
       {message && <span role="alert"> {message}</span>}
-    </span>
+    </div>
   );
 }

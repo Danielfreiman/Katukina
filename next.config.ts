@@ -1,8 +1,11 @@
-import legacyCategories from "./lib/commerce/legacy-categories.json";
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 import { wordpressOrigin } from "./lib/wordpress/origin.mjs";
+const legacyCategories: string[] = JSON.parse(readFileSync("lib/commerce/legacy-categories.json", "utf8"));
 const backend = wordpressOrigin();
 const nextConfig: NextConfig = {
+  // A temporary preview can build independently of the local dev server.
+  distDir: process.env.KATUKINA_BUILD_DIR || ".next",
   devIndicators: false,
   experimental: {
     agentUpgrade: "security",

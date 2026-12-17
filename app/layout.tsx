@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./catalog.css";
@@ -58,6 +59,9 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const preferences = await cookies();
+  const stored = preferences.get("katukina_destination")?.value ??
+    preferences.get("katukina_estimated_destination")?.value;
   return (
     <html
       lang="en-GB"
@@ -66,7 +70,7 @@ export default async function RootLayout({
     >
       <body>
         <CookieConsentProvider>
-          <SiteHeader />
+          <SiteHeader destination={stored === "none" ? "" : stored || ""} />
           {children}
           <SiteFooter />
         </CookieConsentProvider>

@@ -27,12 +27,12 @@
 }
 .pdp-reference .gallery-expand {
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius-control);
   bottom: 12px;
   left: 12px;
 }
 .pdp-reference .gallery-navigation button {
-  border-radius: 24px;
+  border-radius: var(--radius-control);
 }
 .pdp-reference .gallery-thumbnails {
   flex-wrap: wrap;
@@ -283,7 +283,7 @@
 }
 .pdp-reference .product-category-tags a {
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius-control);
   background: var(--white);
   font-size: 12px;
 }

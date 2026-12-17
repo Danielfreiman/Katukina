@@ -113,7 +113,7 @@ export function ProductGrid({
                 {productPrice(product) || "View details"}
               </p>
               <p className="product-stock">
-                {product.is_in_stock
+                {product.extensions?.katukina?.delivery_allowed === false ? "Unavailable for your destination" : product.is_in_stock
                   ? product.is_on_backorder
                     ? "Available on backorder"
                     : "In stock"

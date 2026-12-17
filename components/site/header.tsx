@@ -9,11 +9,8 @@ import { SideCart } from "@/components/commerce/side-cart";
 import { departments, selections } from "@/lib/commerce/departments";
 import { DestinationSelector } from "@/components/commerce/destination";
 import { ProductSearch } from "./product-search";
-const categoryNavigation = departments.map(({ name, slug }) => [
-  name,
-  `/collections/${slug}`,
-]);
-export function SiteHeader() {
+import { DepartmentMenu } from "./department-menu";
+export function SiteHeader({ destination }: { destination: string }) {
   const pathname = usePathname();
   const isActive = (href: string) =>
     pathname === href ||
@@ -21,7 +18,7 @@ export function SiteHeader() {
     (href === "/shop" && pathname.startsWith("/products/"));
   const [panel, setPanel] = useState<"categories" | "menu" | null>(null);
   const [context, setContext] = useState("/shop");
-  function toggleFilters() {
+  function togglePanel(next: "categories" | "menu") {
     const loc = new URL(window.location.href);
     const oldCategory = loc.pathname.match(/^\/products\/([^/]+)\/?$/)?.[1];
     const catalog =
@@ -36,7 +33,7 @@ export function SiteHeader() {
     params.delete("page");
     params.delete("selection");
     setContext(base + (params.size ? "?" + params : ""));
-    setPanel(panel === "categories" ? null : "categories");
+    setPanel(panel === next ? null : next);
   }
   const categoryButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -51,6 +48,34 @@ export function SiteHeader() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [panel]);
+  const shoppingLinks = (
+    <>
+      {Object.entries(selections).map(([key, label]) => (
+        <Link
+          key={key}
+          href={
+            context +
+            (context.includes("?") ? "&" : "?") +
+            "selection=" +
+            key
+          }
+          onClick={() => setPanel(null)}
+        >
+          {label}
+        </Link>
+      ))}
+      <Link
+        href={context + "#more-filters"}
+        onClick={() => {
+          setPanel(null);
+          if (location.hash === "#more-filters")
+            window.dispatchEvent(new Event("katukina-more-filters"));
+        }}
+      >
+        More Filters
+      </Link>
+    </>
+  );
   return (
     <>
       <a className="skip" href="#content">
@@ -60,7 +85,7 @@ export function SiteHeader() {
         <div className="shell site-note-inner">
           <div>
             <Link href="/shipping">Shipping & destinations</Link>
-            <DestinationSelector />
+            <DestinationSelector initialCountry={destination} />
           </div>
         </div>
       </section>
@@ -82,15 +107,6 @@ export function SiteHeader() {
               unoptimized
             />
           </a>
-          <button
-            ref={categoryButton}
-            className="review-filter-trigger"
-            aria-expanded={panel === "categories"}
-            aria-controls="all-categories-panel"
-            onClick={toggleFilters}
-          >
-            <Menu size={17} /> Filters
-          </button>
           <div className="header-search-slot" onFocus={() => setPanel(null)}>
             <ProductSearch inline onNavigate={() => setPanel(null)} />
           </div>
@@ -110,7 +126,7 @@ export function SiteHeader() {
               aria-label={panel === "menu" ? "Close menu" : "Open menu"}
               aria-expanded={panel === "menu"}
               aria-controls="mobile-navigation"
-              onClick={() => setPanel(panel === "menu" ? null : "menu")}
+              onClick={() => togglePanel("menu")}
             >
               {panel === "menu" ? <X size={23} /> : <Menu size={23} />}
             </button>
@@ -121,19 +137,25 @@ export function SiteHeader() {
             className="shell category-navigation"
             aria-label="Main navigation"
           >
-            {[...categoryNavigation, ["Journal", "/journal"]].map(
-              ([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={pathname === href ? "page" : undefined}
-                  data-active={isActive(href)}
-                  onClick={() => setPanel(null)}
-                >
-                  {label}
-                </Link>
-              ),
-            )}
+            <button
+              ref={categoryButton}
+              type="button"
+              className="departments-trigger"
+              aria-expanded={panel === "categories"}
+              aria-controls="all-categories-panel"
+              onClick={() => togglePanel("categories")}
+            >
+              Browse products <ChevronDown size={16} aria-hidden="true" />
+            </button>
+            {departments.map(department => (
+              <DepartmentMenu
+                key={department.slug}
+                department={department}
+                active={isActive(`/collections/${department.slug}`)}
+                onNavigate={() => setPanel(null)}
+              />
+            ))}
+            <Link href="/journal" data-active={isActive("/journal")} aria-current={pathname === "/journal" ? "page" : undefined} onClick={() => setPanel(null)}>Journal</Link>
           </nav>
         </div>
         {panel === "categories" && (
@@ -141,31 +163,8 @@ export function SiteHeader() {
             className="header-panel departments-panel"
             id="all-categories-panel"
           >
-            <nav className="shell review-filters" aria-label="Filters">
-              {Object.entries(selections).map(([key, label]) => (
-                <Link
-                  key={key}
-                  href={
-                    context +
-                    (context.includes("?") ? "&" : "?") +
-                    "selection=" +
-                    key
-                  }
-                  onClick={() => setPanel(null)}
-                >
-                  {label}
-                </Link>
-              ))}
-              <Link
-                href={context + "#more-filters"}
-                onClick={() => {
-                  setPanel(null);
-                  if (location.hash === "#more-filters")
-                    window.dispatchEvent(new Event("katukina-more-filters"));
-                }}
-              >
-                More Filters
-              </Link>
+            <nav className="shell review-filters" aria-label="Browse products">
+              {shoppingLinks}
             </nav>
           </div>
         )}
@@ -175,6 +174,10 @@ export function SiteHeader() {
             id="mobile-navigation"
             aria-label="Mobile navigation"
           >
+            <section className="mobile-navigation-group" aria-label="Browse products">
+              <h2>Browse products</h2>
+              {shoppingLinks}
+            </section>
             {[
               {
                 title: "Account & information",
@@ -184,10 +187,6 @@ export function SiteHeader() {
                   ["Shipping & destinations", "/shipping"],
                   ["Journal", "/journal"],
                 ],
-              },
-              {
-                title: "Product categories",
-                links: categoryNavigation,
               },
             ].map(({ title, appearance, links }) => (
               <section
@@ -210,6 +209,12 @@ export function SiteHeader() {
                 ))}
               </section>
             ))}
+            <section className="mobile-navigation-group" aria-label="Product categories">
+              <h2>Product categories</h2>
+              {departments.map(department => (
+                <DepartmentMenu key={department.slug} department={department} mobile onNavigate={() => setPanel(null)} />
+              ))}
+            </section>
           </nav>
         )}
       </header>

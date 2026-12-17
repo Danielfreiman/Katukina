@@ -555,7 +555,7 @@
   position: relative;
   flex-shrink: 0;
   white-space: nowrap;
-  border-radius: 30px;
+  border-radius: var(--radius-control);
   background: var(--support-soft);
   border: 2px solid var(--green);
   min-height: 44px;
@@ -658,7 +658,7 @@
 .reference-home .rh-story-banner .rh-section-title > a {
   background: var(--white);
   color: var(--ink);
-  border-radius: 24px;
+  border-radius: var(--radius-control);
   padding: 6px 18px;
   text-decoration: none;
   white-space: nowrap;

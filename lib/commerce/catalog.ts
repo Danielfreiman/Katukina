@@ -32,12 +32,12 @@ export const getProduct = cache(async (slug: string) => {
   );
   return data[0] ?? null;
 });
-export async function getProducts(query: Record<string, string | number> = {}) {
+export async function getProducts(query: Record<string, string | number> = {}, includeUnavailable = false) {
   return wordpressGet<Product[]>("/wp-json/wc/store/v1/products", {
     per_page: 12,
     page: 1,
     ...query,
-  });
+  }, includeUnavailable);
 }
 export const getCategories = cache(async () => {
   const items: Category[] = [];

@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({ url: siteUrl + categoryPath(category.slug) }),
   );
   for (let page = 1; ; page++) {
-    const result = await getProducts({ per_page: 100, page });
+    const result = await getProducts({ per_page: 100, page }, true);
     result.data.forEach((product) =>
       entries.push({ url: siteUrl + productPath(product) }),
     );

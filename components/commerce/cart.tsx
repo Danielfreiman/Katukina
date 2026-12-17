@@ -70,7 +70,7 @@ export function CartView() {
         const next = await commerceRequest<Cart>("cart");
         if (mounted && current === revision) {
           setCart(next);
-          setCountry(next.shipping_address.country || "");
+          setCountry(next.extensions?.katukina?.checkout_config?.destination ?? next.shipping_address.country ?? "");
         }
       } catch {
         /* Keep the existing cart; the initiating control reports errors. */
@@ -102,7 +102,11 @@ export function CartView() {
     setBusy(true);
     setError("");
     try {
-      setCart(await commerceRequest<Cart>(action, body));
+      const next = await commerceRequest<Cart>(action, body);
+      setCart(next);
+      if (action === "address") {
+        window.dispatchEvent(new CustomEvent("katukina-destination-updated", { detail: country }));
+      }
       window.dispatchEvent(new Event("katukina-cart-updated"));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Please try again.");
@@ -249,6 +253,7 @@ export function CartView() {
             {config?.notices[country]?.note && (
               <p>{config.notices[country].note}</p>
             )}
+            {cart.errors?.map((issue) => <p key={issue.message} role="status">{plainText(issue.message)}</p>)}
             {cart.shipping_rates.map((pack) => (
               <fieldset className="shipping-options" key={pack.package_id}>
                 <legend>Delivery options</legend>

@@ -1,4 +1,5 @@
 "use client";
+import { plainText } from "@/lib/wordpress/text";
 import { cartPackage } from "@/lib/commerce/package-label";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -80,6 +81,11 @@ export function CheckoutView() {
       active = false;
     };
   }, []);
+  useEffect(() => {
+    if (config) window.dispatchEvent(new CustomEvent("katukina-checkout-country", {
+      detail: { countries: config.countries, destination: address.country },
+    }));
+  }, [config, address.country]);
   const notice = config?.notices[address.country];
   function update(field: keyof Address, value: string, isBilling = false) {
     (isBilling ? setBilling : setAddress)((prev) => ({
@@ -104,6 +110,11 @@ export function CheckoutView() {
         },
       });
       setCart(data);
+      if (data.errors?.length) {
+        setReviewed(false);
+        setError(data.errors.map(issue => plainText(issue.message)).join(" "));
+        return;
+      }
       const methods = data.extensions?.katukina?.payment_options || [];
       setPayments(methods);
       setPayment((previous) =>
@@ -217,6 +228,7 @@ export function CheckoutView() {
         <label>
           Country
           <select
+            id={isBilling ? "checkout-billing-country" : "checkout-shipping-country"}
             value={data.country}
             onChange={(e) => update("country", e.target.value, isBilling)}
             required

@@ -94,7 +94,7 @@ export function HomeHeroSlider({
     if (count < 2 || paused || hovered || dragging || reducedMotion) return;
     const timer = setInterval(() => {
       if (!document.hidden) setActive((index) => (index + 1) % count);
-    }, 6500);
+    }, 25_000);
     return () => clearInterval(timer);
   }, [count, paused, hovered, dragging, reducedMotion]);
 
@@ -204,31 +204,35 @@ export function HomeHeroSlider({
       </div>
       {contentBySlide?.[available[current]?.id] ?? children}
       {count > 1 && (
-        <div className="mh-hero-controls" aria-label="Banner controls">
+        <div className="mh-hero-controls" role="group" aria-label="Banner controls">
           <button
             type="button"
+            className="mh-hero-arrow mh-hero-prev"
             aria-label="Previous banner"
             onClick={() => move(-1)}
           >
             <ChevronLeft size={18} />
           </button>
-          {available.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              className="mh-hero-dot"
-              aria-label={`Show banner ${index + 1}`}
-              aria-pressed={index === current}
-              onClick={() => {
-                setPaused(true);
-                setActive(index);
-              }}
-            >
-              <span />
-            </button>
-          ))}
+          <div className="mh-hero-dots">
+            {available.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                className="mh-hero-dot"
+                aria-label={`Show banner ${index + 1}`}
+                aria-pressed={index === current}
+                onClick={() => {
+                  setPaused(true);
+                  setActive(index);
+                }}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
           <button
             type="button"
+            className="mh-hero-arrow mh-hero-next"
             aria-label="Next banner"
             onClick={() => move(1)}
           >
@@ -237,6 +241,7 @@ export function HomeHeroSlider({
           {!reducedMotion && (
             <button
               type="button"
+              className="mh-hero-playback"
               aria-label={paused ? "Play banners" : "Pause banners"}
               onPointerDown={() => {
                 rotationBeforePointer.current = paused;

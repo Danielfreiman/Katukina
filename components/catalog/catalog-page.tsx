@@ -10,6 +10,8 @@ import {
   isSelection,
 } from "@/lib/commerce/departments";
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { DestinationFilter } from "@/components/commerce/destination-filter";
 import { redirect } from "next/navigation";
 import { ArrowRight, Mail, X } from "lucide-react";
 import {
@@ -28,7 +30,7 @@ import { plainText } from "@/lib/wordpress/text";
 import { ProductGrid } from "./product-grid";
 import { CatalogFilters, CatalogSort } from "./catalog-controls";
 import { RecentlyViewed } from "./recently-viewed";
-import { CategoryDiscovery } from "./category-discovery";
+import { CategoryCampaign, CategoryDiscovery } from "./category-discovery";
 import "@/app/category-reference.css";
 
 export async function CatalogPage({
@@ -40,6 +42,8 @@ export async function CatalogPage({
   category?: Category;
   categories: Category[];
 }) {
+  const preferences = await cookies();
+  const destination = preferences.get("katukina_destination")?.value || preferences.get("katukina_estimated_destination")?.value;
   const initial = parseCatalogQuery(params).query;
   const selectedCategory =
     category ?? categories.find((item) => item.slug === initial.category);
@@ -215,51 +219,7 @@ export async function CatalogPage({
           </p>
         )}
       </header>
-      {department && category?.slug === department.slug && (
-        <nav className="review-subcategories" aria-label="Subcategories">
-          {department.subcategories
-            .filter(
-              (c) =>
-                c.slug !== "kambo-stock" ||
-                categories.some((cat) => cat.slug === c.slug && cat.count > 0),
-            )
-            .map((c) => (
-              <Link key={c.slug} href={`/collections/${c.slug}`}>
-                {c.name}
-              </Link>
-            ))}
-          {department.slug === "sacred-incense" && (
-            <Link href="/collections/ceremonial-objects">
-              Ceremonial Objects
-            </Link>
-          )}
-          {department.slug === "rape" && (
-            <>
-              <Link href="/collections/rape">All Rapé</Link>
-              <details open>
-                <summary>By Tribe</summary>
-                {producers.slice(0, 12).map((p) => (
-                  <Link key={p.slug} href={`/collections/${p.slug}`}>
-                    {p.name}
-                  </Link>
-                ))}
-              </details>
-              {producers.slice(12).map((p) => (
-                <Link key={p.slug} href={`/collections/${p.slug}`}>
-                  {p.name}
-                </Link>
-              ))}
-            </>
-          )}
-        </nav>
-      )}
-      {category && (
-        <CategoryDiscovery
-          category={category}
-          categories={categories}
-          query={query}
-        />
-      )}
+      {category && <CategoryCampaign category={category} />}
       <div id="more-filters" className="catalog-layout">
         <CatalogFilters
           facets={facets.options}
@@ -287,6 +247,8 @@ export async function CatalogPage({
               {categories.find((c) => c.slug === resolved.category)?.name}
             </Link>
           )}
+          <DestinationFilter selected={Boolean(destination && destination !== "none")}
+            enabled={preferences.get("katukina_catalog")?.value !== "all"} />
           <div className="catalog-results-toolbar">
             <p className="catalog-result-count" role="status">
               <strong>{products.total}</strong>{" "}
@@ -411,6 +373,13 @@ export async function CatalogPage({
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </aside>
+      )}
+      {category && (
+        <CategoryDiscovery
+          category={category}
+          categories={categories}
+          query={query}
+        />
       )}
       <RecentlyViewed />
     </main>

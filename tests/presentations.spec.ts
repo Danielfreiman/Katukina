@@ -3,20 +3,21 @@ import { readFileSync } from "node:fs";
 
 test("native variation selection, destination preference and currency guard reach the cart", async ({
   page,
+  browser,
 }) => {
   test.setTimeout(240000);
   page.setDefaultTimeout(30000);
   const access = JSON.parse(
     readFileSync("wordpress/.local-access.json", "utf8"),
   );
-  await page.goto("/wp-admin/");
-  await page.locator("#user_login").fill(access.username);
-  await page.locator("#user_pass").fill(access.password);
-  await Promise.all([
-    page.waitForURL(/\/wp-admin\//, { timeout: 30000 }),
-    page.locator("#wp-submit").click(),
-  ]);
-  const nonce = await page.evaluate(
+  const admin = await browser.newPage({ baseURL: "http://localhost:3001" });
+  await admin.request.get("/wp-login.php");
+  const login = await admin.request.post("/wp-login.php", {
+    form: { log: access.username, pwd: access.password, testcookie: "1", redirect_to: "http://localhost:3001/wp-admin/" },
+  });
+  expect(new URL(login.url()).pathname).toBe("/wp-admin/");
+  await admin.goto("/wp-admin/");
+  const nonce = await admin.evaluate(
     () =>
       (window as unknown as { wpApiSettings: { nonce: string } }).wpApiSettings
         .nonce,
@@ -25,13 +26,15 @@ test("native variation selection, destination preference and currency guard reac
   const suffix = Date.now();
   let parentId = 0;
   try {
-    const created = await page.request.post("/wp-json/wc/v3/products", {
+    const created = await admin.request.post("/wp-json/wc/v3/products", {
       headers,
       data: {
         name: `Presentation test ${suffix}`,
         slug: `presentation-${suffix}`,
+        sku: String(suffix),
         type: "variable",
         status: "publish",
+        meta_data: [{ key: "_kat_blocked_countries", value: "AU" }],
         attributes: [
           { name: "Size", visible: true, variation: true, options: ["10g"] },
           {
@@ -45,7 +48,7 @@ test("native variation selection, destination preference and currency guard reac
     });
     expect(created.status(), await created.text()).toBe(201);
     parentId = (await created.json()).id;
-    const variation = await page.request.post(
+    const variation = await admin.request.post(
       `/wp-json/wc/v3/products/${parentId}/variations`,
       {
         headers,
@@ -65,6 +68,36 @@ test("native variation selection, destination preference and currency guard reac
     const variant = await variation.json();
     await page.goto(`/products/presentation-${suffix}`);
     await page.getByRole("button", { name: "Reject optional" }).click();
+    await page.locator("#delivery-country summary").click();
+    await page.getByLabel("Shopping destination").selectOption("AU");
+    await expect(page.locator(".delivery-indication")).toContainText(
+      "Currently unavailable for delivery to Australia",
+      { timeout: 45000 },
+    );
+    await page
+      .locator(`input[name="presentation"][value="${variant.id}"]`)
+      .check();
+    await page
+      .getByRole("combobox", { name: "Finish", exact: true })
+      .selectOption("Raw");
+    await expect(page.locator(".purchase-actions button")).toBeDisabled();
+    await page
+      .getByRole("link", { name: "Explore available products" })
+      .click();
+    const filter = page.getByLabel(
+      "Show only products available in my country",
+    );
+    await expect(filter).toBeChecked();
+    await page.goto(`/shop?q=${suffix}`);
+    await expect(
+      page.locator(`article[data-product-id="${parentId}"]`),
+    ).toHaveCount(0);
+    await filter.uncheck();
+    await expect(
+      page.locator(`article[data-product-id="${parentId}"]`),
+    ).toBeVisible({ timeout: 45000 });
+    await page.goto(`/products/presentation-${suffix}`);
+    await page.locator("#delivery-country summary").click();
     await page.getByLabel("Shopping destination").selectOption("GB");
     await expect(page.getByLabel("Shopping destination")).toBeEnabled({
       timeout: 30000,
@@ -99,7 +132,10 @@ test("native variation selection, destination preference and currency guard reac
     await page.getByRole("button", { name: "Add to bag", exact: true }).click();
     await drawer.getByRole("link", { name: "View bag", exact: true }).click();
     await expect(page.locator(".cart-line")).toContainText("Raw");
-    await page.locator("main").getByRole("link", { name: "Checkout", exact: true }).click();
+    await page
+      .locator("main")
+      .getByRole("link", { name: "Checkout", exact: true })
+      .click();
     await expect(page.locator("main")).toContainText("Raw");
     const cart = await (await page.request.get("/api/commerce/cart")).json();
     expect(cart.items[0].id).toBe(variant.id);
@@ -114,6 +150,31 @@ test("native variation selection, destination preference and currency guard reac
       data: { currency: "EUR" },
     });
     expect(currency.status()).toBe(409);
+    await expect(page.getByRole("combobox", { name: "Country", exact: true })).toHaveValue("GB");
+    const address = {
+      first_name: "Local",
+      last_name: "Test",
+      email: "checkout@example.invalid",
+      address_1: "1 Test Street",
+      city: "Sydney",
+      state: "NSW",
+      postcode: "2000",
+      country: "AU",
+    };
+    const blocked = await page.request.post("/api/commerce/checkout", {
+      headers: { Origin: "http://localhost:3001" },
+      data: {
+        shipping_address: address,
+        billing_address: address,
+        expected_total: cart.totals.total_price,
+        payment_method: "katukina_local_test",
+        request_key: crypto.randomUUID(),
+      },
+    });
+    expect(blocked.ok()).toBe(false);
+    expect(await blocked.text()).toMatch(
+      /unavailable for (this|the selected) destination/i,
+    );
     await page.request.post("/api/commerce/remove", {
       headers: { Origin: "http://localhost:3001" },
       data: { key: cart.items[0].key },
@@ -124,9 +185,10 @@ test("native variation selection, destination preference and currency guard reac
     });
   } finally {
     if (parentId)
-      await page.request.delete(
+      await admin.request.delete(
         `/wp-json/wc/v3/products/${parentId}?force=true`,
         { headers },
       );
+    await admin.close();
   }
 });

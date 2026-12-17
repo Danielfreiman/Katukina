@@ -8,6 +8,7 @@ const requestTimeout = process.env.NODE_ENV === "development" ? 30000 : 12000;
 export async function wordpressGet<T>(
   path: string,
   query: Record<string, string | number> = {},
+  includeUnavailable = false,
 ) {
   if (!path.startsWith("/wp-json/"))
     throw new Error("Invalid WordPress API path");
@@ -15,15 +16,20 @@ export async function wordpressGet<T>(
   Object.entries(query).forEach(([key, value]) =>
     url.searchParams.set(key, String(value)),
   );
-  const destination =
-    (await cookies()).get("katukina_destination")?.value || "";
-  const currency = (await cookies()).get("katukina_currency")?.value || "";
+  const preferences = await cookies();
+  const preference = preferences.get("katukina_destination")?.value ||
+    preferences.get("katukina_estimated_destination")?.value || "";
+  const destination = preference === "none" ? "" : preference;
+  const fullCatalog = includeUnavailable || preferences.get("katukina_catalog")?.value === "all" ||
+    Boolean(query.slug || query.sku || query.type === "variation");
+  const currency = preferences.get("katukina_currency")?.value || "";
   const signal = AbortSignal.timeout(requestTimeout);
   const options: RequestInit = {
     headers: {
       Accept: "application/json",
       "X-Katukina-Channel": process.env.KATUKINA_CHANNEL || "",
       "X-Katukina-Destination": destination,
+      "X-Katukina-Catalog": fullCatalog ? "all" : "available",
       "X-Katukina-Currency": currency,
     },
     cache: "no-store",

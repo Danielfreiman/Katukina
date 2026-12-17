@@ -28,7 +28,11 @@ export function commerceRequest<T>(action: string, body?: unknown): Promise<T> {
   const request = (async () => {
     const response = await fetch(`/api/commerce/${action}`, {
       method: read ? "GET" : "POST",
-      headers: read ? {} : { "Content-Type": "application/json" },
+      headers: read
+        ? (action === "config" || action === "cart"
+          ? { "X-Shop-Timezone": Intl.DateTimeFormat().resolvedOptions().timeZone }
+          : {})
+        : { "Content-Type": "application/json" },
       ...(!read ? { body: JSON.stringify(body) } : {}),
       cache: "no-store",
     });
