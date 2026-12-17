@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-const backend = process.env.WORDPRESS_INTERNAL_URL || "http://127.0.0.1:8888";
+import { wordpressOrigin } from "@/lib/wordpress/origin.mjs";
+const backend = wordpressOrigin();
 const publicOrigin = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
 ).origin;

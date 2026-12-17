@@ -1,5 +1,7 @@
 # Arquitetura proposta e decisões Katukina
 
+**Decisão vigente em 17/12/2026.** Todas as estações usam as APIs do mesmo WordPress de homologação configurado em `.env.local`. Consulte o [guia de instalação](LOCAL-SETUP.md). As decisões datadas abaixo registram as etapas anteriores do projeto.
+
 Versão 0.5 · 2026-10-19 · **ADR-001 ACEITA para WordPress + WooCommerce limpo e frontend Next.js**. Docker conforme ADR-006, headless conforme ADR-007. O pedido posterior “Implemente tudo que for possível” autorizou a implementação local do [ADR-008](OPERATIONS.md#adr-008--autoridade-e-consistência-dos-módulos-locais): livro transacional, idempotência, reserva separada da baixa, precisão e reconciliação. Isso concretiza a alternativa local do ADR-003, sem aprovar políticas comerciais. Infraestrutura remota e decisões comerciais dos ADRs 002–005 continuam abertas. Não houve benchmark de produção.
 
 ## Fronteiras e fonte autoritativa

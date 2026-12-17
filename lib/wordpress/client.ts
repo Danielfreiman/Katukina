@@ -1,8 +1,9 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { setTimeout as delay } from "node:timers/promises";
-const origin = process.env.WORDPRESS_INTERNAL_URL || "http://127.0.0.1:8888";
-// Local Docker bind mounts can exceed 12 seconds while PHP warms up on Windows.
+import { wordpressOrigin } from "./origin.mjs";
+const origin = wordpressOrigin();
+// Allow additional time for development requests to the remote backend.
 const requestTimeout = process.env.NODE_ENV === "development" ? 30000 : 12000;
 export async function wordpressGet<T>(
   path: string,

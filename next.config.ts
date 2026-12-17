@@ -1,18 +1,7 @@
 import legacyCategories from "./lib/commerce/legacy-categories.json";
 import type { NextConfig } from "next";
-const backend = new URL(
-  process.env.WORDPRESS_INTERNAL_URL || "http://127.0.0.1:8888",
-);
-if (
-  !["http:", "https:"].includes(backend.protocol) ||
-  backend.username ||
-  backend.password ||
-  backend.pathname !== "/"
-) {
-  throw new Error(
-    "WORDPRESS_INTERNAL_URL must be an HTTP(S) origin without credentials or path.",
-  );
-}
+import { wordpressOrigin } from "./lib/wordpress/origin.mjs";
+const backend = wordpressOrigin();
 const nextConfig: NextConfig = {
   devIndicators: false,
   experimental: {
@@ -61,10 +50,10 @@ const nextConfig: NextConfig = {
           source: "/special-offers{/}?",
           destination: "/shop?selection=special-offers",
         },
-        { source: "/wp-admin", destination: `${backend.origin}/wp-admin/` },
+        { source: "/wp-admin", destination: `${backend}/wp-admin/` },
         ...paths.map((source) => ({
           source,
-          destination: `${backend.origin}${source}`,
+          destination: `${backend}${source}`,
         })),
       ],
       afterFiles: [],

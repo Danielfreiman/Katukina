@@ -27,24 +27,9 @@ Danilo conduz design e frontend. Backend e regras comerciais são responsabilida
 
 ## Rotina de trabalho
 
-Na pasta `website-katukina-2027`, com dependências instaladas e Docker aberto:
+Na primeira instalação, siga o [passo a passo do README](../README.md#instalar-em-outro-computador) para instalar as dependências e configurar `.env.local`. No dia a dia, execute `npm.cmd run dev` na raiz e abra [a vitrine](http://localhost:3001/). O terminal permanece ocupado pelo Next.js. Use outro terminal para `npm.cmd run typecheck` ou `npm.cmd run api:check`.
 
-```powershell
-npm.cmd run wp:start
-npm.cmd run dev
-```
-
-Site: `http://localhost:3001/`. Administração: `http://localhost:3001/wp-admin/`. Backend interno: `http://127.0.0.1:8888/`. Se a porta 3001 já responde corretamente, reutilizar o servidor. O comando `dev` ocupa o terminal; executar verificações em outro terminal.
-
-```powershell
-npm.cmd run typecheck
-npx.cmd playwright test tests/reference-home.spec.ts
-git diff --check
-```
-
-O teste da home requer backend com catálogo local. Testes administrativos/comerciais podem criar registros sintéticos; consultar a estratégia antes de executar a suíte completa. Build: `npm.cmd run build`, com o servidor de desenvolvimento parado. Verificação integrada do ambiente: `npm.cmd run wp:verify`. Parada do backend preservando dados: `npm.cmd run wp:stop`.
-
-Na pasta pai `Katukina.com`, somente os atalhos declarados no `package.json` local são encaminhados ao repositório: `dev`, `wp:start`, `wp:stop`, `wp:status`, `wp:verify` e `typecheck`.
+O WordPress de homologação é compartilhado por todas as instalações. Use a mesma origem HTTPS em `WOO_URL` para acessar o catálogo e as contas da equipe.
 
 ## Manutenção da organização
 

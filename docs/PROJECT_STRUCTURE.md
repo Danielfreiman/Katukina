@@ -72,7 +72,6 @@ As pastas antigas `hero-01/`, `hero-02/`, `hero-03/` e `collections-banner/` for
 | `wordpress/mu-plugins/` | Configuração do ambiente local/headless |
 | `wordpress/scripts/` | Inicialização, backup, importação, mídia e verificação; ler o script e seu manual antes de rodar mutações |
 | `wordpress/tools/` e `fixtures/` | Ferramentas PHP/WP-CLI e dados sintéticos |
-| `wordpress/.runtime/` | Runtime Docker persistente local, fora do Git |
 | `wordpress/backups/` | Banco e pacotes privados, fora do Git |
 | `scripts/` | Preparação/auditoria de catálogo, fotos, planilhas, paleta e documentação |
 | `scripts/tests/` | Testes Python dos preparadores/auditores |

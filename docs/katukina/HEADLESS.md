@@ -12,16 +12,16 @@ Atualização de catálogo em 2026-10-27: categorias/busca compartilham filtros 
 - Administração: http://localhost:3001/wp-admin/
 - Products nativo: http://localhost:3001/wp-admin/edit.php?post_type=product
 - Configurações complementares: http://localhost:3001/wp-admin/admin.php?page=wc-settings&tab=katukina
-- Backend interno: `http://127.0.0.1:8888`. A raiz redireciona ao Next.js.
+- Backend remoto: origem HTTPS de `WOO_URL` em `.env.local`.
 
 A porta 3000 já pertence a outro servidor; o Next.js deste projeto usa explicitamente 3001. Na raiz:
 
 ```powershell
-npm.cmd run wp:start
+npm.cmd run api:check
 npm.cmd run dev
 ```
 
-Para verificar: `npm.cmd run typecheck`, `npm.cmd test`, `npm.cmd run build`. O Playwright usa o WordPress real local e o arquivo de acesso ignorado pelo Git; cria dados sintéticos temporários e remove apenas esses registros. O teste de integração depende do Docker ativo. Para produção local, após build, parar o dev e usar `npm.cmd start` na mesma porta.
+Para verificar, execute `npm run api:check`, `npm run typecheck` e `npm run build`.
 
 ## Rotas e responsabilidades
 
@@ -68,7 +68,7 @@ O WooCommerce local recebeu [seis exemplos do catálogo público](SAMPLE_CATALOG
 
 O rebrand solicitado preserva apenas o grafismo de fundo como referência visual: Manrope local, branco/grafite/verde, novo símbolo e wordmark, hero com produto da API, busca expansível, menu mobile, cards e detalhe de produto com apresentação/origem. Não depende de serviços de fontes externos no navegador. Menu e busca podem ser fechados com Escape, devolvendo foco ao controle que os abriu.
 
-O painel deve ser aberto em `http://localhost:3001/wp-admin/`. Em ambiente local, abrir diretamente `localhost:8888/wp-admin/` ou `/wp-login.php` encaminha para o endereço público antes do formulário. A checagem de proxy somente evita esse redirecionamento de conveniência; não autentica nem concede permissões. Credenciais continuam no arquivo local ignorado `wordpress/.local-access.json`, sem alteração de senha.
+Use o painel de administração do servidor configurado em `WOO_URL`, no caminho `/wp-admin/`.
 
 O registro do plugin separa módulos disponíveis e planejados. Não há compartilhamento implícito de estoque, empresa ou dados entre Katukina, Sacred Incense e Jungle Powder. Apenas Katukina está configurada neste ambiente. Item mestre, apresentação e lote seguem conceitos distintos a validar; um produto WooCommerce não substitui automaticamente esse modelo.
 

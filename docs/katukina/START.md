@@ -1,5 +1,7 @@
 # Início do desenvolvimento headless Katukina
 
+**Decisão vigente em 17/12/2026.** Todas as estações usam as APIs do mesmo WordPress de homologação configurado em `.env.local`. Consulte o [guia de instalação](LOCAL-SETUP.md). As decisões datadas abaixo registram as etapas anteriores do projeto.
+
 Versão 0.3 · 2026-10-19. **CONFIRMADO pelo responsável:** WordPress + WooCommerce limpo, Docker local e Next.js como frontend público exclusivo, rápido e preparado para SEO. **IMPLEMENTADO:** ambiente local, leitura headless de catálogo/conteúdo e plugin base com roteamento e registro de módulos; detalhes em [HEADLESS.md](HEADLESS.md). **PROPOSTO:** homologação remota e os incrementos comerciais abaixo. O escopo multi-site segue preservado sem assumir compartilhamento de dados ou estoque.
 
 A recomendação é começar com um fluxo comercial completo e pequeno em homologação, usando dados de teste. O acesso ao PHP legado é necessário para migrar e validar comportamentos históricos; a base nova pode avançar sem ele. A integração de pagamento real depende da documentação do gateway.

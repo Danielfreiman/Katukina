@@ -1,5 +1,9 @@
 # Histórico do discovery Katukina
 
+## 2026-12-17 — Instalação da vitrine com APIs de homologação
+
+O [README](../../README.md#instalar-em-outro-computador) orienta a instalação em uma máquina nova com Node.js, npm e `.env.local`. O [guia de configuração](LOCAL-SETUP.md) descreve as cinco variáveis de acesso às APIs, a validação com `npm run api:check` e a origem remota única para todas as instalações.
+
 ## 2026-11-24 — Manual de identidade aplicado à vitrine
 
 As assinaturas oficiais passaram ao cabeçalho e ao rodapé. O favicon e os estados do catálogo que exibem a marca passaram a usar o símbolo bicolor. O responsável reconfirmou as três exceções de campanha. [Registro da implementação e dos testes](IDENTIDADE-VISUAL-2026-11-24.md)

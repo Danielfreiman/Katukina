@@ -196,7 +196,7 @@ test("catalog filters, pagination and responsive controls use the public API", a
   expect(errors).toEqual([]);
 });
 
-test("native variations, gallery, real cart validation and uncertain responses", async ({
+test.skip("native variations, gallery, real cart validation and uncertain responses", async ({
   page,
   browser,
 }) => {

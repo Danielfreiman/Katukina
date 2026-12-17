@@ -33,7 +33,7 @@ O frontend deve tornar compreensíveis as opções, o preço e a disponibilidade
 - Projeto existente em Next.js App Router, React e TypeScript; desenvolvimento conduzido no Windows e VS Code.
 - **Escopo confirmado desta etapa: frontend público.** WordPress/WooCommerce e regras comerciais ficam sob responsabilidade do parceiro. O backend existente continua sendo consumido por APIs; as integrações atuais devem ser preservadas.
 - Comunicação de trabalho em português do Brasil; conteúdo público atual em inglês, com `en-GB` no documento HTML. Novos idiomas não estão aprovados.
-- Site local em `http://localhost:3001/`; administração em `/wp-admin/` na mesma origem; backend Docker interno em `127.0.0.1:8888`. Portas 3000 e 8080 pertencem a outros projetos.
+- Site local em `http://localhost:3001/`; administração em `/wp-admin/` na mesma origem; backend WordPress remoto configurado em `WOO_URL`. Portas 3000 e 8080 pertencem a outros projetos.
 - Entradas técnicas: [discovery](docs/katukina/README.md), [instalação local](docs/katukina/LOCAL-SETUP.md), [arquitetura headless](docs/katukina/HEADLESS.md) e [cobertura atual](docs/IMPLEMENTATION_STATUS.md). Algumas seções antigas são históricas: usar as decisões posteriores e as evidências de escopo indicado.
 
 ## Capabilities and Constraints

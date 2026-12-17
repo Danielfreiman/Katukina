@@ -1,5 +1,7 @@
 # Katukina — plataforma headless
 
+**Primeiro acesso:** [instalar a vitrine e configurar o `.env.local`](#instalar-em-outro-computador).
+
 ## Organização e produção visual
 
 [Guia geral do projeto](docs/PROJECT_GUIDE.md) · [Mapa de pastas](docs/PROJECT_STRUCTURE.md) · [Inventário automático](docs/PROJECT_INVENTORY.md) · **[Banners atuais: tamanhos, nomes e pastas](docs/katukina/BANNERS.md)**.
@@ -8,7 +10,7 @@ Primeira dobra vigente: três campanhas 4:3, artes recomendadas de **2400 × 180
 
 Site público em Next.js App Router, React e TypeScript, com WordPress + WooCommerce como backend. Paleta aprovada em urucum, verde folha, branco quente e neutros, tipografia Sora com apoio Source Sans 3 e grafismo original aplicado discretamente. [Cores, aplicações e referência SVG](docs/katukina/PALETTE.md). Catálogo, categorias, artigos e páginas publicados no WordPress alimentam o frontend renderizado no servidor.
 
-Carrinho, cupons, cálculo de entrega, conta do cliente e checkout local sem cobrança usam APIs WooCommerce/WordPress. A administração usa Products/Variations, Orders, Users, Settings e Analytics nativos. Campos e operações adicionais ampliam essas áreas; não há painel ou catálogo paralelo. Consulte a [cobertura e instruções](docs/katukina/OPERATIONS.md). Sendcloud, HS integrado, publicação por site e outros requisitos ainda têm implementação pendente, conforme a [auditoria funcional](docs/katukina/FUNCTIONAL-COVERAGE.md).
+Carrinho, cupons, cálculo de entrega, conta do cliente e checkout usam as APIs do WooCommerce e do WordPress de homologação. A administração usa Products/Variations, Orders, Users, Settings e Analytics nativos. Campos e operações adicionais ampliam essas áreas; não há painel ou catálogo paralelo. Consulte a [cobertura e instruções](docs/katukina/OPERATIONS.md). Sendcloud, HS integrado, publicação por site e outros requisitos ainda têm implementação pendente, conforme a [auditoria funcional](docs/katukina/FUNCTIONAL-COVERAGE.md).
 
 ## Diretrizes e discovery
 
@@ -28,43 +30,28 @@ O alvo de edição visual local está preparado em `.impeccable/live/config.json
 
 ## Instalar em outro computador
 
-O [guia de instalação local](docs/katukina/LOCAL-SETUP.md) explica pré-requisitos, acesso, atualização, testes e persistência. Instale Git, Node.js >=24.18, npm >=11.16 e Docker com Compose; deixe o Docker em execução. No PowerShell:
+A vitrine roda em Next.js na sua máquina e usa o WordPress e o WooCommerce de homologação. Você precisa de Git, Node.js 24.18 ou superior, npm 11.16 ou superior e das credenciais das APIs fornecidas pela equipe.
 
-```powershell
-git clone https://github.com/Danielfreiman/Katukina.git
-cd Katukina
-npm.cmd ci
-npm.cmd --prefix wordpress ci
-npm.cmd run setup:local
-npm.cmd run dev
-```
+1. Clone o projeto, instale as dependências da raiz e crie o arquivo de configuração. No PowerShell:
 
-No macOS/Linux, use `npm` em vez de `npm.cmd`. O setup prepara WordPress/WooCommerce, acesso administrativo, seis produtos com fotos e checkout fictício. O banco de outro computador não acompanha o Git.
+   ```powershell
+   git clone https://github.com/Danielfreiman/Katukina.git
+   cd Katukina
+   npm.cmd ci
+   Copy-Item .env.example .env.local
+   ```
 
-**Acesso público de demonstração para instalações novas:** usuário `admin`, senha `Katukina-Local-Test-Only-2026!`. O arquivo efetivo `wordpress/.local-access.json` é preservado se já existir. **ESTE AMBIENTE SÓ PODE SER PUBLICADO APÓS A ROTAÇÃO DAS CREDENCIAIS**, incluindo acesso administrativo, banco, chaves e salts. A senha acima é conhecida e exclusiva para teste local; ver [orientação completa](docs/katukina/LOCAL-SETUP.md#credenciais-públicas-de-demonstração).
+2. Na raiz do projeto, edite `.env.local`. Defina `WOO_URL=https://teste.hauxhauxshop.com` e preencha `WOO_CK`, `WOO_CS`, `WP_USER` e `WP_PASS` com os acessos de homologação. Mantenha `NEXT_PUBLIC_SITE_URL=http://localhost:3001` e `SITE_INDEXABLE=false`. As credenciais ficam apenas na sua máquina. [Referência das variáveis](docs/katukina/LOCAL-SETUP.md#vitrine-local-com-wordpress-e-woocommerce-remotos)
 
-## WordPress + WooCommerce local
+3. Valide as conexões e inicie a vitrine:
 
-Para levar também o catálogo completo (370 produtos, 908 variações, sete rascunhos e preços USD), copie o pacote privado de importação além do clone. [Instruções para outra máquina](docs/katukina/LOCAL-SETUP.md#catálogo-completo-de-2026-10-27). Banco, pedidos e credenciais efetivas não são enviados pelo Git.
+   ```powershell
+   npm.cmd run api:check
+   npm.cmd run dev
+   ```
 
-As fotos do catálogo local foram atualizadas para WebP de 900 × 900 px em 06/11/2026. O pacote privado atual é `wordpress/backups/katukina-catalog-webp-2026-11-06.zip`. Consulte o [procedimento de mídia e reversão](docs/katukina/CATALOG-WEBP-2026-11-06.md).
+Abra [a vitrine local](http://localhost:3001/). O catálogo, as fotos e os artigos vêm do servidor configurado. Carrinhos e pedidos também usam esse ambiente. Nos próximos acessos, basta rodar `npm.cmd run dev`. No macOS e Linux, use `npm` e copie o arquivo com `cp .env.example .env.local`.
 
-Para atualizar **somente as fotos de uma instalação existente**, use `wordpress/backups/katukina-atualizacao-fotos-webp-2026-11-06.zip`: inclui o instalador e `LEIA-ME.txt`, sem reimportação de produtos/preços. [Orientações do pacote](docs/katukina/CATALOG-WEBP-2026-11-06.md#zip-para-atualizar-somente-as-fotos-em-outra-instalação).
-
-Site e administração no mesmo endereço: [site Next.js](http://localhost:3001/), [painel WordPress](http://localhost:3001/wp-admin/) e [Products](http://localhost:3001/wp-admin/edit.php?post_type=product). Após a primeira instalação, com o Docker Desktop aberto:
-
-```powershell
-npm.cmd run wp:start
-npm.cmd run dev
-```
-
-O Next.js usa explicitamente 3001 porque 3000 já pertence a outro servidor. O backend interno permanece em `127.0.0.1:8888`, com raiz redirecionada ao Next.js. Parar o frontend com Ctrl+C; `npm.cmd run wp:stop` para o backend preservando dados. Versões e configuração no [guia do backend](wordpress/README.md).
-
-Após mudar o checkout de pasta/unidade, `wp:start` adapta os mounts existentes para caminhos relativos e preserva o banco. O desenvolvimento usa Webpack. Veja [uso diário, pasta de execução e atualização do runtime](docs/katukina/LOCAL-SETUP.md#uso-diário-e-atualização).
-
-## Executar a vitrine
-
-Abra http://localhost:3001. Para verificar o build local: `npm run build` e `npm start`, com o dev parado. Verificação: `npm run typecheck` e `npm test` (Chromium com `npx playwright install chromium`). Os testes de integração exigem WordPress ativo e credenciais locais; criam e removem registros sintéticos temporários. Use os dois lockfiles com `npm ci` para reproduzir as dependências.
 
 ## Estrutura
 
@@ -74,7 +61,7 @@ Abra http://localhost:3001. Para verificar o build local: `npm run build` e `npm
 - `next.config.ts` e `proxy.ts`: rotas encaminhadas e normalização de URLs.
 - `public/images/`: imagens locais.
 - `tests/`: testes públicos, mobile, proxy, login e publicação/edição/despublicação reais.
-- `wordpress/`: Docker, WooCommerce, plugin `katukina-core`, controles locais e ferramentas WP-CLI.
+- `wordpress/`: código dos plugins e ferramentas de manutenção do WordPress.
 
 ## SEO, AEO e GEO
 
@@ -84,7 +71,7 @@ Indexação permanece desativada por padrão. Configure `NEXT_PUBLIC_SITE_URL` e
 
 ## Limites do MVP
 
-Carrinho, checkout fictício, conta e cotação estão integrados: criam clientes e pedidos locais sem cobrança real. Lotes/fracionamento são extensões de Products; campos operacionais de pedidos ficam no editor nativo. A [cobertura atual](docs/katukina/OPERATIONS.md) registra pendências e limites. O protótipo anterior foi preservado fora das rotas ativas.
+Carrinho, checkout, conta e cotação usam o servidor definido em `WOO_URL`. É nesse servidor que ficam os cadastros e pedidos. Lotes/fracionamento são extensões de Products; campos operacionais de pedidos ficam no editor nativo. A [cobertura atual](docs/katukina/OPERATIONS.md) registra pendências e limites. O protótipo anterior foi preservado fora das rotas ativas.
 
 ## Referências e ativos
 
