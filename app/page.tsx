@@ -270,14 +270,23 @@ export default async function Home() {
           </div>
           <ul className="home-journal-stories">
             {[
-              { href: "/journal/yawanawa", title: "Yawanawá", category: "Indigenous peoples", image: "/images/home/journal/yawanawa-1.webp" },
-              { href: "/journal/bobinsana", title: "Bobinsana", category: "Plants", image: "/images/forest.jpg" },
-              { href: "/journal/kaxinawa", title: "Huni Kuin (Kaxinawá)", category: "Indigenous peoples", image: "/images/home/journal/kaxinawa-1.webp" },
+              { href: "/journal/yawanawa", title: "Yawanawá", category: "Indigenous peoples", image: "/images/home/journal/yawanawa-1.webp",
+                excerpt: "The Yawanawa hold a sacred bond with the forest and its plant medicines." },
+              { href: "/journal/bobinsana", title: "Bobinsana", category: "Plants", image: "/images/forest.jpg",
+                excerpt: "The teachings of Bobinsana are said to come in the form of songs, subtle voices, and inner visions." },
+              { href: "/journal/kaxinawa", title: "Huni Kuin (Kaxinawá)", category: "Indigenous peoples", image: "/images/home/journal/kaxinawa-1.webp",
+                excerpt: "The use of traditional songs and stories passed down from elders plays a critical role in language education." },
             ].map((story) => (
                 <li key={story.href}>
                   <Link href={story.href}>
-                    <img src={story.image} alt="" loading="lazy" />
-                    <div><small>{story.category}</small><h3>{story.title}</h3></div>
+                    <span className="home-journal-photo">
+                      <img src={story.image} alt="" loading="lazy" />
+                    </span>
+                    <div className="home-journal-story-copy">
+                      <small>{story.category}</small>
+                      <h3>{story.title}</h3>
+                      <p>{story.excerpt}</p>
+                    </div>
                     <span aria-hidden="true">›</span>
                   </Link>
                 </li>

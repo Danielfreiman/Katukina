@@ -223,14 +223,19 @@
   align-content: center;
   justify-items: start;
   padding: clamp(32px,4vw,64px);
-  background: url("/images/home/category-band/category-band-overlay.webp") center / 1100px auto repeat;
-  background-blend-mode: luminosity;
+  background:
+    linear-gradient(90deg, rgb(21 25 20 / 95%) 0%, rgb(21 25 20 / 90%) 48%, rgb(21 25 20 / 70%) 100%),
+    var(--charcoal) url("/images/home/journal/kuntanawa-1.webp") center / cover no-repeat;
+  color: var(--white);
 }
 .home-journal-intro,
 .home-journal-stories a {
-  background-color: var(--soft);
-  color: var(--ink);
   border-radius: var(--radius-card);
+}
+.home-journal-stories a {
+  background: var(--soft) url("/images/home/category-band/category-band-overlay.webp") center / 1100px auto repeat;
+  background-blend-mode: luminosity;
+  color: var(--ink);
 }
 .home-journal-intro::after { content: ""; pointer-events: none; position: absolute; inset: 6px; border: 1px solid white; border-radius: inherit; }
 .home-journal-intro h3 { max-width: 16ch; margin: 0; font-size: clamp(1.85rem,3.2vw,3.25rem); line-height: 1.13; letter-spacing: -.035em; }
@@ -246,14 +251,41 @@
   padding-inline-end: clamp(10px, 1.2vw, 18px);
   overflow: hidden;
 }
-.home-journal-stories img {
+.home-journal-photo {
+  align-self: stretch;
+  overflow: hidden;
+}
+.home-journal-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   contain: size;
   object-fit: cover;
 }
 .home-journal-stories h3 { margin: 4px 0 0; font-size: clamp(1rem,1.5vw,1.25rem); line-height: 1.25; }
+.home-journal-story-copy { padding-block: 12px; }
+.home-journal-story-copy p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: var(--text-ui);
+  line-height: 1.4;
+}
 .home-journal-stories a:is(:hover,:focus-visible) h3 { text-decoration: underline; text-underline-offset: 3px; }
+.home-journal-stories a:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-journal-stories a {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  }
+  .home-journal-photo img { transition: transform 260ms ease-out; }
+  .home-journal-stories a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px var(--shadow-soft);
+  }
+  .home-journal-stories a:hover img { transform: scale(1.045); }
+}
 @media (max-width: 700px) {
   .home-journal-layout { grid-template-columns: 1fr; gap: 16px; }
 }
