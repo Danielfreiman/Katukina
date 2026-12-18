@@ -201,7 +201,11 @@ export default async function Home() {
         className="mh-wrap review-categories"
         aria-labelledby="shop-by-category"
       >
-        <h2 id="shop-by-category">Shop by Category</h2>
+        <h2 id="shop-by-category">
+          <span className="rh-title-rule" aria-hidden="true" />
+          Shop by Category
+          <span className="rh-title-rule" aria-hidden="true" />
+        </h2>
         <div className="review-photos">
           <CategoryCards />
         </div>
@@ -254,6 +258,31 @@ export default async function Home() {
         </Link>
       </section>
       <ConexaoAncestral />
+      <section className="mh-wrap home-journal" aria-labelledby="home-journal">
+        <h2 id="home-journal">From the Journal</h2>
+        <div className="home-journal-layout">
+          <div className="home-journal-intro">
+            <h3>The world behind our products</h3>
+            <p>Get to know the plants, the places they grow and the people who work with them. Explore their stories and learn how these products are made and what they mean in different cultures.</p>
+            <Link href="/journal" className="mh-button mh-button-primary">Explore the Journal</Link>
+          </div>
+          <ul className="home-journal-stories">
+            {[
+              { href: "/journal/yawanawa", title: "Yawanawá", category: "Indigenous peoples", image: "/images/home/journal/yawanawa-1.webp" },
+              { href: "/journal/bobinsana", title: "Bobinsana", category: "Plants", image: "/images/forest.jpg" },
+              { href: "/journal/kaxinawa", title: "Huni Kuin (Kaxinawá)", category: "Indigenous peoples", image: "/images/home/journal/kaxinawa-1.webp" },
+            ].map((story) => (
+                <li key={story.href}>
+                  <Link href={story.href}>
+                    <img src={story.image} alt="" loading="lazy" />
+                    <div><small>{story.category}</small><h3>{story.title}</h3></div>
+                    <span aria-hidden="true">›</span>
+                  </Link>
+                </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </main>
   );
 }

@@ -211,3 +211,30 @@
 .review-photos a:is(:hover, :focus-visible) .category-cta {
   background: var(--primary-hover);
 }
+
+.home-journal { padding-block: var(--layout-section); }
+.home-journal > h2 { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; font-size: clamp(1.35rem, 2vw, 1.65rem); }
+.home-journal > h2::after { content: ""; flex: 1; height: 3px; background: linear-gradient(var(--green),var(--green)) left center / 36px 3px no-repeat, linear-gradient(var(--line),var(--line)) center / 100% 1px no-repeat; }
+.home-journal-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.home-journal-intro { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; justify-items: start; padding: clamp(32px,4vw,64px); background: var(--warm-white); border-radius: var(--radius-card); }
+.home-journal-intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/images/home/category-band/category-band-overlay.webp") center / cover; filter: grayscale(1); opacity: .12; }
+.home-journal-intro::after { content: ""; pointer-events: none; position: absolute; inset: 6px; border: 1px solid white; border-radius: inherit; }
+.home-journal-intro h3 { max-width: 16ch; margin: 0; font-size: clamp(1.85rem,3.2vw,3.25rem); line-height: 1.13; letter-spacing: -.035em; }
+.home-journal-intro p { max-width: 34ch; margin: 16px 0 24px; line-height: 1.55; color: var(--muted); }
+.home-journal-stories { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.home-journal-stories a { display: grid; height: 100%; grid-template-columns: clamp(76px,8vw,120px) 1fr auto; align-items: center; gap: 14px; padding: 8px 16px 8px 8px; background: var(--warm-white); border-radius: var(--radius-card); }
+.home-journal-stories img { width: 100%; aspect-ratio: 1.35; object-fit: cover; border-radius: var(--radius-control); }
+.home-journal-stories small { color: var(--muted); }
+.home-journal-stories h3 { margin: 4px 0 0; font-size: clamp(1rem,1.5vw,1.25rem); line-height: 1.25; }
+.home-journal-stories a:is(:hover,:focus-visible) h3 { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .home-journal-layout { grid-template-columns: 1fr; gap: 16px; }
+}
+.review-categories #shop-by-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-categories .rh-title-rule { margin-inline: 0; }
+.review-categories .rh-title-rule:first-child { transform: scaleX(-1); }
+.review-categories .rh-title-rule::before { max-width: 100%; }
