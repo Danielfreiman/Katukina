@@ -155,7 +155,7 @@
     margin-block-end: 16px;
   }
   .category-reference .category-campaign img {
-    object-fit: fill;
+    object-position: 78% center;
   }
   .category-reference .category-campaign-copy {
     width: 62%;
