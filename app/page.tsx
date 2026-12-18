@@ -264,7 +264,9 @@ export default async function Home() {
           <div className="home-journal-intro">
             <h3>The world behind our products</h3>
             <p>Get to know the plants, the places they grow and the people who work with them. Explore their stories and learn how these products are made and what they mean in different cultures.</p>
-            <Link href="/journal" className="mh-button mh-button-primary">Explore the Journal</Link>
+            <Link href="/journal" className="mh-cta-lift">
+              <span className="mh-button mh-button-primary">Explore the Journal</span>
+            </Link>
           </div>
           <ul className="home-journal-stories">
             {[
