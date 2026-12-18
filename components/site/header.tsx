@@ -10,6 +10,12 @@ import { departments, selections } from "@/lib/commerce/departments";
 import { DestinationSelector } from "@/components/commerce/destination";
 import { ProductSearch } from "./product-search";
 import { DepartmentMenu } from "./department-menu";
+const heritageMessages = (
+  <>
+    <span>Rapé specialists since 2015. We brought blends from Indigenous makers in Acre, Brazil, online when they were still hard to find.</span>
+    <span>Our name honors the Katukina people of the Brazilian Amazon.</span>
+  </>
+);
 export function SiteHeader({ destination }: { destination: string }) {
   const pathname = usePathname();
   const isActive = (href: string) =>
@@ -81,14 +87,22 @@ export function SiteHeader({ destination }: { destination: string }) {
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <section className="site-note" aria-label="Shipping and destination">
-        <div className="shell site-note-inner">
-          <div>
-            <Link href="/shipping">Shipping & destinations</Link>
+      <div className="site-note">
+        <div className="site-note-content shell">
+          <p className="heritage-strip">
+            <Link href="/about">
+              <span className="heritage-track">
+                <span>{heritageMessages}</span>
+                <span aria-hidden="true">{heritageMessages}</span>
+              </span>
+            </Link>
+          </p>
+          <section className="shipping-tools" aria-label="Shipping and destination">
+            <Link href="/shipping">Shipping &amp; destinations</Link>
             <DestinationSelector initialCountry={destination} />
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
       <header className="header-wrap">
         <div className="site-header shell">
           <a
