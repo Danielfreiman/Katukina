@@ -36,7 +36,7 @@ export default async function Projects() {
             <h2>{group.title}</h2>
             <div className={styles.cards}>
               {group.projects.map(project => (
-                <a className={styles.card} key={project.slug} href={project.href}>
+                <a className={styles.card} key={project.slug} href={project.href} target="_blank" rel="noopener">
                   <img src={`/images/projects/${project.slug}.webp`} width="800" height="450" alt="" />
                   <div className={styles.copy}>
                     <h3>{project.title}</h3>
