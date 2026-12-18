@@ -128,6 +128,7 @@ export function HomeRail({
   const track = useRef<HTMLDivElement>(null);
   const dragScroll = useDragScroll();
   const [edges, setEdges] = useState({ start: true, end: true });
+  const canScroll = !edges.start || !edges.end;
   const update = () => {
     const el = track.current;
     if (el)
@@ -157,14 +158,14 @@ export function HomeRail({
         {href && <Link href={href}>View all</Link>}
       </div>
       <div className="rh-rail-body">
-        <button
+        {canScroll && <button
           className="rh-arrow rh-prev"
           aria-label={`Previous ${title}`}
           disabled={edges.start}
           onClick={() => move(-1)}
         >
           <ChevronLeft size={20} />
-        </button>
+        </button>}
         <div
           {...dragScroll}
           ref={track}
@@ -178,16 +179,16 @@ export function HomeRail({
               <HomeCard key={product.id} product={product} />
             ))}
         </div>
-        <button
+        {canScroll && <button
           className="rh-arrow rh-next"
           aria-label={`Next ${title}`}
           disabled={edges.end}
           onClick={() => move(1)}
         >
           <ChevronRight size={20} />
-        </button>
+        </button>}
       </div>
-      {!(edges.start && edges.end) && <CarouselHint />}
+      {canScroll && <CarouselHint />}
       {products?.length === 0 && (
         <p className="rh-empty">
           This collection is currently unavailable.{" "}

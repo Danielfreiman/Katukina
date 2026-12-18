@@ -40,7 +40,7 @@ export async function ConexaoAncestral() {
             Kuntanawa people as they build their cultural centre.
           </p>
           <div className={styles.actions}>
-            <a className={styles.link} href={projectDirectory}>Explore All Projects</a>
+            <a className={`${styles.link} ${styles.directoryLink}`} href={projectDirectory}>Explore All Projects</a>
             <a className={styles.link} href="/projects">Projects Supported by Katukina.com</a>
           </div>
         </div>

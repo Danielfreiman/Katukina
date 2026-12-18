@@ -619,21 +619,21 @@ em.mh-hero-rape-title {
   font-weight: 400;
   margin-left: 7px;
 }
-#featured-products .rh-product-purchase {
+.rh-product-track .rh-product-purchase {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
   margin-top: 0;
 }
-#featured-products .rh-product-purchase label {
+.rh-product-track .rh-product-purchase label {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   margin-block: 8px;
   font-size: .8125rem;
 }
-#featured-products .rh-product-purchase select {
+.rh-product-track .rh-product-purchase select {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -647,21 +647,18 @@ em.mh-hero-rape-title {
   font: inherit;
   text-overflow: ellipsis;
 }
-#featured-products .rh-product-purchase :is(.purchase-actions, .rh-product-cta) {
+.rh-product-track .rh-product-purchase :is(.purchase-actions, .rh-product-cta) {
   margin: auto 0 0;
 }
-#featured-products .purchase-actions .button {
+.rh-product-track .purchase-actions .button {
   width: 100%;
-  min-height: 44px;
-  padding: 8px;
-  font-size: .875rem;
+  min-height: 36px;
+  padding: 6px 8px;
+  font-size: .8125rem;
   white-space: normal;
   line-height: 1.25;
 }
-@media (max-width: 640px) {
-  #featured-products .purchase-actions .button { min-height: 54px; }
-}
-#featured-products .purchase-actions p {
+.rh-product-track .purchase-actions p {
   min-height: 0;
   margin: 0;
 }
@@ -1718,6 +1715,7 @@ em.mh-hero-rape-title {
 .mh-ritual-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .mh-banner-artwork-layout:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
 @media (max-width: 640px) {
+  .mh-banner.mh-banner-artwork-layout { aspect-ratio: 1; min-height: 0; padding: 16px 24px; }
   .mh-banner-artwork-layout h2 { font-size: 1.75rem; }
 }
 @media (max-width: 374px) {
