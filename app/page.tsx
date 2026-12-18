@@ -81,6 +81,7 @@ async function CategoryCards() {
           )}
           <strong>{name}</strong>
           <span>{description}</span>
+          <span className="mh-button mh-button-primary category-cta">Shop now</span>
         </Link>
       );
     }),

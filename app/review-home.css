@@ -200,3 +200,14 @@
     order: -1;
   }
 }
+.review-photos .category-cta {
+  margin-top: auto;
+  min-height: 28px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-shadow: none;
+}
+.review-photos a:is(:hover, :focus-visible) .category-cta {
+  background: var(--primary-hover);
+}
