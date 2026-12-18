@@ -42,6 +42,9 @@ export async function CategoryCampaign({ category }: { category: Category }) {
       <div className="category-campaign-copy">
         <h2>{copy.heading}</h2>
         <p>{copy.description}</p>
+        {category.slug === "sacred-incense" && (
+          <Link className="text-link" href="/collections/ceremonial-objects">Explore Ceremonial Objects</Link>
+        )}
       </div>
     </section>
   );
