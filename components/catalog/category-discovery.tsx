@@ -28,7 +28,7 @@ export async function CategoryCampaign({ category }: { category: Category }) {
   const name = plainText(category.name);
   const banner = desktop || mobile;
   return (
-    <section className="category-campaign page-banner" aria-label={`${name} collection`}>
+    <section className="category-campaign page-banner" data-collection={banner ? category.slug : undefined} aria-label={`${name} collection`}>
       {banner && (
         <picture>
           <img
@@ -43,7 +43,7 @@ export async function CategoryCampaign({ category }: { category: Category }) {
         <h2>{copy.heading}</h2>
         <p>{copy.description}</p>
         {category.slug === "sacred-incense" && (
-          <Link className="text-link" href="/collections/ceremonial-objects">Explore Ceremonial Objects</Link>
+          <Link className="category-campaign-cta" href="/collections/ceremonial-objects">Explore Ceremonial Objects</Link>
         )}
       </div>
     </section>

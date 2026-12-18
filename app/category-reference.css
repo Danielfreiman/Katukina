@@ -124,6 +124,13 @@
   inset: 0;
   z-index: -1;
 }
+.category-reference .category-campaign picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 37%) 40%, transparent 72%);
+  pointer-events: none;
+}
 .category-reference .category-campaign img {
   display: block;
   width: 100%;
@@ -144,6 +151,31 @@
   text-wrap: balance;
   margin: 0;
 }
+.category-reference .category-campaign[data-collection] :is(h2, p) {
+  color: var(--white);
+}
+.category-campaign-cta {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--white);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+.category-campaign-cta:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .category-campaign-cta:hover {
+    background: var(--primary-hover);
+  }
+}
 .category-reference .category-campaign p {
   font-size: var(--text-lead);
   line-height: 1.5;
@@ -152,18 +184,26 @@
 }
 @media (max-width: 640px) {
   .category-reference .category-campaign {
+    min-height: clamp(190px, 50vw, 250px);
     margin-block-end: 16px;
   }
   .category-reference .category-campaign img {
-    object-position: 78% center;
+    object-position: 62% center;
+  }
+  .category-reference .category-campaign[data-collection="sacred-incense"] img {
+    object-position: 68% center;
+  }
+  .category-reference .category-campaign:is([data-collection="ceremonial-tea"], [data-collection="herbal-teas"]) img {
+    object-position: 65% center;
   }
   .category-reference .category-campaign-copy {
-    width: 62%;
-    padding: 14px 4px 14px 14px;
+    width: 49%;
+    box-sizing: border-box;
+    padding: 18px 6px 18px 16px;
   }
   .category-reference .category-campaign-copy:only-child {
     width: 100%;
-    padding-right: 14px;
+    padding-right: 16px;
   }
   .category-reference .category-campaign h2 {
     font-size: clamp(1.0625rem, 4.5vw, 1.375rem);
