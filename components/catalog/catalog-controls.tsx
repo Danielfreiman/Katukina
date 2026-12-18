@@ -107,10 +107,11 @@ function FilterForm(props: Props) {
     <>
       <CategoryLinks {...props} />
       {Object.entries(props.facets ?? {})
-        .filter(([, values]) => values.length)
+        .filter(([, values]) => values.length || path === "/collections/rape")
         .map(([field, values]) => (
-          <details className="filter-section" open key={field}>
+          <details className="filter-section" open key={field} data-rape-field={path === "/collections/rape" ? field.toLowerCase() : undefined}>
             <summary>{field}</summary>
+            {!values.length && <p>No options are available for this filter yet.</p>}
             {values.map((value) => {
               const next = new URLSearchParams(query.facets);
               const active = next.get(field) === value;
@@ -224,13 +225,23 @@ export function CatalogFilters(props: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const show = () => {
+      const field = /^#rape-filter-(ingredient|strength|intention|origin)$/.exec(location.hash)?.[1];
       if (
-        location.hash === "#more-filters" &&
+        (location.hash === "#more-filters" || field) &&
         document.querySelector<HTMLElement>(".mobile-filters-button")
           ?.offsetParent &&
         !dialog.current?.open
       )
         dialog.current?.showModal();
+      if (field) {
+        const root = dialog.current?.open ? dialog.current : document.querySelector(".catalog-sidebar");
+        const target = root?.querySelector<HTMLDetailsElement>(`[data-rape-field="${field}"]`);
+        if (target) {
+          target.open = true;
+          target.querySelector("summary")?.focus();
+          target.scrollIntoView({ block: "center" });
+        }
+      }
     };
     show();
     window.addEventListener("hashchange", show);

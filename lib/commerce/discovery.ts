@@ -101,7 +101,7 @@ export async function discoveryQuery(
 export const facetNames: Record<string, string[]> = {
   botanicals: ["Product Form", "Origin"],
   "sacred-arts": ["Origin", "Tribe / Artist", "Material"],
-  rape: ["Strength", "Intention"],
+  rape: ["Ingredient", "Strength", "Intention", "Origin"],
   mapacho: ["Origin", "Weight / Volume"],
   "sacred-incense": ["Intention"],
 };
