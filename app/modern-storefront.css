@@ -689,12 +689,19 @@ html .footer-top {
   html .site-note {
     font-size: 0.75rem;
   }
-  .shipping-tools {
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    text-align: right;
+  html .site-note > .site-note-content.shell {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
   }
+  .heritage-strip { padding-inline: var(--layout-gutter); }
+  .shipping-tools {
+    padding: 5px var(--layout-gutter);
+    background: var(--soft);
+    color: var(--muted);
+  }
+  .shipping-tools::before { content: none; }
+  .site-note .shipping-tools a:hover { color: var(--ink); }
   html .site-header {
     height: 138px;
     display: grid;
