@@ -3,7 +3,6 @@
   margin-block: clamp(32px, 5vw, 72px);
 }
 .mh-wrap.review-categories {
-  max-width: 1320px;
   text-align: center;
 }
 .review-categories h2,
