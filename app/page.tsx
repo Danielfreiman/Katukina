@@ -50,13 +50,13 @@ const campaigns = [
   ],
 ] as const;
 const categories = [
-  ["Rapé", "rape", "Amazonian rapé blends"],
-  ["Kuripe & Tepi", "kuripe-and-tepi", "Rapé applicators"],
+  ["Rapé", "rape", "Amazonian Rapé blends"],
+  ["Kuripe & Tepi", "kuripe-and-tepi", "Rapé applicators & accessories"],
   ["Sananga", "sananga", "Drops and root bark"],
-  ["Ceremonial Tea", "ceremonial-tea", "Loose and pressed teas"],
-  ["Mapacho", "mapacho", "Tobacco leaves and powders"],
-  ["Sacred Incense", "sacred-incense", "Resins and scented woods"],
-  ["Botanicals", "botanicals", "Leaves, seeds and bark"],
+  ["Ceremonial Tea", "ceremonial-tea", "Fine teas, sacred herbs & teaware"],
+  ["Mapacho", "mapacho", "Rolls, powders, juices & ashes"],
+  ["Sacred Incense", "sacred-incense", <>Incense &amp; aromatics<br />from around the world</>],
+  ["Botanicals", "botanicals", <>Natural herbs &amp;<br />traditional preparations</>],
 ] as const;
 
 async function CategoryCards() {

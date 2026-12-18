@@ -2336,13 +2336,31 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
 .favorite-list { padding: 0; }
 .favorite-list li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dadfd9; padding: .5rem 0; }
 
+:root {
+  --page-banner-height: clamp(198px, 20vw, 288px);
+  --page-banner-pad-x: clamp(24px, 4vw, 64px);
+}
+@media (max-width: 640px) {
+  :root {
+    --page-banner-height: clamp(116px, 31vw, 152px);
+    --page-banner-pad-x: 14px;
+  }
+}
+.page-banner,
+.editorial-band {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--page-banner-height);
+  border-radius: var(--radius-card);
+}
+.page-banner::after,
+.editorial-band::after,
 .review-photos > a::after,
 .review-story-gifts .review-gift::after,
 .mh-giftshop-banner::after,
 .mh-discover-layout .mh-campaign::after,
 .mh-promotion-card::after,
 .mh-banner-artwork-layout::after,
-.category-campaign::after,
 .category-subscribe::after,
 .category-reference .category-discovery > a::after {
   content: "";
@@ -2359,13 +2377,24 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
     linear-gradient(174deg, var(--warm-white) 0 84%, var(--support-soft) 84% 91%, color-mix(in srgb, var(--leaf) 28%, white) 91%);
 }
 .editorial-breadcrumb { background: var(--white); }
+@media (min-width: 901px) {
+  .editorial-band { padding-block: 16px; }
+  .editorial-band img:first-child { max-width: 56px; }
+}
 .editorial-breadcrumb > .breadcrumbs {
   max-width: 76rem;
   margin: 0 auto;
   padding-block: 24px;
 }
 
-.editorial-band { padding-inline: 0; text-align: start; }
+.editorial-band {
+  display: grid;
+  align-content: center;
+  width: min(1440px, calc(100% - 2 * var(--layout-gutter)));
+  margin-inline: auto;
+  padding-inline: 0;
+  text-align: start;
+}
 .shell.editorial-heading-inner { max-width: 60rem; }
 .editorial-heading-inner.shipping-heading-inner { max-width: 1080px; }
 .editorial-heading-inner > img { display: block; width: clamp(56px, 5vw, 72px); height: auto; margin: 0 0 6px; }

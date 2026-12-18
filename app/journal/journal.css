@@ -28,7 +28,7 @@
   letter-spacing: -.035em;
   color: var(--leaf);
 }
-.journal-intro p { margin: 14px 0 26px; max-width: 56ch; text-wrap: balance; color: var(--muted); }
+.journal-intro p { margin: 10px 0 12px; max-width: 56ch; text-wrap: balance; color: var(--muted); }
 .journal-search {
   display: inline-flex;
   align-items: center;

@@ -108,12 +108,30 @@
   object-position: center 38%;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.projects {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 24px 48px;
+  margin-block: 20px;
+}
+.projects section { border-top: 1px solid currentColor; padding-top: 16px; }
+.projects :is(h2, h3) { margin: 0 0 16px; font-size: 1.35rem; color: inherit; }
+.projects a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.projects p { margin: 4px 0 16px; max-width: 52ch; color: inherit; }
+
 .link {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 28px;
   min-height: 52px;
   padding: 12px 24px;
   border-radius: 16px;

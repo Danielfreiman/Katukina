@@ -1,0 +1,23 @@
+Banner de abertura · Projects Supported by Katukina.com
+
+Salve a imagem nesta pasta com o nome projects-banner.webp.
+Tamanho recomendado para a arte: 2400 × 640 px, horizontal.
+No desktop amplo, o banner exibe 1440 × 288 px (5:1) com traçado
+interno automático a 6 px da borda. Não inclua o traçado na arte.
+Exporte em WebP, perfil de cor sRGB.
+
+Use uma foto ou ilustração sem texto. A página já exibe o título, o
+parágrafo e o botão à esquerda. Escolha uma área com contraste para o texto branco.
+Posicione o assunto principal próximo de 75% da largura, na altura do
+centro. Prefira uma área mais simples à esquerda.
+
+No desktop, o banner é panorâmico e pode cortar as bordas superior e
+inferior.
+
+Mobile (telas de até 760 px): salve a arte separada nesta mesma pasta
+como projects-banner-mobile.webp. Tamanho recomendado: 1080 × 960 px.
+O recorte é centralizado e varia conforme a largura da tela. Deixe a
+área de leitura com pouco detalhe e bom contraste para o texto branco.
+Enquanto essa imagem estiver ausente, o celular exibe o grafismo verde.
+
+Depois de salvar, atualize http://localhost:3001/projects para conferir.

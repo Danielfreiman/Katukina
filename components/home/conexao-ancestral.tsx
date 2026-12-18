@@ -1,5 +1,7 @@
 import { getConexaoAncestralMedia } from "@/lib/conexao-ancestral-media";
 import styles from "./conexao-ancestral.module.css";
+import { ConexaoProjects } from "./conexao-projects";
+import { projectDirectory } from "@/lib/conexao-projects";
 
 export async function ConexaoAncestral() {
   const [logo, upperRight, lowerLeft, upperLeft, lowerRight, background] =
@@ -38,15 +40,10 @@ export async function ConexaoAncestral() {
             You can help provide water filters for Nawa families or support the
             Kuntanawa people as they build their cultural centre.
           </p>
-          <a
-            className={styles.link}
-            href="https://www.conexaoancestral.org/projects"
-          >
-            Explore All Projects
-          </a>
-          <a className={styles.link} href="/projects">
-            Projects Supported by Katukina.com
-          </a>
+          <div className={styles.actions}>
+            <a className={styles.link} href={projectDirectory}>Explore All Projects</a>
+            <a className={styles.link} href="/projects">Projects Supported by Katukina.com</a>
+          </div>
         </div>
         <div className={styles.gallery}>
           <div className={styles.leftColumn}>
@@ -58,6 +55,7 @@ export async function ConexaoAncestral() {
             <img {...lowerRight} width={640} height={747} loading="lazy" />
           </div>
         </div>
+        <ConexaoProjects />
       </div>
     </section>
   );

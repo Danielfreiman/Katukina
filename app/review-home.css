@@ -148,7 +148,7 @@
   background: var(--leaf) url("/images/home/giftshop-banner/giftshop-desktop.webp")
     center / cover no-repeat;
 }
-.modern-home :is(.mh-banner-incense, .review-gift, .review-photos > a)::after {
+.modern-home :is(.review-gift, .review-photos > a)::after {
   border: 2px solid rgb(255 255 255 / 32%);
 }
 .review-gift h2 {
@@ -198,6 +198,12 @@
   }
   .review-story-gifts .review-gift {
     order: -1;
+  }
+}
+@media (max-width: 360px) {
+  .review-photos a:not(.category-featured) {
+    aspect-ratio: auto;
+    min-height: 150px;
   }
 }
 .review-photos .category-cta {

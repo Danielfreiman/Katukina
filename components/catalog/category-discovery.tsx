@@ -28,7 +28,7 @@ export async function CategoryCampaign({ category }: { category: Category }) {
   const name = plainText(category.name);
   const banner = desktop || mobile;
   return (
-    <section className="category-campaign" aria-label={`${name} collection`}>
+    <section className="category-campaign page-banner" aria-label={`${name} collection`}>
       {banner && (
         <picture>
           <img

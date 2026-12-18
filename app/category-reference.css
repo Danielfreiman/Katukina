@@ -113,7 +113,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(198px, 20vw, 288px);
   margin-block-end: clamp(20px, 2vw, 32px);
   border-radius: var(--radius-card);
   background: var(--support-soft);
@@ -133,7 +132,7 @@
 }
 .category-reference .category-campaign-copy {
   width: 65%;
-  padding: clamp(24px, 3vw, 44px) clamp(24px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 44px) var(--page-banner-pad-x);
   overflow-wrap: anywhere;
 }
 .category-reference .category-campaign h2 {
@@ -153,7 +152,6 @@
 }
 @media (max-width: 640px) {
   .category-reference .category-campaign {
-    min-height: clamp(116px, 31vw, 152px);
     margin-block-end: 16px;
   }
   .category-reference .category-campaign img {

@@ -15,7 +15,7 @@
   text-align: start;
 }
 .symbol { display: block; width: clamp(56px, 5vw, 72px); height: auto; margin: 0 0 6px; }
-.introInner > div { max-width: 52rem; margin: 12px 0 0; }
+.introInner > div { max-width: 60rem; margin: 8px 0 0; }
 .intro section h2 { font-size: clamp(1.22rem, 2vw, 1.6rem); }
 .intro h1 {
   margin: 0;
@@ -37,7 +37,11 @@
   line-height: 1.65;
 }
 .layout { margin-top: clamp(32px, 4vw, 56px); }
-.intro p { max-width: 76ch; margin: 10px 0 0; line-height: 1.5; }
+.intro p { max-width: 88ch; margin: 8px 0 0; line-height: 1.45; }
+@media (min-width: 901px) {
+  .intro h1 { font-size: clamp(2rem, 3.1vw, 2.875rem); }
+  .intro p { font-size: var(--text-body); }
+}
 .chapter + .chapter {
   border-top: 1px solid var(--line);
   margin-top: clamp(32px, 4vw, 48px);
