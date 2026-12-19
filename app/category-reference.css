@@ -194,6 +194,9 @@
   .category-reference .category-campaign img {
     object-position: 62% center;
   }
+  .category-reference .category-campaign[data-collection="rape-huni-kuin"] img {
+    object-position: 68% center;
+  }
   .category-reference .category-campaign[data-collection="rape-apurina"] img {
     object-position: 74% center;
   }
