@@ -194,6 +194,15 @@
   .category-reference .category-campaign img {
     object-position: 62% center;
   }
+  .category-reference .category-campaign[data-collection="rape-katukina"] img {
+    object-position: 81% center;
+  }
+  .category-reference .category-campaign[data-collection="rape-kuntanawa"] img {
+    object-position: 75% center;
+  }
+  .category-reference .category-campaign[data-collection="rape-matses"] img {
+    object-position: 75% center;
+  }
   .category-reference .category-campaign[data-collection="rape-arara"] img {
     object-position: 69% center;
   }
