@@ -30,7 +30,6 @@ html .shell {
   min-width: 0;
   overflow: hidden;
   margin: 0;
-  background: #000;
   color: var(--white);
   text-align: center;
   text-wrap: balance;
@@ -81,7 +80,7 @@ html .shell {
 }
 html .site-note {
   padding: 0;
-  background: #000;
+  background: var(--urucum);
   color: var(--warm-white);
   border: 0;
   letter-spacing: 0;
@@ -728,11 +727,8 @@ html .footer-top {
   .heritage-strip { padding-inline: var(--layout-gutter); }
   .shipping-tools {
     padding: 5px var(--layout-gutter);
-    background: var(--soft);
-    color: var(--muted);
   }
   .shipping-tools::before { content: none; }
-  .site-note .shipping-tools a:hover { color: var(--ink); }
   html .site-header {
     height: 138px;
     display: grid;
