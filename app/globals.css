@@ -2348,6 +2348,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
 }
 .category-campaign.page-banner::after {
   border-width: 3px;
+  box-shadow: 0 0 4px 1px rgb(0 0 0 / 28%);
 }
 
 .page-banner,
