@@ -115,7 +115,7 @@
   align-items: center;
   margin-block-end: clamp(20px, 2vw, 32px);
   border-radius: var(--radius-card);
-  background: var(--support-soft);
+  background: #49533d;
   isolation: isolate;
   overflow: hidden;
 }
@@ -138,12 +138,11 @@
   object-fit: cover;
 }
 .category-reference .category-campaign-copy {
-  width: 65%;
+  width: 48%;
   padding: clamp(24px, 3vw, 44px) var(--page-banner-pad-x);
   overflow-wrap: anywhere;
 }
 .category-reference .category-campaign h2 {
-  color: var(--charcoal);
   font-family: var(--font-display);
   font-size: clamp(1.625rem, 3.1vw, 2.875rem);
   line-height: 1.12;
@@ -151,7 +150,7 @@
   text-wrap: balance;
   margin: 0;
 }
-.category-reference .category-campaign[data-collection] :is(h2, p) {
+.category-reference .category-campaign :is(h2, p) {
   color: var(--white);
 }
 .category-campaign-cta {
@@ -179,8 +178,13 @@
 .category-reference .category-campaign p {
   font-size: var(--text-lead);
   line-height: 1.5;
-  max-width: 65ch;
+  max-width: 32ch;
   margin: 12px 0 0;
+}
+@media (min-width: 901px) {
+  .category-reference .category-campaign p {
+    max-width: 55ch;
+  }
 }
 @media (max-width: 640px) {
   .category-reference .category-campaign {
@@ -190,6 +194,9 @@
   .category-reference .category-campaign img {
     object-position: 62% center;
   }
+  .category-reference .category-campaign[data-collection="rape-apurina"] img {
+    object-position: 74% center;
+  }
   .category-reference .category-campaign[data-collection="sacred-incense"] img {
     object-position: 68% center;
   }
@@ -197,13 +204,9 @@
     object-position: 65% center;
   }
   .category-reference .category-campaign-copy {
-    width: 49%;
+    width: 45%;
     box-sizing: border-box;
     padding: 18px 6px 18px 16px;
-  }
-  .category-reference .category-campaign-copy:only-child {
-    width: 100%;
-    padding-right: 16px;
   }
   .category-reference .category-campaign h2 {
     font-size: clamp(1.0625rem, 4.5vw, 1.375rem);
