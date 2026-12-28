@@ -194,6 +194,19 @@
   .category-reference .category-campaign img {
     object-position: 62% center;
   }
+  .category-reference .category-campaign[data-collection="kambo-stock"] img,
+  .category-reference .category-campaign[data-collection="body-care"] img {
+    object-position: 74% center;
+  }
+  .category-reference .category-campaign[data-collection="superfoods"] img {
+    object-position: 82% center;
+  }
+  .category-reference .category-campaign[data-collection="jambu-and-chilcuague"] img {
+    object-position: 79% center;
+  }
+  .category-reference .category-campaign[data-collection="tinctures-tonics"] img {
+    object-position: 72% center;
+  }
   .category-reference .category-campaign[data-collection="ashes"] {
     min-height: min(42vw, 250px);
   }
