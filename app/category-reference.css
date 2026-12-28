@@ -194,6 +194,26 @@
   .category-reference .category-campaign img {
     object-position: 62% center;
   }
+  .category-reference .category-campaign[data-collection="ashes"] {
+    min-height: min(42vw, 250px);
+  }
+  .category-reference .category-campaign[data-collection="ashes"] img {
+    object-position: 82% center;
+  }
+  .category-reference .category-campaign[data-collection="ashes"] .category-campaign-copy {
+    width: 40%;
+    padding: 10px 4px 10px 12px;
+  }
+  .category-reference .category-campaign[data-collection="sananga-drops"] img {
+    object-position: 79% center;
+  }
+  .category-reference .category-campaign[data-collection="mapacho-juices"] img,
+  .category-reference .category-campaign[data-collection="tabaco-powders"] img {
+    object-position: 81% center;
+  }
+  .category-reference .category-campaign[data-collection="rape-kits-and-sets"] img {
+    object-position: 83% center;
+  }
   .category-reference .category-campaign[data-collection="rape-katukina"] img {
     object-position: 81% center;
   }
@@ -251,6 +271,39 @@
     font-size: var(--text-ui);
     line-height: 1.4;
     margin: 5px 0 0;
+  }
+}
+@media (max-width: 379px) {
+  .category-reference .category-campaign[data-collection="sananga-drops"],
+  .category-reference .category-campaign[data-collection="mapacho-juices"],
+  .category-reference .category-campaign[data-collection="tabaco-powders"] {
+    min-height: 50vw;
+  }
+  .category-reference .category-campaign[data-collection="tabaco-powders"] h2 {
+    font-size: 1rem;
+  }
+  .category-reference .category-campaign[data-collection="sananga-drops"] .category-campaign-copy,
+  .category-reference .category-campaign[data-collection="mapacho-juices"] .category-campaign-copy,
+  .category-reference .category-campaign[data-collection="tabaco-powders"] .category-campaign-copy,
+  .category-reference .category-campaign[data-collection="rape-kits-and-sets"] .category-campaign-copy {
+    width: 47%;
+    padding: 12px 4px 12px 12px;
+  }
+  .category-reference .category-campaign[data-collection="ashes"] p,
+  .category-reference .category-campaign[data-collection="sananga-drops"] p,
+  .category-reference .category-campaign[data-collection="mapacho-juices"] p,
+  .category-reference .category-campaign[data-collection="tabaco-powders"] p,
+  .category-reference .category-campaign[data-collection="rape-kits-and-sets"] p {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  .category-reference .category-campaign[data-collection="rape-kits-and-sets"] img {
+    object-position: 81% center;
+  }
+}
+@media (max-width: 350px) {
+  .category-reference .category-campaign[data-collection="ashes"] h2 {
+    font-size: 0.875rem;
   }
 }
 .category-reference .category-discovery {
