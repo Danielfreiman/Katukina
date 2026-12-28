@@ -217,6 +217,19 @@
   .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) p {
     line-height: 1.25;
   }
+  .category-reference .category-campaign[data-collection="ceremonial-objects"] {
+    min-height: 39vw;
+  }
+  .category-reference .category-campaign[data-collection="ceremonial-objects"] img {
+    object-position: 83% center;
+  }
+  .category-reference .category-campaign[data-collection="ceremonial-objects"] picture::after {
+    background: linear-gradient(90deg, #211606bb, #21160699 38%, transparent 58%);
+  }
+  .category-reference .category-campaign[data-collection="ceremonial-objects"] .category-campaign-copy {
+    width: 42%;
+    padding: 10px 4px 10px 12px;
+  }
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] {
     min-height: min(45vw, 250px);
   }
@@ -242,6 +255,7 @@
   .category-reference .category-campaign[data-collection="sananga-drops"] img {
     object-position: 79% center;
   }
+  .category-reference .category-campaign[data-collection="herbal-infusions"] img,
   .category-reference .category-campaign[data-collection="mapacho-juices"] img,
   .category-reference .category-campaign[data-collection="tabaco-powders"] img {
     object-position: 81% center;
@@ -309,9 +323,13 @@
   }
 }
 @media (max-width: 379px) {
+  .category-reference .category-campaign[data-collection="herbal-infusions"] img {
+    object-position: 77% center;
+  }
   .category-reference .category-campaign[data-collection="incense-woods"] img {
     object-position: 74% center;
   }
+  .category-reference .category-campaign[data-collection="herbal-infusions"],
   .category-reference .category-campaign[data-collection="sananga-drops"],
   .category-reference .category-campaign[data-collection="mapacho-juices"],
   .category-reference .category-campaign[data-collection="tabaco-powders"] {
@@ -320,6 +338,7 @@
   .category-reference .category-campaign[data-collection="tabaco-powders"] h2 {
     font-size: 1rem;
   }
+  .category-reference .category-campaign[data-collection="herbal-infusions"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="herbs-smudges"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="sananga-drops"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="mapacho-juices"] .category-campaign-copy,
@@ -329,6 +348,7 @@
     padding: 12px 4px 12px 12px;
   }
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] p,
+  .category-reference .category-campaign[data-collection="herbal-infusions"] p,
   .category-reference .category-campaign[data-collection="herbs-smudges"] p,
   .category-reference .category-campaign[data-collection="ashes"] p,
   .category-reference .category-campaign[data-collection="sananga-drops"] p,
@@ -343,6 +363,10 @@
   }
 }
 @media (max-width: 460px) {
+  .category-reference .category-campaign[data-collection="ceremonial-objects"] p {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
   .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) h2 {
     font-size: clamp(0.875rem, 4.3vw, 1.125rem);
   }
