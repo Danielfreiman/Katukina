@@ -286,6 +286,12 @@
   .category-reference .category-campaign[data-collection="rape-kits-and-sets"] img {
     object-position: 83% center;
   }
+  .category-reference .category-campaign[data-collection="rape-katukina-blends"] img {
+    object-position: 81% center;
+  }
+  .category-reference .category-campaign[data-collection="rape-caboclo"] img {
+    object-position: 78% center;
+  }
   .category-reference .category-campaign[data-collection="rape-katukina"] img {
     object-position: 81% center;
   }
@@ -345,7 +351,15 @@
     margin: 5px 0 0;
   }
 }
+@media (min-width: 380px) and (max-width: 430px) {
+  .category-reference .category-campaign[data-collection="rape-katukina-blends"] img {
+    object-position: 76% center;
+  }
+}
 @media (max-width: 379px) {
+  .category-reference .category-campaign[data-collection="rape-katukina-blends"] img {
+    object-position: 71% center;
+  }
   .category-reference .category-campaign[data-collection="herbal-infusions"] img {
     object-position: 77% center;
   }
