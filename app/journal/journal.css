@@ -103,3 +103,7 @@
   .story-card { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
   .story-card:hover { transform: translateY(-3px); }
 }
+/* Keep the viewport on the current stories as new rows push the footer down. */
+html:has(.journal-index .journal-more) {
+  overflow-anchor: none;
+}

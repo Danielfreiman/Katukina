@@ -17,6 +17,10 @@ export function SiteFooter() {
           </a>
           <h2>Nature. Culture. Connection.</h2>
           <p>
+            Rapé specialists since 2015. We brought blends from Indigenous makers
+            in Acre, Brazil, online when they were still hard to find.
+          </p>
+          <p>
             Botanicals, incense and meaningful objects. A different way to
             discover nature.
           </p>

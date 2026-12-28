@@ -140,6 +140,19 @@
   border: 1px solid #d4e1ca;
   border-radius: var(--radius-card);
 }
+.article section.warning {
+  padding: clamp(16px, 3vw, 28px);
+  background: #fff9ed;
+  border: 1px solid #e1c897;
+  border-inline-start: 4px solid #ad6714;
+  border-radius: var(--radius-card);
+}
+.warning .noticeIcon {
+  color: #945509;
+  margin-top: .15em;
+  align-self: flex-start;
+}
+.article section.warning > h2,
 .article section[aria-labelledby*="disclaimer"] > h2 {
   display: flex;
   align-items: center;

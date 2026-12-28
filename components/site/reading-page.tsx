@@ -1,6 +1,6 @@
 import { EditorialHeader } from "./editorial-header";
 import type { ReactNode } from "react";
-import { Info } from "lucide-react";
+import { Info, TriangleAlert } from "lucide-react";
 import { ChapterIndex } from "./chapter-index";
 import styles from "./reading-page.module.css";
 
@@ -50,17 +50,22 @@ export function ReadingPage({
         )}
         <article className={styles.article} aria-label={title}>
           {children}
-          {chapters.map(({ id, title, content }) => (
-            <section key={id} aria-labelledby={id}>
-              <h2 id={id} tabIndex={-1}>
-                {id.includes("disclaimer") && (
-                  <Info className={styles.noticeIcon} aria-hidden="true" />
-                )}
-                {title}
-              </h2>
-              {content}
-            </section>
-          ))}
+          {chapters.map(({ id, title, content }) => {
+            const warning = journal && /\b(precautions?|warnings?|cautions?|contraindications?|safety|risks?|side effects?|adverse effects?)\b/i.test(title);
+            return (
+              <section key={id} aria-labelledby={id} className={warning ? styles.warning : undefined}>
+                <h2 id={id} tabIndex={-1}>
+                  {warning ? (
+                    <TriangleAlert className={styles.noticeIcon} aria-hidden="true" />
+                  ) : id.includes("disclaimer") && (
+                    <Info className={styles.noticeIcon} aria-hidden="true" />
+                  )}
+                  {title}
+                </h2>
+                {content}
+              </section>
+            );
+          })}
         </article>
       </div>
       {afterArticle}

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { PhotoCreditControl } from "./photo-credit";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
 
 type Story = {
@@ -14,7 +14,7 @@ type Story = {
   image?: string;
 };
 
-const pageSize = 6;
+const pageSize = 12;
 
 function normalize(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -25,11 +25,18 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   const [restored, setRestored] = useState(false);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(pageSize);
+  const moreButton = useRef<HTMLButtonElement>(null);
+  const appendY = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (appendY.current === null) return;
+    window.scrollTo({ top: appendY.current, behavior: "instant" });
+    appendY.current = null;
+  }, [limit]);
   useLayoutEffect(() => {
     const saved = window.history.state?.katukinaJournal;
     if (saved) {
       setQuery(saved.query);
-      setLimit(saved.limit);
+      setLimit(Math.ceil(saved.limit / pageSize) * pageSize);
       restore.current = saved;
     }
     setRestored(true);
@@ -58,6 +65,17 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   const matches = stories.filter((s) =>
     normalize([s.title, s.category, s.excerpt].join(" ")).includes(term),
   );
+  useEffect(() => {
+    const button = moreButton.current;
+    if (!restored || !button || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      appendY.current = window.scrollY;
+      setLimit(limit + pageSize);
+    }, { rootMargin: "0px 0px 400px" });
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, [restored, limit, matches.length, query]);
   return (
     <>
       <header className="journal-intro editorial-band">
@@ -99,7 +117,7 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
             <article key={story.href} className="story-card">
               {story.image && (
                 <div className="story-media">
-                  <img className="story-cover" src={story.image} alt="" />
+                  <img className="story-cover" src={story.image} alt="" loading="lazy" />
                   <PhotoCreditControl photo={story.image} />
                 </div>
               )}
@@ -124,8 +142,9 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
           <button
             type="button"
             className="journal-more"
+            ref={moreButton}
             aria-controls="journal-stories"
-            onClick={() => setLimit((current) => current + pageSize)}
+            onClick={() => setLimit(limit + pageSize)}
           >
             <ArrowDown size={16} aria-hidden="true" /> Load more
           </button>
