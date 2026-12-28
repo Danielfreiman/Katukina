@@ -14,7 +14,8 @@ type Story = {
   image?: string;
 };
 
-const pageSize = 12;
+const desktopSize = 12;
+const mobileSize = 8;
 
 function normalize(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -24,7 +25,8 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   const restore = useRef<{ href: string; y: number } | null>(null);
   const [restored, setRestored] = useState(false);
   const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(pageSize);
+  const [pageSize, setPageSize] = useState(desktopSize);
+  const [limit, setLimit] = useState(desktopSize);
   const moreButton = useRef<HTMLButtonElement>(null);
   const appendY = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -34,12 +36,22 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   }, [limit]);
   useLayoutEffect(() => {
     const saved = window.history.state?.katukinaJournal;
+    const compact = window.matchMedia("(max-width: 880px)");
+    const size = compact.matches ? mobileSize : desktopSize;
+    setPageSize(size);
+    setLimit(saved ? Math.ceil(saved.limit / size) * size : size);
+    function resize() {
+      const next = compact.matches ? mobileSize : desktopSize;
+      setPageSize(next);
+      setLimit(current => current <= desktopSize ? next : Math.ceil(current / next) * next);
+    }
+    compact.addEventListener("change", resize);
     if (saved) {
       setQuery(saved.query);
-      setLimit(Math.ceil(saved.limit / pageSize) * pageSize);
       restore.current = saved;
     }
     setRestored(true);
+    return () => compact.removeEventListener("change", resize);
   }, []);
   useLayoutEffect(() => {
     if (!restored || !restore.current) return;
@@ -67,7 +79,7 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
   );
   useEffect(() => {
     const button = moreButton.current;
-    if (!restored || !button || !("IntersectionObserver" in window)) return;
+    if (pageSize !== desktopSize || !restored || !button || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       appendY.current = window.scrollY;
@@ -75,7 +87,7 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
     }, { rootMargin: "0px 0px 400px" });
     observer.observe(button);
     return () => observer.disconnect();
-  }, [restored, limit, matches.length, query]);
+  }, [restored, limit, matches.length, query, pageSize]);
   return (
     <>
       <header className="journal-intro editorial-band">

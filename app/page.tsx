@@ -1,4 +1,5 @@
 import { publicImageUrl } from "@/lib/public-image";
+import { sharedJournalPhoto } from "./journal/shared-photo";
 import { RitualArt } from "@/components/home/ritual-art";
 import { getRitualArt } from "@/lib/ritual-art";
 import { productPath } from "@/lib/commerce/public-paths";
@@ -270,17 +271,17 @@ export default async function Home() {
           </div>
           <ul className="home-journal-stories">
             {[
-              { href: "/journal/yawanawa", title: "Yawanawá", category: "Indigenous peoples", image: "/images/home/journal/yawanawa-1.webp",
+              { slug: "yawanawa", title: "Yawanawá", category: "Indigenous peoples", fallback: "/images/home/journal/yawanawa-1.webp",
                 excerpt: "The Yawanawa hold a sacred bond with the forest and its plant medicines." },
-              { href: "/journal/bobinsana", title: "Bobinsana", category: "Plants", image: "/images/forest.jpg",
+              { slug: "bobinsana", title: "Bobinsana", category: "Plants",
                 excerpt: "The teachings of Bobinsana are said to come in the form of songs, subtle voices, and inner visions." },
-              { href: "/journal/kaxinawa", title: "Huni Kuin (Kaxinawá)", category: "Indigenous peoples", image: "/images/home/journal/kaxinawa-1.webp",
+              { slug: "kaxinawa", title: "Huni Kuin (Kaxinawá)", category: "Indigenous peoples", fallback: "/images/home/journal/kaxinawa-1.webp",
                 excerpt: "The use of traditional songs and stories passed down from elders plays a critical role in language education." },
             ].map((story) => (
-                <li key={story.href}>
-                  <Link href={story.href}>
+                <li key={story.slug}>
+                  <Link href={`/journal/${story.slug}`}>
                     <span className="home-journal-photo">
-                      <img src={story.image} alt="" loading="lazy" />
+                      <img src={sharedJournalPhoto(story.slug) ?? story.fallback ?? "/images/forest.jpg"} alt="" loading="lazy" />
                     </span>
                     <div className="home-journal-story-copy">
                       <small>{story.category}</small>
