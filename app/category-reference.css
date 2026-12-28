@@ -204,6 +204,41 @@
     width: 40%;
     padding: 10px 4px 10px 12px;
   }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) {
+    min-height: 36vw;
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) img {
+    object-position: 89% center;
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) .category-campaign-copy {
+    width: 42%;
+    padding: 8px 2px 8px 12px;
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) p {
+    line-height: 1.25;
+  }
+  .category-reference .category-campaign[data-collection="incense-sticks-collection"] {
+    min-height: min(45vw, 250px);
+  }
+  .category-reference .category-campaign[data-collection="incense-sticks-collection"] img {
+    object-position: 81% center;
+  }
+  .category-reference .category-campaign[data-collection="incense-sticks-collection"] .category-campaign-copy {
+    width: 43%;
+    padding: 10px 4px 10px 12px;
+  }
+  .category-reference .category-campaign[data-collection="herbs-smudges"] {
+    min-height: min(43vw, 250px);
+  }
+  .category-reference .category-campaign[data-collection="herbs-smudges"] img {
+    object-position: 70% center;
+  }
+  .category-reference .category-campaign[data-collection="herbs-smudges"] picture::after {
+    background: linear-gradient(90deg, #211606bb, #21160688 38%, transparent 59%);
+  }
+  .category-reference .category-campaign[data-collection="incense-woods"] img {
+    object-position: 78% center;
+  }
   .category-reference .category-campaign[data-collection="sananga-drops"] img {
     object-position: 79% center;
   }
@@ -274,6 +309,9 @@
   }
 }
 @media (max-width: 379px) {
+  .category-reference .category-campaign[data-collection="incense-woods"] img {
+    object-position: 74% center;
+  }
   .category-reference .category-campaign[data-collection="sananga-drops"],
   .category-reference .category-campaign[data-collection="mapacho-juices"],
   .category-reference .category-campaign[data-collection="tabaco-powders"] {
@@ -282,6 +320,7 @@
   .category-reference .category-campaign[data-collection="tabaco-powders"] h2 {
     font-size: 1rem;
   }
+  .category-reference .category-campaign[data-collection="herbs-smudges"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="sananga-drops"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="mapacho-juices"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="tabaco-powders"] .category-campaign-copy,
@@ -289,6 +328,8 @@
     width: 47%;
     padding: 12px 4px 12px 12px;
   }
+  .category-reference .category-campaign[data-collection="incense-sticks-collection"] p,
+  .category-reference .category-campaign[data-collection="herbs-smudges"] p,
   .category-reference .category-campaign[data-collection="ashes"] p,
   .category-reference .category-campaign[data-collection="sananga-drops"] p,
   .category-reference .category-campaign[data-collection="mapacho-juices"] p,
@@ -299,6 +340,30 @@
   }
   .category-reference .category-campaign[data-collection="rape-kits-and-sets"] img {
     object-position: 81% center;
+  }
+}
+@media (max-width: 460px) {
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) h2 {
+    font-size: clamp(0.875rem, 4.3vw, 1.125rem);
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) p {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 379px) {
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) {
+    background: #635010;
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) picture {
+    top: auto;
+    height: 40vw;
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) picture::after {
+    background: linear-gradient(#635010, transparent 11%);
+  }
+  .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) .category-campaign-copy {
+    width: 100%;
+    padding: 14px 16px 41vw;
   }
 }
 @media (max-width: 350px) {
