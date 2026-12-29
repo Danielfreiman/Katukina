@@ -453,10 +453,20 @@ html .product-grid-v2 .product-photo img {
 html .product-grid-v2 .product-info {
   padding: 12px 12px 0;
 }
-html .product-grid-v2 .product-info h3 {
-  font: 600 0.9375rem/1.45 var(--font-body);
-  min-height: 2.9em;
-  margin: 0 0 6px;
+html .rh-product .rh-product-name,
+html .product-grid-v2 .product-card .product-info h3 {
+  font: 650 1.0625rem/1.28 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  min-height: 2.56em;
+  margin: 0 0 8px;
+}
+@media (max-width: 540px) {
+  html .rh-product .rh-product-name,
+  html .product-grid-v2 .product-card .product-info h3 {
+    font-size: 1rem;
+  }
 }
 html .catalog-results .product-card-action,
 html .catalog-results .purchase-actions {

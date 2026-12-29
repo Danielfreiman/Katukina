@@ -561,21 +561,24 @@ em.mh-hero-rape-title {
   flex-direction: column;
   padding-top: 13px;
 }
-.rh-product-name {
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0;
-  text-wrap: initial;
-  min-height: 2.9em;
-  margin: 0 0 6px;
-}
 .rh-product-name a {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+}
+/* Align prices even when one product name needs an extra line. */
+@supports (grid-template-rows: subgrid) {
+  .rh-product-track {
+    row-gap: 0;
+  }
+  .rh-product-track .rh-product,
+  .rh-product-track .rh-product-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .rh-product-track .rh-product { grid-row: 1 / span 5; }
+  .rh-product-track .rh-product-details { grid-row: 2 / span 4; }
+  .rh-product-track .rh-product-purchase { grid-row: 4; }
 }
 .rh-product-meta {
   font-size: 0.75rem;
@@ -1170,9 +1173,6 @@ em.mh-hero-rape-title {
 .mh-arrivals-grid .rh-product-photo {
   aspect-ratio: 1.1;
 }
-.mh-arrivals-grid .rh-product-name {
-  font-size: 0.875rem;
-}
 .mh-arrivals-grid .rh-product-cta {
   min-height: 32px;
   font-size: 0.75rem;
@@ -1523,9 +1523,6 @@ em.mh-hero-rape-title {
   .rh-tab-products:not([hidden]) {
     grid-auto-columns: calc((100% - 14px) / 2);
     gap: 14px;
-  }
-  .rh-product-name {
-    font-size: 0.875rem;
   }
   .rh-product-price {
     font-size: 0.9375rem;

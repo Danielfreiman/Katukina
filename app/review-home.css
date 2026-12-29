@@ -116,7 +116,7 @@
 }
 .review-story-gifts {
   display: grid;
-  grid-template-columns: 3fr 2fr;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 24px;
 }
 .review-story-gifts a {
@@ -126,19 +126,37 @@
   text-decoration: none;
   background: #f7f7f2;
 }
-.review-story-gifts a span {
-  text-decoration: underline;
-  font-weight: 600;
+.roots-teaser { display: none; }
+.review-story-gifts .review-story {
+  --inset: clamp(20px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 var(--inset) var(--inset);
+  overflow: hidden;
+}
+.roots-photo {
+  align-self: stretch;
+  flex: 1 0 clamp(150px, 14vw, 220px);
+  margin: 0 calc(-1 * var(--inset)) 10px;
+  background: url("/images/about/cover.webp") center 54% / cover;
+}
+.review-story :is(h2, p), .roots-teaser :is(h2, p) { margin: 0; }
+.review-story p { line-height: 1.5; }
+.review-story .mh-button { margin-top: 6px; }
+:is(.review-story, .roots-teaser):is(:hover, :focus-visible) .mh-button {
+  background: var(--primary-hover);
 }
 .review-story-gifts .review-gift {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  align-self: center;
+  align-self: stretch;
   container-type: inline-size;
   width: 100%;
-  aspect-ratio: 1;
+  min-height: min(37vw, 566px);
   padding: clamp(20px, 2vw, 28px);
   color: var(--warm-white);
   background: var(--leaf) url("/images/home/giftshop-banner/giftshop-desktop.webp")
@@ -192,8 +210,17 @@
   .review-story-gifts {
     grid-template-columns: 1fr;
   }
-  .review-story-gifts .review-gift {
-    order: -1;
+  .review-story-gifts .review-story { display: none; }
+  .review-story-gifts .review-gift { aspect-ratio: 1; }
+  .modern-home .roots-teaser {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 22px;
+    background: var(--warm-white);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
   }
 }
 @media (max-width: 360px) {

@@ -27,6 +27,7 @@ import "./modern-home.css";
 import "./review-home.css";
 
 export const dynamic = "force-dynamic";
+const rootsOpening = "Our work with sacred plants began in 1999.";
 const campaigns = [
   [
     "02",
@@ -218,6 +219,11 @@ export default async function Home() {
           products={featuredCards}
         />
       </div>
+      <Link href="/about" className="mh-wrap roots-teaser">
+        <h2>Our Roots</h2>
+        <p>{rootsOpening}</p>
+        <span className="mh-button mh-button-primary">Read Our Story</span>
+      </Link>
       <div className="mh-wrap">
         <Link
           className="mh-banner mh-banner-incense mh-banner-artwork-layout"
@@ -243,14 +249,19 @@ export default async function Home() {
       </div>
       <section className="mh-wrap review-story-gifts">
         <Link href="/about" className="review-story">
-          <h2>How we began</h2>
+          <span className="roots-photo" aria-hidden="true" />
+          <h2>Our Roots</h2>
+          <p>{rootsOpening}</p>
           <p>
-            Our work with plants goes back to 1999. In 2015, we opened
-            Katukina.com, one of the first shops to offer Rapé online. We began
-            with small batches from Indigenous communities in Acre, Brazil. Our
-            name honours the Katukina people.
+            In 2015, we opened Katukina.com, the world’s first dedicated Rapé
+            platform, with a rich and varied collection of Rapé prepared in small
+            batches by Indigenous communities in Acre, Brazil.
           </p>
-          <span>Read Our Story</span>
+          <p>
+            We chose our name in honour of the Katukina people, among the first
+            in the region to share their sacred medicines with the wider world.
+          </p>
+          <span className="mh-button mh-button-primary">Read Our Story</span>
         </Link>
         <Link href="/collections/giftshop" className="review-gift">
           <h2>Giftshop</h2>
