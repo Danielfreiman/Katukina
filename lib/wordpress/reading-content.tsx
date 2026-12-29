@@ -134,6 +134,47 @@ function* blocks(nodes: Node[]): Generator<Node> {
   }
 }
 
+// Legacy articles without section markup. Match prose so photos can move freely.
+const journalSections: Record<string, [string, string][]> = {
+  sieve: [
+    ["When preparing powders", "Preparing the powder"],
+    ["To support this level", "Choosing a mesh size"],
+    ["When sieving,", "Sieving technique"],
+    ["For more guidance", "Related guides"],
+  ],
+  "how-to-cut-tabaco": [
+    ["Start with a fresh roll", "Cutting the roll"],
+    ["Finding the ideal moisture", "Moisture and consistency"],
+  ],
+  fernandoproject: [
+    ["First of all this house", "The house in the forest"],
+    ["My motivation to construct", "Fernando’s motivation"],
+    ["Autonomy is", "Autonomy for the Katukina"],
+  ],
+};
+
+function journalBlocks(nodes: Node[], slug: string) {
+  const sections = journalSections[slug];
+  if (!sections && slug !== "rape") return nodes;
+  return nodes.flatMap((node): Node[] => {
+    if (!("tagName" in node) || node.tagName !== "p") return [node];
+    const [lead, separator, ...body] = node.childNodes;
+    // The Rapé article places its headings inside the first paragraph.
+    if (
+      slug === "rape" &&
+      lead && "tagName" in lead && ["b", "strong"].includes(lead.tagName) &&
+      separator && "tagName" in separator && separator.tagName === "br" &&
+      body.length
+    ) {
+      return [{ ...lead, tagName: "h2", nodeName: "h2" }, { ...node, childNodes: body }];
+    }
+    const text = headingText(node).trim();
+    const match = sections?.find(([start]) => text.startsWith(start));
+    if (!match) return [node];
+    return [...parseFragment(`<h2>${match[1]}</h2>`).childNodes, node];
+  });
+}
+
 const pataxoHeadings = new Set([
   "Cultural and Spiritual Identity",
   "Land and Environmental Stewardship",
@@ -162,7 +203,8 @@ export function readingContent(
   products?: Map<string, string>,
   cover?: ReactNode,
 ) {
-  const nodes = Array.from(blocks(parseFragment(html).childNodes));
+  const blocksList = Array.from(blocks(parseFragment(html).childNodes));
+  const nodes = postSlug ? journalBlocks(blocksList, postSlug) : blocksList;
   if (postSlug) {
     function resolveLinks(nodes: Node[]) {
       for (const node of nodes) {
