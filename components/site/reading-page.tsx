@@ -1,10 +1,10 @@
 import { EditorialHeader } from "./editorial-header";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Info, TriangleAlert } from "lucide-react";
 import { ChapterIndex } from "./chapter-index";
 import styles from "./reading-page.module.css";
 
-export type ReadingChapter = { id: string; title: string; content: ReactNode };
+export type ReadingChapter = { id: string; title: string; content: ReactNode; before?: ReactNode[] };
 
 type Props = {
   title: string;
@@ -50,10 +50,12 @@ export function ReadingPage({
         )}
         <article className={styles.article} aria-label={title}>
           {children}
-          {chapters.map(({ id, title, content }) => {
+          {chapters.map(({ id, title, content, before }) => {
             const warning = journal && /\b(precautions?|warnings?|cautions?|contraindications?|safety|risks?|side effects?|adverse effects?)\b/i.test(title);
             return (
-              <section key={id} aria-labelledby={id} className={warning ? styles.warning : undefined}>
+              <Fragment key={id}>
+              {before}
+              <section aria-labelledby={id} className={warning ? styles.warning : undefined}>
                 <h2 id={id} tabIndex={-1}>
                   {warning ? (
                     <TriangleAlert className={styles.noticeIcon} aria-hidden="true" />
@@ -64,6 +66,7 @@ export function ReadingPage({
                 </h2>
                 {content}
               </section>
+              </Fragment>
             );
           })}
         </article>

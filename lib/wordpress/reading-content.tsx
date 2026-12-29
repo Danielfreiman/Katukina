@@ -381,7 +381,14 @@ export function readingContent(
     chapters.push({ id, title: heading.title, content });
   });
   // Space unanchored photos through the prose, leaving text after the last one.
+  const rusticaWarning = postSlug === "rustica"
+    ? chapters.find(({ id }) => id === "chapter-warnings-and-considerations")
+    : undefined;
   for (let i = figures.length - 1; i >= 0; i--) {
+    if (rusticaWarning && figures[i] === cover) {
+      rusticaWarning.before = [cover];
+      continue;
+    }
     const position = Math.max(
       0,
       Math.round(((i + 1) * paragraphs.length) / (figures.length + 1)) - 1,
