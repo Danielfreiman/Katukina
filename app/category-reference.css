@@ -281,6 +281,9 @@
   .category-reference .category-campaign[data-collection="sananga-drops"] img {
     object-position: 79% center;
   }
+  .category-reference .category-campaign[data-collection="sananga-root-bark"] img {
+    object-position: 69% center;
+  }
   .category-reference .category-campaign[data-collection="herbal-infusions"] img,
   .category-reference .category-campaign[data-collection="mapacho-juices"] img,
   .category-reference .category-campaign[data-collection="tabaco-powders"] img {
@@ -371,6 +374,7 @@
   }
   .category-reference .category-campaign[data-collection="herbal-infusions"],
   .category-reference .category-campaign[data-collection="sananga-drops"],
+  .category-reference .category-campaign[data-collection="sananga-root-bark"],
   .category-reference .category-campaign[data-collection="mapacho-juices"],
   .category-reference .category-campaign[data-collection="tabaco-powders"] {
     min-height: 50vw;
@@ -381,6 +385,7 @@
   .category-reference .category-campaign[data-collection="herbal-infusions"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="herbs-smudges"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="sananga-drops"] .category-campaign-copy,
+  .category-reference .category-campaign[data-collection="sananga-root-bark"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="mapacho-juices"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="tabaco-powders"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="rape-kits-and-sets"] .category-campaign-copy {
@@ -392,6 +397,7 @@
   .category-reference .category-campaign[data-collection="herbs-smudges"] p,
   .category-reference .category-campaign[data-collection="ashes"] p,
   .category-reference .category-campaign[data-collection="sananga-drops"] p,
+  .category-reference .category-campaign[data-collection="sananga-root-bark"] p,
   .category-reference .category-campaign[data-collection="mapacho-juices"] p,
   .category-reference .category-campaign[data-collection="tabaco-powders"] p,
   .category-reference .category-campaign[data-collection="rape-kits-and-sets"] p {
@@ -437,6 +443,7 @@
 }
 .category-reference .category-discovery {
   display: flex;
+  justify-content: safe center;
   gap: 12px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -485,7 +492,7 @@
 .category-reference .category-discovery-photo {
   display: grid;
   place-items: center;
-  width: min(100%, 76px);
+  width: min(100%, 84px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--white);
@@ -497,6 +504,22 @@
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .category-reference .category-discovery > a {
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+  .category-reference .category-discovery-photo {
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .category-reference .category-discovery:not([data-dragging]) > a:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 8px -5px rgb(41 44 39 / 38%);
+  }
+  .category-reference .category-discovery:not([data-dragging]) > a:is(:hover, :focus-visible) .category-discovery-photo {
+    transform: scale(1.08);
+  }
 }
 .category-reference .catalog-results-toolbar {
   margin-bottom: 16px;
@@ -595,7 +618,7 @@
     gap: 12px;
   }
   .category-reference .category-discovery-photo {
-    width: 64px;
+    width: 72px;
   }
   .category-reference .category-subscribe {
     grid-template-columns: auto minmax(0, 1fr);

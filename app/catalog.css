@@ -68,11 +68,14 @@
   align-items: start;
 }
 .catalog-sidebar {
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
   border-radius: 0;
   padding: 20px;
   position: sticky;
   top: calc(var(--header-height) + 24px);
+  max-height: calc(100dvh - var(--header-height) - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .catalog-sidebar h2 {
   font-size: var(--text-ui);
@@ -1274,12 +1277,6 @@
 .catalog-intro h1 {
   font-size: clamp(1.875rem, 3.2vw, 2.75rem);
   margin: 8px 0 12px;
-}
-.catalog-sidebar {
-  border: 0;
-  border-radius: 0;
-  position: static;
-  border-right: 1px solid var(--line);
 }
 .category-list {
   padding-bottom: 22px;
