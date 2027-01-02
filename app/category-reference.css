@@ -231,7 +231,7 @@
   }
   .category-reference .category-campaign[data-collection="ashes"] .category-campaign-copy {
     width: 40%;
-    padding: 10px 4px 10px 12px;
+    padding-bottom: 10px;
   }
   .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) {
     min-height: 36vw;
@@ -241,7 +241,7 @@
   }
   .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) .category-campaign-copy {
     width: 42%;
-    padding: 8px 2px 8px 12px;
+    padding-bottom: 8px;
   }
   .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) p {
     line-height: 1.25;
@@ -257,7 +257,7 @@
   }
   .category-reference .category-campaign[data-collection="ceremonial-objects"] .category-campaign-copy {
     width: 42%;
-    padding: 10px 4px 10px 12px;
+    padding-bottom: 10px;
   }
   .category-reference .category-campaign[data-collection="raw-tabaco"],
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] {
@@ -265,7 +265,7 @@
   }
   .category-reference .category-campaign[data-collection="raw-tabaco"] .category-campaign-copy {
     width: 47%;
-    padding: 12px 4px 12px 12px;
+    padding-bottom: 12px;
   }
   .category-reference .category-campaign[data-collection="raw-tabaco"] p {
     font-size: clamp(0.75rem, 3.2vw, 0.875rem);
@@ -277,7 +277,7 @@
   }
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] .category-campaign-copy {
     width: 43%;
-    padding: 10px 4px 10px 12px;
+    padding-bottom: 10px;
   }
   .category-reference .category-campaign[data-collection="herbs-smudges"] {
     min-height: min(43vw, 250px);
@@ -355,9 +355,10 @@
     object-position: 65% center;
   }
   .category-reference .category-campaign-copy {
+    --campaign-inset: clamp(16px, 5vw, 20px);
     width: 45%;
     box-sizing: border-box;
-    padding: 18px 6px 18px 16px;
+    padding: var(--campaign-inset) 0 18px var(--campaign-inset);
   }
   .category-reference .category-campaign h2 {
     font-size: clamp(1.0625rem, 4.5vw, 1.375rem);
@@ -404,7 +405,7 @@
   .category-reference .category-campaign[data-collection="tabaco-powders"] .category-campaign-copy,
   .category-reference .category-campaign[data-collection="rape-kits-and-sets"] .category-campaign-copy {
     width: 47%;
-    padding: 12px 4px 12px 12px;
+    padding-bottom: 12px;
   }
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] p,
   .category-reference .category-campaign[data-collection="herbal-infusions"] p,
@@ -447,7 +448,8 @@
   }
   .category-reference .category-campaign:is([data-collection="floral-waters"], [data-collection="oils-aromatics"]) .category-campaign-copy {
     width: 100%;
-    padding: 14px 16px 41vw;
+    padding-bottom: 41vw;
+    padding-right: var(--campaign-inset);
   }
 }
 @media (max-width: 350px) {
