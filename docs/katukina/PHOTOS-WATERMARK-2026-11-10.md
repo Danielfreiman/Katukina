@@ -30,7 +30,7 @@ O cache histórico de importação não foi reimportado. Não executar importaç
 ## Verificação
 
 Recibos privados: `preflight.json`, `verification.json` e `http-verification.json` no lote.
-Checagem visual reproduzível: `output/playwright/check-watermark-photos.js`.
+Checagem visual com Playwright em [scripts/check-watermark-photos.js](../../scripts/check-watermark-photos.js).
 As alterações de layout preexistentes foram preservadas.
 
 Resultados executados:

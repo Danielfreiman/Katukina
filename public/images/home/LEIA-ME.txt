@@ -1,28 +1,13 @@
-ATUALIZAÇÃO VIGENTE EM 16/11/2026
+KATUKINA | HOME | 02/01/2027
 
-Hero moderno: hero-slider/
-Desktop: 2400 x 900 px. Celular: 1080 x 1350 px. Sempre WebP.
-Nomes e composição em hero-slider/LEIA-ME.md.
-Cards abaixo do hero: promotion-cards/ (1600 x 900 px, WebP).
-Os registros abaixo descrevem versões anteriores, preservadas.
+Carrossel — hero-slider/desktop e hero-slider/mobile
+Categorias — shop-by-category/desktop e shop-by-category/mobile
+Ritual — ritual-banner
+Our Roots — ../about/cover.webp
+Gift Shop — giftshop-banner/giftshop-desktop.webp
+Conexão Ancestral — conexao-ancestral
+Journal — journal
 
-HOME - ORIENTACAO VIGENTE EM 11/11/2026
-
-Banners atuais da primeira dobra: banners/
-2400 x 1800 px, 4:3, WebP, sRGB. Mesmo arquivo desktop/celular.
-  discover-katukina.webp
-  tepi-kuripe.webp
-  sacred-incense.webp
-Guia completo: docs/katukina/BANNERS.md.
-
-Pastas antigas hero-01/, hero-02/, hero-03/ e collections-banner/ removidas.
-Backup fora do site em Katukina.com/.local-backups/banners-antigos-<data-hora>/.
-Fotos ainda usadas nos cards editoriais estao em public/images/editorial/.
-
-collection/, journal/, category-band/, category-cards/:
-preparacao de secoes anteriores, preservada como historico.
-Confirmar o uso atual no codigo antes de produzir artes para essas pastas.
-A home vigente usa icones nas categorias e forest.jpg no banner institucional.
-
-Mestres: Katukina.com/Assets Site/Banners/Home/ (fora da pasta publica).
-Nunca colocar PSD, AI, documentos privados ou backups em public/.
+As coleções usam ../collections/banners/desktop nos dois tamanhos de tela.
+Consulte docs/katukina/BANNERS.md no projeto para medidas e orientações de recorte.
+Guarde PSDs, arquivos de trabalho e cópias de segurança fora de public.

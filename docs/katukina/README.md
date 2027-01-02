@@ -1,5 +1,7 @@
 # Discovery Katukina
 
+**02/01/2027 · Versão única da vitrine.** A pedido de Danilo, o projeto mantém o layout atual. As versões para comparação e os comandos de alternância foram retirados. O [guia de banners](BANNERS.md) identifica as pastas em uso. O registro da limpeza e os arquivos de restauração ficam em Katukina.com/.local-backups/limpeza-2027-01-02/, fora da aplicação.
+
 **16/12/2026 · Revisão da vitrine.** Página inicial, categorias, busca, compra e textos originais foram revisados no ambiente local. [Entregas, testes e pendências](REVISAO-VITRINE-2026-12-16.md)
 
 **09/12/2026 · Banner do Journal.** O responsável solicitou centralizar o símbolo, o título, a descrição e o campo de busca na abertura de `/journal`.
@@ -360,7 +362,7 @@ Remoção do pattern em 2026-11-16 — **CONFIRMADO por Danilo:** fundos lisos n
 
 Paleta oficial e identidade xamânica em 2026-11-16 — **CONFIRMADO por Danilo:** manter a estrutura moderna e aplicar as seis cores oficiais em toda a vitrine. Grafismo original reutilizado; visual antigo preservado. Direção vigente em [PALETTE.md](PALETTE.md) e implementação/validação em [Modern Storefront](MODERN-STOREFRONT-2026-11-16.md).
 
-Alternância de visual em 2026-11-16 — **CONFIRMADO por Danilo:** preservar as versões antiga e nova para comparação. Comandos e limites em [Alternar o visual](../../visual-versions/README.md); validação da reversão em [Modern Storefront](MODERN-STOREFRONT-2026-11-16.md). O novo permanece ativo.
+Alternância de visual em 2026-11-16 — Comparação encerrada em 02/01/2027. [Registro histórico](MODERN-STOREFRONT-2026-11-16.md).
 
 **Entradas atuais:** [guia geral do projeto](../PROJECT_GUIDE.md), [mapa das pastas](../PROJECT_STRUCTURE.md), [inventário de todos os documentos](../PROJECT_INVENTORY.md) e [produção dos banners 4:3](BANNERS.md). As entregas datadas abaixo preservam o histórico; não substituem o guia vigente dos banners.
 

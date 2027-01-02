@@ -19,26 +19,19 @@ export async function CategoryCampaign({ category }: { category: Category }) {
     ? `${bannerSlugs[category.slug] ?? category.slug}.webp`
     : null;
   const copy = getCollectionBannerCopy(category);
-  const [desktop, mobile, shipiboBanner] = await Promise.all([
+  const [desktop, shipiboBanner] = await Promise.all([
     bannerFile &&
       publicImageUrl(`/images/collections/banners/desktop/${bannerFile}`),
-    bannerFile &&
-      publicImageUrl(`/images/collections/banners/mobile/${bannerFile}`),
     category.slug === "shipibo-art" &&
       publicImageUrl("/images/collections/banners/desktop/shipibo-art-collection.webp"),
   ]);
   const name = plainText(category.name);
-  const banner = shipiboBanner || desktop || mobile;
+  const banner = shipiboBanner || desktop;
   return (
     <section className="category-campaign page-banner" data-collection={banner ? category.slug : undefined} aria-label={`${name} collection`}>
       {banner && (
         <picture>
-          <img
-            src={banner}
-            alt=""
-            width={desktop ? 2880 : 1080}
-            height={desktop ? 640 : 1080}
-          />
+          <img src={banner} alt="" width={2880} height={640} />
         </picture>
       )}
       <div className="category-campaign-copy">

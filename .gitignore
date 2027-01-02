@@ -18,6 +18,10 @@ debug.log
 /Dashboard Katukina.html
 /dashboard/
 # Local captures, tools and generated reports are not runtime dependencies.
+/output/
+/*.log
+/.local-backups/
+/.next-preview/
 /artifacts/
 /tools/vnc/
 playwright-report/

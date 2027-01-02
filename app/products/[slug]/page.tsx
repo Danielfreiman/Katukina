@@ -2,9 +2,9 @@ import { productPath } from "@/lib/commerce/public-paths";
 import { productDescription } from "@/lib/wordpress/reading-content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowDown, BookOpen, List } from "lucide-react";
 import {
   getProduct,
-  getProducts,
   getCategories,
   getVariations,
   productName,
@@ -13,7 +13,8 @@ import { categoryTrail } from "@/lib/commerce/product";
 import { plainText } from "@/lib/wordpress/text";
 import { siteUrl } from "@/lib/config/site";
 import { ProductPurchase } from "@/components/catalog/product-purchase";
-import { ProductGrid } from "@/components/catalog/product-grid";
+import { RelatedProducts } from "@/components/catalog/related-products";
+import { firstRelatedPage, productCategories } from "@/lib/commerce/related-products";
 import { RecentlyViewed } from "@/components/catalog/recently-viewed";
 import { SearchParams, singleParam } from "@/lib/commerce/catalog-query";
 import "@/app/product-reference.css";
@@ -42,23 +43,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
     getCategories(),
     searchParams,
   ]);
-  const relatedCategory =
-    product.categories.find((c) =>
-      ["teaware", "puer-tea-accessories", "puer-teas"].includes(c.slug),
-    ) ?? product.categories[0];
-  const related = relatedCategory
-    ? await getProducts({
-        category: relatedCategory.id,
-        per_page: 4,
-        exclude: String(product.id),
-        orderby: "title",
-        order: "asc",
-      }).catch(() => null)
-    : null;
-  const trail = categoryTrail(
-    categories.find((category) => category.id === product.categories[0]?.id),
-    categories,
-  );
+  const choices = productCategories(product, categories, singleParam(query.category));
+  const related = await firstRelatedPage(choices, product.id).catch(() => null);
+  const trail = categoryTrail(choices[0], categories);
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Shop", url: "/shop" },
@@ -144,26 +131,32 @@ export default async function ProductPage({ params, searchParams }: Props) {
         variations={variations}
         initialVariation={Number(singleParam(query.variation)) || 0}
       />
-      <nav className="pdp-section-navigation" aria-label="Product sections">
-        <a href="#product-description">Product Information</a>
-        <a href="#product-specifications">Specifications</a>
-        {!!related?.data.length && (
-          <a href="#related-products">More to discover</a>
+      <section className="product-information" id="product-description" aria-labelledby="product-information-title">
+        <header className="pdp-information-header">
+          <h2 id="product-information-title">
+            <BookOpen size={22} strokeWidth={1.7} aria-hidden />
+            Product Information
+          </h2>
+          <nav className="pdp-section-navigation" aria-label="Product sections">
+            <a href="#product-specifications">
+              Specifications <ArrowDown size={15} aria-hidden />
+            </a>
+            {related && (
+              <a href="#related-products">
+                More to discover <ArrowDown size={15} aria-hidden />
+              </a>
+            )}
+          </nav>
+        </header>
+        {product.description || product.short_description ? (
+          <div className="product-description-text">{description}</div>
+        ) : (
+          <p className="product-description-text">
+            Additional product information is not available yet.
+          </p>
         )}
-      </nav>
-      <section className="product-information" aria-label="Product Information">
-        <div id="product-description">
-          <h2>Product Information</h2>
-          {product.description || product.short_description ? (
-            <div className="product-description-text">{description}</div>
-          ) : (
-            <p className="product-description-text">
-              Additional product information is not available yet.
-            </p>
-          )}
-        </div>
         <div id="product-specifications">
-          <h2>Specifications</h2>
+          <h2><List size={20} strokeWidth={1.8} aria-hidden />Specifications</h2>
           <dl className="product-facts">
             <div>
               <dt>Product reference</dt>
@@ -189,19 +182,17 @@ export default async function ProductPage({ params, searchParams }: Props) {
           </div>
         </div>
       </section>
-      {!!related?.data.length && (
-        <section className="related-products" id="related-products">
-          <div className="related-heading">
-            <h2>More to discover</h2>
-            <Link
-              className="text-link"
-              href={`/collections/${relatedCategory.slug}`}
-            >
-              Explore the category
-            </Link>
-          </div>
-          <ProductGrid products={related.data} />
-        </section>
+      {related && (
+        <RelatedProducts
+          key={`${product.id}-${related.category.id}`}
+          currentId={product.id}
+          category={{
+            id: related.category.id,
+            slug: related.category.slug,
+            name: plainText(related.category.name),
+          }}
+          initial={related.result}
+        />
       )}
       <RecentlyViewed currentId={product.id} />
     </main>

@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 
 // Source inventory, not a CSS cascade resolver. Keep responsive/selector context.
 const properties = /^(font(?:-family|-size|-weight|-style|-variant-numeric)?|line-height|letter-spacing|text-wrap|max-width)$/;
@@ -43,6 +43,7 @@ if (process.argv.includes("--write")) {
     lines.push("");
   }
   await writeFile("docs/katukina/TYPOGRAPHY-INVENTORY.md", lines.join("\n"));
+  await mkdir("output", { recursive: true });
   await writeFile("output/typography-inventory.json", JSON.stringify(rows, null, 2));
 }
 console.log(JSON.stringify({ stylesheets: files.length, rules: rows.length, failures }, null, 2));

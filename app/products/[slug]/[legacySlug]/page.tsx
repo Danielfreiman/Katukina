@@ -19,7 +19,7 @@ async function props(input: Props) {
   const { slug, legacySlug } = await input.params;
   return {
     params: resolve(slug, legacySlug),
-    searchParams: input.searchParams,
+    searchParams: input.searchParams.then((query) => ({ category: slug, ...query })),
   };
 }
 export async function generateMetadata(input: Props) {

@@ -301,6 +301,7 @@ export async function CatalogPage({
             <ProductGrid
               products={products.data}
               variation={resolved.variation}
+              categorySlug={selectedCategory?.slug}
             />
           ) : (
             <div className="no-results">

@@ -1,6 +1,6 @@
 # Pastas e responsabilidades
 
-Referência local em 11/11/2026. Caminhos relativos ao repositório `website-katukina-2027`, salvo indicação. O [inventário](PROJECT_INVENTORY.md) lista as pastas e os documentos encontrados; este mapa explica sua função.
+Referência local revisada em 02/01/2027. Caminhos relativos ao repositório `website-katukina-2027`, salvo indicação. O [inventário](PROJECT_INVENTORY.md) lista as pastas e os documentos encontrados; este mapa explica sua função.
 
 ## Workspace do cliente, fora do repositório
 
@@ -33,11 +33,10 @@ Essas pastas existentes foram mantidas nos caminhos originais. A organização a
 | `app/error.tsx`, `app/not-found.tsx` | Estados de erro e página inexistente |
 | `app/globals.css` | Base e tokens compartilhados |
 | `app/catalog.css`, `app/category-reference.css` | Catálogo e apresentação das categorias |
-| `app/reference-home.css` | Home ativa, incluindo os banners 4:3 |
+| `app/modern-home.css`, `app/review-home.css` | Composição responsiva da Home atual |
 | `app/storefront.css`, `app/privacy.css` | Navegação compartilhada e consentimento |
 | `app/layout-refinement.css` | Refinamento opcional local; controle em `scripts/layout-refinement.mjs` |
-| `app/home.css` | Estilos da composição anterior; não usar como medida dos banners atuais |
-| `components/home/` | Carrossel de campanhas, vitrines e abas da home |
+| `components/home/` | Carrossel, vitrines de produtos, ritual e Conexão Ancestral |
 | `components/catalog/` | Filtros, cards, galerias, seleção e compra de produtos |
 | `components/commerce/` | Conta, carrinho, checkout, entrega e assinatura |
 | `components/site/` | Header, footer, busca, marca e elementos compartilhados; contém componentes de etapas anteriores |
@@ -46,22 +45,19 @@ Essas pastas existentes foram mantidas nos caminhos originais. A organização a
 | `lib/wordpress/` | Cliente HTTP, conteúdo WordPress e tratamento textual |
 | `lib/config/` | Configuração de site/canal |
 | `lib/privacy/` | Regras de consentimento |
-| `lib/content.ts`, `components/storefront.tsx` | Material de etapas anteriores; verificar imports antes de reutilizar/remover |
 
 ## Imagens e arquivos de criação
 
 | Pasta | Uso vigente |
 | --- | --- |
 | `public/images/brand/` | Marca vetorial aprovada |
-| `public/images/home/banners/` | **Três campanhas atuais**, cada uma com arquivo independente; [especificações](katukina/BANNERS.md) |
-| `public/images/editorial/` | Fotos independentes dos cards editoriais; preservadas ao retirar as pastas de hero antigo |
-| `public/images/home/collection/`, `journal/` | Fundos de composição anterior; conferir uso antes de produzir |
-| `public/images/home/category-band/`, `category-cards/` | Fundo decorativo ainda referenciado e preparação de cards; não são pastas de banners |
-| `public/images/` (arquivos soltos) | Fotografias e grafismo compartilhados por outras rotas; não renomear sem conferir referências |
+| `public/images/home/` | [Banners da Home e fotos do Journal](katukina/BANNERS.md) |
+| `public/images/about/cover.webp` | Foto do cartão Our Roots |
+| `public/images/collections/banners/desktop/` | Arte das coleções em todas as telas |
+| `public/images/editorial/` | Inscrição e exemplos do Journal |
+| `public/images/projects/`, `public/images/payments/` | Projetos e meios de pagamento |
 
-`public/` é acessível pelo navegador: retirar o prefixo `public` para obter a URL. Nunca colocar mestres ou documentos privados ali. Para trocar o banner Tepi & Kuripe da primeira dobra, usar `banners/tepi-kuripe.webp`, pois `forest.jpg` é compartilhado.
-
-As pastas antigas `hero-01/`, `hero-02/`, `hero-03/` e `collections-banner/` foram retiradas de `public/images/home/` em 11/11/2026. Uma cópia de segurança ficou em `Katukina.com/.local-backups/banners-antigos-<data-hora>/`, fora do site. O destino único dos banners novos é `public/images/home/banners/`.
+Os arquivos em `public/` são acessíveis pelo navegador. Guarde originais e backups fora dessa pasta. As artes de categorias e matérias podem ser selecionadas dinamicamente.
 
 ## Backend, scripts e verificações
 
@@ -77,7 +73,7 @@ As pastas antigas `hero-01/`, `hero-02/`, `hero-03/` e `collections-banner/` for
 | `scripts/tests/` | Testes Python dos preparadores/auditores |
 | `tests/` | Testes Playwright de frontend e integração |
 | `lib/commerce/*.test.mjs`, `wordpress/scripts/*test.mjs` | Testes próximos da implementação |
-| `output/` | Relatórios, logs e capturas de trabalhos locais; verificar se há arquivos rastreados antes de limpar |
+| `output/` | Relatórios e capturas gerados localmente, ignorados pelo Git |
 | `artifacts/`, `test-results/`, `.playwright-cli/` | Evidências/resultados locais de ferramentas; não necessários ao visitante |
 
 ## Documentação e configuração
@@ -102,4 +98,4 @@ As pastas antigas `hero-01/`, `hero-02/`, `hero-03/` e `collections-banner/` for
 | `.gitignore`, `.gitattributes` | Exclusões de arquivos locais e regras Git |
 | `.git/`, `node_modules/`, `.next/`, `*.tsbuildinfo`, `next-env.d.ts` | Controle de versão ou arquivos gerados; não reorganizar manualmente |
 
-Arquivos desconhecidos/soltos devem ter sua origem conferida antes de mover ou apagar. Este trabalho não removeu arquivos preexistentes.
+Arquivos desconhecidos/soltos devem ter sua origem conferida antes de mover ou apagar. A limpeza de 02/01/2027 foi registrada no [índice do projeto](katukina/README.md).

@@ -5,9 +5,10 @@ import { fileURLToPath } from "node:url";
 // Read names only: never inspect runtime, credentials, databases or customer exports.
 const root = fileURLToPath(new URL("../", import.meta.url));
 const excluded = new Set([
-  ".git", ".next", "node_modules", ".runtime", "backups", ".imports",
+  ".git", ".next", ".next-run", ".next-preview", "node_modules", ".runtime",
+  "backups", ".local-backups", ".imports",
   "output", "artifacts", "test-results", "playwright-report", ".playwright-cli",
-  "__pycache__", ".impeccable",
+  "__pycache__", ".impeccable", ".agents", ".codex", ".gemini",
 ]);
 const folders = [];
 const documents = [];

@@ -1,76 +1,35 @@
-# Banners da home: produção e entrega
+# Banners da vitrine Katukina
 
-Especificação vigente em **11/11/2026**, conferida em `components/home/reference-widgets.tsx` (`HomeCampaigns`) e `app/reference-home.css` (`.rh-campaign`). Estas são as campanhas em dupla da captura de Danilo. Substituem as instruções de hero panorâmico/vertical para esta área.
+Guia de produção de 02/01/2027. Todos os caminhos abaixo começam em `public/images/`. Mantenha os arquivos editáveis em `Assets Site/`, fora da pasta pública. Exporte em WebP, perfil sRGB, sem texto, botão ou traçado. A interface aplica esses elementos.
 
-## Tamanho e formato
+## Home
 
-**Produzir cada imagem em 2400 × 1800 px, proporção 4:3, WebP, perfil sRGB.** Essa resolução é uma recomendação de produção; o layout exige proporção, não pixels fixos. Cobre telas com um banner próximo de 1000 px e dá margem para telas de alta densidade. Meta de peso: até 500 KB por arte, ajustando compressão conforme a fidelidade de produtos e rótulos. DPI não determina o tamanho exibido no navegador.
+| Área | Local e dimensões de produção |
+| --- | --- |
+| Carrossel principal | `home/hero-slider/desktop/banner-01.webp` (2400 × 900 px) e `home/hero-slider/mobile/banner-01-mobile.webp` (1080 × 1350 px). Repita com 02 e 03. |
+| Shop by Category | `home/shop-by-category/desktop/` e `home/shop-by-category/mobile/`. Os sete nomes coincidem. Consulte os [tamanhos desktop](../../public/images/home/shop-by-category/desktop/LEIA-ME.txt) e [mobile](../../public/images/home/shop-by-category/mobile/LEIA-ME.txt). |
+| Make room for a little ritual | `home/ritual-banner/ritual-incense-desktop.webp` e `ritual-incense-mobile.webp`. [Composição e prioridades](../../public/images/home/ritual-banner/LEIA-ME.md). |
+| Our Roots | `about/cover.webp`. O recorte muda conforme a largura e a altura do cartão. Centralize o assunto. |
+| Gift Shop | `home/giftshop-banner/giftshop-desktop.webp` (1000 × 1000 px). Mantenha os objetos à direita e deixe espaço para o texto e o botão à esquerda. |
+| Conexão Ancestral | `home/conexao-ancestral/`. Preserve os arquivos de descrição, as pastas de fotos e as prévias. |
+| Journal | `home/journal/`. A busca por `<slug>-materia.webp` é dinâmica. Preserve também os nomes referenciados nos artigos. |
 
-As três campanhas usam a **mesma imagem no desktop e no celular**. Acima de 1100 px, aparecem duas por vez, com intervalo de 16 px. Até 1100 px, aparece uma por vez. O quadro mantém 4:3 em todas as larguras; não é necessário exportar uma versão vertical/mobile para este componente. Uma versão exclusiva por dispositivo exigiria implementação adicional.
+O carrossel exibe 02 (Rapé), 01 (Sacred Incense) e 03 (Sananga), nessa ordem. Our Roots e Gift Shop dividem a linha em 60% e 40%. Até 700 px, Our Roots vem imediatamente acima de Gift Shop.
 
-Na captura de referência, cada quadro tem aproximadamente **792 × 594 px**. Com conteúdo máximo de 1600 px, cada quadro em dupla mede `(1600 − 16) / 2 = 792 px` de largura. Essa é a exibição, não o tamanho recomendado do arquivo. O tamanho real varia com a janela e os recuos do layout.
+## Páginas de coleção
 
-## Arquivos exatos
+Use `collections/banners/desktop/<slug>.webp` (2880 × 640 px). A mesma imagem recebe recortes diferentes no computador e no celular. Deixe a área esquerda livre para o título e a descrição. No celular, confira o enquadramento em `app/category-reference.css`.
 
-Raiz das exportações publicadas: `website-katukina-2027/public/images/home/banners/`.
+| Coleção | Arquivo especial |
+| --- | --- |
+| ceremonial-tea | `herbal-teas.webp` |
+| mapacho | `raw-tabaco.webp` |
+| botanicals | `plant-extracts.webp` |
+| sacred-arts | `shipibo-art.webp` |
+| shipibo-art | `shipibo-art-collection.webp`, com `shipibo-art.webp` como alternativa |
 
-| Campanha | Nome a substituir | Destino do clique | Mestre sugerido |
-| --- | --- | --- | --- |
-| Walk the Ancestral Path | `discover-katukina.webp` | `/shop` | `discover-katukina.psd` |
-| A Breath of Connection | `tepi-kuripe.webp` | `/collections/kuripe-and-tepi` | `tepi-kuripe.psd` |
-| Let Your Prayers Rise | `sacred-incense.webp` | `/collections/sacred-incense` | `sacred-incense.psd` |
+A coleção Giftshop usa `collections/banners/desktop/giftshop.webp`. Ela tem uma arte diferente do cartão quadrado da Home.
 
-As campanhas rodam em sequência; não existe imagem fixa “da esquerda” ou “da direita”. A captura mostra o par 2 e 3. Os títulos e descrições permanecem editáveis no componente, separados das fotos.
+## Conferência
 
-Os três caminhos estão ligados ao componente. As imagens iniciais são cópias das que já apareciam, preservando sua aparência; **não são novas artes aprovadas nem foram redimensionadas**. A campanha Tepi & Kuripe substituiu Our Story; `tepi-kuripe.webp` mantém provisoriamente a foto anterior até Danilo salvar a nova arte por cima. Novas artes 4:3 são produzidas por Danilo. As pastas antigas de hero foram retiradas da área pública e arquivadas em `.local-backups/`, fora do site.
-
-## Composição no Photoshop/Illustrator
-
-- Criar somente a fotografia/composição. Não gravar títulos, descrições, botões, setas, contador, cantos arredondados ou overlay na imagem.
-- O site coloca texto branco no topo esquerdo e um degradê escuro sobre a foto. Reservar aproximadamente os **40% superiores** como região visualmente tranquila; é orientação de composição, não um recorte aplicado pelo código.
-- Concentrar objetos/produtos na metade inferior e/ou à direita, com margem de segurança de aproximadamente 8% nas bordas. Preservar os rótulos e os elementos importantes.
-- `object-fit: cover` centralizado preenche o quadro. Uma arte 4:3 encaixa na proporção atual; arquivos verticais ou panorâmicos sofrem corte.
-- A tipografia muda de escala no celular. Conferir também 320/390 px antes de considerar a composição aprovada.
-
-## Pastas de trabalho de Danilo
-
-Fora do Git e da pasta pública:
-
-```text
-Katukina.com/Assets Site/Banners/Home/
-  01 Discover Katukina/
-    Referencias/
-    Editaveis/
-    Exportacoes/
-  02 Tepi & Kuripe/
-    Referencias/
-    Editaveis/
-    Exportacoes/
-  03 Sacred Incense/
-    Referencias/
-    Editaveis/
-    Exportacoes/
-```
-
-`Referencias/`: imagens-base e referências de composição. `Editaveis/`: PSD/AI com camadas e vínculos. `Exportacoes/`: WebP candidato, com o nome definitivo. Para versões, usar subpastas por data (`2026-11-11`), mantendo o nome final dentro delas. O site lê exclusivamente os arquivos em `public/images/home/banners/`, não a pasta de trabalho.
-
-## Como colocar uma arte no site
-
-1. Salvar o mestre na pasta da campanha em `Editaveis/`.
-2. Exportar WebP 2400 × 1800 px em sRGB para `Exportacoes/`, com o nome da tabela.
-3. Guardar uma cópia da exportação pública anterior fora de `public/` antes de sobrescrever.
-4. Copiar o WebP aprovado para `public/images/home/banners/`, mantendo exatamente o nome.
-5. Com o servidor local ativo, abrir `http://localhost:3001/`, atualizar com Ctrl+F5 e navegar pelas três campanhas usando os controles.
-6. Conferir em desktop e celular: carregamento, texto legível, recorte, rótulos, peso e destino do clique.
-
-URLs diretas para conferir cada imagem:
-
-- `/images/home/banners/discover-katukina.webp`
-- `/images/home/banners/tepi-kuripe.webp`
-- `/images/home/banners/sacred-incense.webp`
-
-Se o navegador conservar a versão anterior, abrir a URL com `?v=20261111` para diagnosticar cache. Trocar o arquivo local não publica a alteração em produção. Para desfazer, restaurar a exportação anterior com o mesmo nome.
-
-## Outras áreas visuais
-
-O banner institucional abaixo das vitrines usa `forest.jpg` via CSS. Cards editoriais usam fotografias compartilhadas e arquivos próprios em `public/images/editorial/`. Fotos de produto vêm do WooCommerce. As antigas pastas `hero-01/`, `hero-02/`, `hero-03/` e `collections-banner/` foram removidas da área pública, com backup externo. Fundos e cards de outras áreas não são destinos destes três banners. Ver [assets](ASSETS.md) e [estrutura](../PROJECT_STRUCTURE.md) antes de produzir artes para outras áreas.
+Recarregue a página local com a janela larga e estreita. Verifique os recortes, o contraste e a posição do botão. O visitante só recebe a atualização depois da publicação.

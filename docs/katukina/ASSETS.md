@@ -15,15 +15,11 @@ As duas assinaturas têm fundo transparente. O espaço livre de ¼ da altura do 
 
 **Verificação local em 24/11/2026.** Typecheck, build, auditoria da paleta e os dois testes Playwright de home e navegação passaram. Em 320, 390 e 1440 px, as duas assinaturas carregaram nas proporções das pranchetas, com fundo computado `rgb(247, 247, 242)` e sem rolagem horizontal na página. Uma falha de imagem simulada no navegador confirmou a exibição do símbolo no catálogo.
 
-## Especificação vigente — 11/11/2026
+## Vitrine atualizada em 02/01/2027
 
-**Para os banners em dupla da home, usar [BANNERS.md](BANNERS.md): 2400 × 1800 px, 4:3, WebP/sRGB, em `public/images/home/banners/`.** Três arquivos independentes: `discover-katukina.webp`, `tepi-kuripe.webp`, `sacred-incense.webp`. Mesma arte no desktop/celular.
+Consulte o [guia de banners](BANNERS.md) antes de substituir artes. A Home usa app/page.tsx, app/modern-home.css e app/review-home.css. As pastas home/hero-slider/ e home/shop-by-category/ têm versões desktop e mobile. Nas páginas de coleção, os dois formatos usam collections/banners/desktop/.
 
-A home atual está em `app/page.tsx` + `components/home/reference-widgets.tsx` + `app/reference-home.css`. Categorias da home usam ícones nesta composição; o banner Kuripe & Tepi e o hero de tela inteira abaixo pertencem à versão anterior. Os fundos `collection/` e `journal/` e as pastas `category-band/`/`category-cards/` são preservados, mas não são pontos de entrega da primeira dobra atual. Não produzir novas artes para áreas históricas sem confirmar a seção ativa.
-
-Marca em `public/images/brand/`, imagens editoriais compartilhadas em `public/images/` e fotos de produto no WooCommerce permanecem válidas. O título “Somente brand foi criada nesta etapa” mais abaixo descreve a etapa histórica, não o inventário atual.
-
-[Mapa completo de pastas](../PROJECT_STRUCTURE.md) · [Guia geral](../PROJECT_GUIDE.md).
+Os registros abaixo documentam etapas anteriores. Para o inventário atual, consulte o [mapa de pastas](../PROJECT_STRUCTURE.md).
 
 ## Histórico preservado
 

@@ -3,11 +3,11 @@
 Gerado por `node scripts/document-project.mjs`. Não editar manualmente.
 O inventário cobre nomes de pastas de código/conteúdo e documentos de orientação,
 não o conteúdo integral de arquivos, nem dependências, runtime, segredos, backups ou evidências de execução.
-Pastas excluídas: `.git/`, `.next/`, `node_modules/`, `.runtime/`, `backups/`, `.imports/`, `output/`, `artifacts/`, `test-results/`, `playwright-report/`, `.playwright-cli/`, `__pycache__/`, `.impeccable/`.
+Pastas excluídas: `.git/`, `.next/`, `.next-run/`, `.next-preview/`, `node_modules/`, `.runtime/`, `backups/`, `.local-backups/`, `.imports/`, `output/`, `artifacts/`, `test-results/`, `playwright-report/`, `.playwright-cli/`, `__pycache__/`, `.impeccable/`, `.agents/`, `.codex/`, `.gemini/`.
 Pastas externas de criação/fotos estão no [mapa de responsabilidades](PROJECT_STRUCTURE.md).
 O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 
-## Pastas do repositório (70)
+## Pastas do repositório (114)
 
 - `app/`
 - `app/about/`
@@ -15,13 +15,22 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - `app/api/`
 - `app/api/commerce/`
 - `app/api/commerce/[action]/`
+- `app/api/home-category-media/`
+- `app/api/home-hero-media/`
+- `app/api/home-hero-media/events/`
+- `app/api/ritual-art/`
 - `app/api/search/`
 - `app/api/search/products/`
 - `app/cart/`
 - `app/checkout/`
 - `app/collections/`
 - `app/collections/[slug]/`
+- `app/contact/`
 - `app/cookies/`
+- `app/faq/`
+- `app/favorites/`
+- `app/i/`
+- `app/i/[sku]/`
 - `app/journal/`
 - `app/journal/[slug]/`
 - `app/pages/`
@@ -29,9 +38,12 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - `app/privacy/`
 - `app/products/`
 - `app/products/[slug]/`
+- `app/products/[slug]/[legacySlug]/`
+- `app/projects/`
 - `app/shipping/`
 - `app/shop/`
 - `app/subscribe/`
+- `app/terms/`
 - `components/`
 - `components/catalog/`
 - `components/commerce/`
@@ -53,14 +65,44 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - `lib/wordpress/`
 - `public/`
 - `public/images/`
+- `public/images/about/`
+- `public/images/account/`
+- `public/images/account/welcome/`
 - `public/images/brand/`
+- `public/images/collections/`
+- `public/images/collections/banners/`
+- `public/images/collections/banners/desktop/`
 - `public/images/editorial/`
 - `public/images/home/`
-- `public/images/home/banners/`
 - `public/images/home/category-band/`
-- `public/images/home/category-cards/`
 - `public/images/home/collection/`
+- `public/images/home/conexao-ancestral/`
+- `public/images/home/conexao-ancestral/elementos/`
+- `public/images/home/conexao-ancestral/foto-03/`
+- `public/images/home/conexao-ancestral/foto-04/`
+- `public/images/home/conexao-ancestral/foto-principal/`
+- `public/images/home/conexao-ancestral/foto-secundaria/`
+- `public/images/home/conexao-ancestral/fundo/`
+- `public/images/home/conexao-ancestral/logo/`
+- `public/images/home/conexao-ancestral/previa/`
+- `public/images/home/giftshop-banner/`
+- `public/images/home/hero-slider/`
+- `public/images/home/hero-slider/desktop/`
+- `public/images/home/hero-slider/mobile/`
 - `public/images/home/journal/`
+- `public/images/home/product-card-masks/`
+- `public/images/home/product-cutouts/`
+- `public/images/home/promotion-cards/`
+- `public/images/home/ritual-banner/`
+- `public/images/home/shop-by-category/`
+- `public/images/home/shop-by-category/desktop/`
+- `public/images/home/shop-by-category/mobile/`
+- `public/images/icons/`
+- `public/images/icons/categories/`
+- `public/images/icons/categories/custom/`
+- `public/images/payments/`
+- `public/images/projects/`
+- `public/images/projects/banner/`
 - `scripts/`
 - `scripts/tests/`
 - `skills/`
@@ -73,6 +115,8 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - `wordpress/plugins/`
 - `wordpress/plugins/katukina-core/`
 - `wordpress/plugins/katukina-core/assets/`
+- `wordpress/plugins/katukina-core/data/`
+- `wordpress/plugins/katukina-core/data/editorial/`
 - `wordpress/plugins/katukina-core/src/`
 - `wordpress/scripts/`
 - `wordpress/scripts/tests/`
@@ -80,9 +124,10 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - `wordpress/tools/fixtures/`
 - `wordpress/tools/fixtures/images/`
 
-## Documentos e instruções (73)
+## Documentos e instruções (111)
 
 - [AGENTS.md](<../AGENTS.md>)
+- [DESIGN.md](<../DESIGN.md>)
 - [PRODUCT.md](<../PRODUCT.md>)
 - [README.md](<../README.md>)
 - [docs/ADMIN_UI_MAP.md](<ADMIN_UI_MAP.md>)
@@ -102,37 +147,60 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - [docs/katukina/ARCHITECTURE.md](<katukina/ARCHITECTURE.md>)
 - [docs/katukina/ASSETS.md](<katukina/ASSETS.md>)
 - [docs/katukina/AUDIT.md](<katukina/AUDIT.md>)
+- [docs/katukina/AUDITORIA-FRONTEND-2026-11-26.md](<katukina/AUDITORIA-FRONTEND-2026-11-26.md>)
+- [docs/katukina/AUDITORIA-FRONTEND-2026-12-08.md](<katukina/AUDITORIA-FRONTEND-2026-12-08.md>)
+- [docs/katukina/AUDITORIA-FRONTEND-2026-12-09.md](<katukina/AUDITORIA-FRONTEND-2026-12-09.md>)
+- [docs/katukina/BACKEND-2026-12-09.md](<katukina/BACKEND-2026-12-09.md>)
 - [docs/katukina/BANNERS.md](<katukina/BANNERS.md>)
 - [docs/katukina/CATALOG-UX-BLUEPRINT.md](<katukina/CATALOG-UX-BLUEPRINT.md>)
 - [docs/katukina/CATALOG-WEBP-2026-11-06.md](<katukina/CATALOG-WEBP-2026-11-06.md>)
 - [docs/katukina/CATEGORY-REFERENCE-2026-11-11.md](<katukina/CATEGORY-REFERENCE-2026-11-11.md>)
 - [docs/katukina/CHANGELOG.md](<katukina/CHANGELOG.md>)
 - [docs/katukina/COLLECTIONS-BANNER.md](<katukina/COLLECTIONS-BANNER.md>)
+- [docs/katukina/COMMERCE-PERFORMANCE-2026-11-11.md](<katukina/COMMERCE-PERFORMANCE-2026-11-11.md>)
+- [docs/katukina/CONEXAO-ANCESTRAL.md](<katukina/CONEXAO-ANCESTRAL.md>)
+- [docs/katukina/CTA-STATES-2026-11-17.md](<katukina/CTA-STATES-2026-11-17.md>)
+- [docs/katukina/ESPACAMENTOS-E-RAIOS-2026-11-23.md](<katukina/ESPACAMENTOS-E-RAIOS-2026-11-23.md>)
 - [docs/katukina/FUNCTIONAL-COVERAGE.md](<katukina/FUNCTIONAL-COVERAGE.md>)
 - [docs/katukina/GITHUB-INTEGRATION-2026-11-09.md](<katukina/GITHUB-INTEGRATION-2026-11-09.md>)
 - [docs/katukina/GITHUB-INTEGRATION-2026-11-10.md](<katukina/GITHUB-INTEGRATION-2026-11-10.md>)
 - [docs/katukina/HEADLESS.md](<katukina/HEADLESS.md>)
+- [docs/katukina/HERO-SLIDER-2026-11-16.md](<katukina/HERO-SLIDER-2026-11-16.md>)
 - [docs/katukina/HOME-REFERENCE-2026-11-11.md](<katukina/HOME-REFERENCE-2026-11-11.md>)
 - [docs/katukina/HOME-URUCUM-2026-11-04.md](<katukina/HOME-URUCUM-2026-11-04.md>)
+- [docs/katukina/IDENTIDADE-VISUAL-2026-11-24.md](<katukina/IDENTIDADE-VISUAL-2026-11-24.md>)
 - [docs/katukina/IMAGE-UPDATE-2026-11-04.md](<katukina/IMAGE-UPDATE-2026-11-04.md>)
+- [docs/katukina/JOURNAL-2026-12-17.md](<katukina/JOURNAL-2026-12-17.md>)
+- [docs/katukina/LAYOUT-2026-11-18.md](<katukina/LAYOUT-2026-11-18.md>)
 - [docs/katukina/LAYOUT-REFINEMENT-2026-11-11.md](<katukina/LAYOUT-REFINEMENT-2026-11-11.md>)
+- [docs/katukina/LOCAL-RECOVERY-2026-11-16.md](<katukina/LOCAL-RECOVERY-2026-11-16.md>)
 - [docs/katukina/LOCAL-SETUP.md](<katukina/LOCAL-SETUP.md>)
 - [docs/katukina/MIGRATION.md](<katukina/MIGRATION.md>)
+- [docs/katukina/MODERN-STOREFRONT-2026-11-16.md](<katukina/MODERN-STOREFRONT-2026-11-16.md>)
 - [docs/katukina/OPERATIONS.md](<katukina/OPERATIONS.md>)
 - [docs/katukina/OPTION-ATTRIBUTES.md](<katukina/OPTION-ATTRIBUTES.md>)
 - [docs/katukina/OPTION-DISPLAY-REVIEW.md](<katukina/OPTION-DISPLAY-REVIEW.md>)
 - [docs/katukina/PALETTE.md](<katukina/PALETTE.md>)
+- [docs/katukina/PDP-REFERENCE-2026-11-11.md](<katukina/PDP-REFERENCE-2026-11-11.md>)
 - [docs/katukina/PHOTOS-WATERMARK-2026-11-10.md](<katukina/PHOTOS-WATERMARK-2026-11-10.md>)
 - [docs/katukina/PHOTOS-WEBP-2026-11-06.md](<katukina/PHOTOS-WEBP-2026-11-06.md>)
 - [docs/katukina/PRIVACY-COOKIES.md](<katukina/PRIVACY-COOKIES.md>)
+- [docs/katukina/PRODUCT-CARDS-2026-11-16.md](<katukina/PRODUCT-CARDS-2026-11-16.md>)
 - [docs/katukina/PRODUCT-IMPORT-2026-10-27.md](<katukina/PRODUCT-IMPORT-2026-10-27.md>)
 - [docs/katukina/README.md](<katukina/README.md>)
 - [docs/katukina/REQUIREMENTS.md](<katukina/REQUIREMENTS.md>)
+- [docs/katukina/REVISAO-VITRINE-2026-12-16.md](<katukina/REVISAO-VITRINE-2026-12-16.md>)
 - [docs/katukina/SAMPLE_CATALOG.md](<katukina/SAMPLE_CATALOG.md>)
+- [docs/katukina/SHOP-BY-CATEGORY.md](<katukina/SHOP-BY-CATEGORY.md>)
+- [docs/katukina/SIDE-CART-2026-11-11.md](<katukina/SIDE-CART-2026-11-11.md>)
 - [docs/katukina/START.md](<katukina/START.md>)
 - [docs/katukina/STOCK-INTEGRATION-2026-11-04.md](<katukina/STOCK-INTEGRATION-2026-11-04.md>)
 - [docs/katukina/STOREFRONT-STRUCTURE-2026-11-11.md](<katukina/STOREFRONT-STRUCTURE-2026-11-11.md>)
 - [docs/katukina/SWATCH-PATTERN-2026-11-04.md](<katukina/SWATCH-PATTERN-2026-11-04.md>)
+- [docs/katukina/TEST-STOCK-2026-11-11.md](<katukina/TEST-STOCK-2026-11-11.md>)
+- [docs/katukina/TYPESET-2026-11-11.md](<katukina/TYPESET-2026-11-11.md>)
+- [docs/katukina/TYPESET-2026-11-18.md](<katukina/TYPESET-2026-11-18.md>)
+- [docs/katukina/TYPOGRAPHY-INVENTORY.md](<katukina/TYPOGRAPHY-INVENTORY.md>)
 - [docs/katukina/TYPOGRAPHY.md](<katukina/TYPOGRAPHY.md>)
 - [docs/katukina/WATERMARK-PHOTOS-2026-11-09.md](<katukina/WATERMARK-PHOTOS-2026-11-09.md>)
 - [docs/katukina/WEBP-PACKAGE-2026-11-06.md](<katukina/WEBP-PACKAGE-2026-11-06.md>)
@@ -141,12 +209,26 @@ O [guia geral](PROJECT_GUIDE.md) explica o que consultar para cada tarefa.
 - [docs/katukina/sources/KATUKINA_SKILL.md](<katukina/sources/KATUKINA_SKILL.md>)
 - [docs/katukina/sources/MASTER-IMPLEMENTATION-2026-10-26.txt](<katukina/sources/MASTER-IMPLEMENTATION-2026-10-26.txt>)
 - [docs/katukina/templates/PHOTO-UPDATE-README.txt](<katukina/templates/PHOTO-UPDATE-README.txt>)
+- [public/images/account/welcome/LEIA-ME.txt](<../public/images/account/welcome/LEIA-ME.txt>)
 - [public/images/home/LEIA-ME.txt](<../public/images/home/LEIA-ME.txt>)
-- [public/images/home/banners/LEIA-ME.txt](<../public/images/home/banners/LEIA-ME.txt>)
 - [public/images/home/category-band/LEIA-ME.txt](<../public/images/home/category-band/LEIA-ME.txt>)
-- [public/images/home/category-cards/LEIA-ME.txt](<../public/images/home/category-cards/LEIA-ME.txt>)
 - [public/images/home/collection/LEIA-ME.txt](<../public/images/home/collection/LEIA-ME.txt>)
+- [public/images/home/conexao-ancestral/LEIA-ME.txt](<../public/images/home/conexao-ancestral/LEIA-ME.txt>)
+- [public/images/home/conexao-ancestral/foto-03/descricao.txt](<../public/images/home/conexao-ancestral/foto-03/descricao.txt>)
+- [public/images/home/conexao-ancestral/foto-04/descricao.txt](<../public/images/home/conexao-ancestral/foto-04/descricao.txt>)
+- [public/images/home/conexao-ancestral/foto-principal/descricao.txt](<../public/images/home/conexao-ancestral/foto-principal/descricao.txt>)
+- [public/images/home/conexao-ancestral/foto-secundaria/descricao.txt](<../public/images/home/conexao-ancestral/foto-secundaria/descricao.txt>)
+- [public/images/home/conexao-ancestral/fundo/LEIA-ME.txt](<../public/images/home/conexao-ancestral/fundo/LEIA-ME.txt>)
+- [public/images/home/giftshop-banner/LEIA-ME.txt](<../public/images/home/giftshop-banner/LEIA-ME.txt>)
+- [public/images/home/hero-slider/LEIA-ME.md](<../public/images/home/hero-slider/LEIA-ME.md>)
+- [public/images/home/hero-slider/desktop/LEIA-ME.md](<../public/images/home/hero-slider/desktop/LEIA-ME.md>)
+- [public/images/home/hero-slider/mobile/LEIA-ME.md](<../public/images/home/hero-slider/mobile/LEIA-ME.md>)
 - [public/images/home/journal/LEIA-ME.txt](<../public/images/home/journal/LEIA-ME.txt>)
+- [public/images/home/ritual-banner/LEIA-ME.md](<../public/images/home/ritual-banner/LEIA-ME.md>)
+- [public/images/home/shop-by-category/desktop/LEIA-ME.txt](<../public/images/home/shop-by-category/desktop/LEIA-ME.txt>)
+- [public/images/home/shop-by-category/mobile/LEIA-ME.txt](<../public/images/home/shop-by-category/mobile/LEIA-ME.txt>)
+- [public/images/icons/categories/custom/LEIA-ME.md](<../public/images/icons/categories/custom/LEIA-ME.md>)
+- [public/images/projects/banner/LEIA-ME.txt](<../public/images/projects/banner/LEIA-ME.txt>)
 - [skills/katukina-architecture/SKILL.md](<../skills/katukina-architecture/SKILL.md>)
 - [skills/katukina-architecture/references/MASTER_PROMPT.md](<../skills/katukina-architecture/references/MASTER_PROMPT.md>)
 - [skills/katukina-architecture/references/architecture-baseline.md](<../skills/katukina-architecture/references/architecture-baseline.md>)

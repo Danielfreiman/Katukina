@@ -126,7 +126,6 @@
   text-decoration: none;
   background: #f7f7f2;
 }
-.roots-teaser { display: none; }
 .review-story-gifts .review-story {
   --inset: clamp(20px, 2vw, 32px);
   display: flex;
@@ -137,15 +136,16 @@
   overflow: hidden;
 }
 .roots-photo {
+  position: relative;
   align-self: stretch;
   flex: 1 0 clamp(150px, 14vw, 220px);
   margin: 0 calc(-1 * var(--inset)) 10px;
   background: url("/images/about/cover.webp") center 54% / cover;
 }
-.review-story :is(h2, p), .roots-teaser :is(h2, p) { margin: 0; }
+.review-story :is(h2, p) { margin: 0; }
 .review-story p { line-height: 1.5; }
 .review-story .mh-button { margin-top: 6px; }
-:is(.review-story, .roots-teaser):is(:hover, :focus-visible) .mh-button {
+.review-story:is(:hover, :focus-visible) .mh-button {
   background: var(--primary-hover);
 }
 .review-story-gifts .review-gift {
@@ -162,7 +162,7 @@
   background: var(--leaf) url("/images/home/giftshop-banner/giftshop-desktop.webp")
     center / cover no-repeat;
 }
-.modern-home :is(.review-gift, .review-photos > a)::after {
+.modern-home :is(.review-gift, .roots-photo, .review-photos > a)::after {
   border: 2px solid rgb(255 255 255 / 32%);
 }
 .review-gift h2 {
@@ -210,18 +210,7 @@
   .review-story-gifts {
     grid-template-columns: 1fr;
   }
-  .review-story-gifts .review-story { display: none; }
   .review-story-gifts .review-gift { aspect-ratio: 1; }
-  .modern-home .roots-teaser {
-    display: grid;
-    justify-items: start;
-    gap: 12px;
-    padding: 22px;
-    background: var(--warm-white);
-    border-radius: 12px;
-    color: var(--ink);
-    text-decoration: none;
-  }
 }
 @media (max-width: 360px) {
   .review-photos a:not(.category-featured) {

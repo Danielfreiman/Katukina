@@ -1,4 +1,0 @@
-⨯ TypeError: __webpack_modules__[moduleId] is not a function
-    at ignore-listed frames {
-  digest: '2962228650'
-}

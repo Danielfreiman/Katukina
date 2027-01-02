@@ -219,11 +219,6 @@ export default async function Home() {
           products={featuredCards}
         />
       </div>
-      <Link href="/about" className="mh-wrap roots-teaser">
-        <h2>Our Roots</h2>
-        <p>{rootsOpening}</p>
-        <span className="mh-button mh-button-primary">Read Our Story</span>
-      </Link>
       <div className="mh-wrap">
         <Link
           className="mh-banner mh-banner-incense mh-banner-artwork-layout"

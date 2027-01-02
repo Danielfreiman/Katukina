@@ -1,6 +1,3 @@
-ARQUIVOS PRESERVADOS DE COMPOSICAO ANTERIOR
-
-Nao usar esta pasta para substituir os banners atuais da primeira dobra.
-Destino atual: public/images/home/banners/. Guia: docs/katukina/BANNERS.md.
-Algumas fotos antigas continuam usadas em cards editoriais.
-Nao remover ou alterar sem conferir referencias no codigo.
+Fundo de coleção referenciado em app/globals.css.
+Para os banners das páginas de coleção, use public/images/collections/banners/desktop/.
+Para as categorias da Home, use public/images/home/shop-by-category/.

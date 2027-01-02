@@ -16,8 +16,10 @@ import { productPath } from "@/lib/commerce/public-paths";
 export function ProductGrid({
   products,
   variation,
+  categorySlug,
+  imageSizes = "(max-width: 600px) 45vw, (max-width: 1000px) 30vw, 320px",
   ...gridProps
-}: { products: Product[]; variation?: number } & Omit<
+}: { products: Product[]; variation?: number; categorySlug?: string; imageSizes?: string } & Omit<
   ComponentPropsWithRef<"div">,
   "children" | "className"
 >) {
@@ -35,8 +37,12 @@ export function ProductGrid({
   return (
     <div className="product-grid product-grid-v2" {...gridProps}>
       {products.map((product) => {
-        const href =
-          productPath(product) + (variation ? `?variation=${variation}` : "");
+        const path = productPath(product);
+        const params = new URLSearchParams();
+        if (variation) params.set("variation", String(variation));
+        if (categorySlug && !path.startsWith(`/products/${categorySlug}/`))
+          params.set("category", categorySlug);
+        const href = params.size ? `${path}?${params}` : path;
         return (
           <article
             className="product-card"
@@ -44,7 +50,7 @@ export function ProductGrid({
             data-product-id={product.id}
           >
             <FavoriteButton
-              product={{ id: product.id, name: productName(product), href }}
+              product={{ id: product.id, name: productName(product), href: `/products/${product.slug}` }}
             />
             <Link
               href={href}
@@ -63,7 +69,7 @@ export function ProductGrid({
                   <CatalogImage
                     src={product.images[0].src}
                     srcSet={product.images[0].srcset || undefined}
-                    sizes="(max-width: 600px) 45vw, (max-width: 1000px) 30vw, 320px"
+                    sizes={imageSizes}
                     alt=""
                     width={640}
                     height={640}

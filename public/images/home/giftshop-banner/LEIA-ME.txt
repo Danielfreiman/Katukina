@@ -1,5 +1,4 @@
-Giftshop | New in the catalogue
+Gift Shop | Home
 giftshop-desktop.webp | 1000 x 1000 px | WebP | Desktop e celular
 Fundo escuro. Deixe a parte superior esquerda e o canto inferior esquerdo livres para o texto branco e o CTA do site. Concentre os produtos no centro-direita, com folga nas bordas. Em tablets pode haver corte no topo e em telas estreitas nas laterais.
-Para uma arte opcional exclusiva de tablet e celular, use giftshop-mobile.webp. O formato varia de 4:3 a 1:1.
 A nova imagem aparece ao recarregar a home local.

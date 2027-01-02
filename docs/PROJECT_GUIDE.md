@@ -1,6 +1,6 @@
 # Guia geral do projeto Katukina
 
-Revisado em 11/11/2026. Entrada principal para Danilo e para quem mantém o projeto. Este guia descreve o checkout local; não certifica o estado de produção. Fontes detalhadas e histórico continuam nos documentos vinculados.
+Revisado em 02/01/2027. Entrada principal para Danilo e para quem mantém o projeto. Este guia descreve o checkout local; não certifica o estado de produção. Fontes detalhadas e histórico continuam nos documentos vinculados.
 
 ## Comece pela sua tarefa
 
@@ -8,10 +8,10 @@ Revisado em 11/11/2026. Entrada principal para Danilo e para quem mantém o proj
 | --- | --- |
 | Produzir as imagens dos banners da primeira dobra | [Banners: tamanhos, nomes e entrega](katukina/BANNERS.md) |
 | Encontrar uma pasta, arquivo ou documento | [Estrutura e responsabilidades](PROJECT_STRUCTURE.md) e [inventário automático](PROJECT_INVENTORY.md) |
-| Entender onde salvar PSD, AI, imagens e fotos | [Organização do workspace](../../LEIA-ME.md) e [assets vigentes](katukina/ASSETS.md) |
+| Entender onde salvar PSD, AI, imagens e fotos | [Organização do workspace](PROJECT_STRUCTURE.md) e [assets vigentes](katukina/ASSETS.md) |
 | Instalar ou iniciar o site | [Instalação local](katukina/LOCAL-SETUP.md) e [backend](../wordpress/README.md) |
 | Entender o público e o escopo do trabalho | [Produto](../PRODUCT.md) |
-| Alterar cores, fontes ou interface | [Paleta](katukina/PALETTE.md), [tipografia](katukina/TYPOGRAPHY.md), [home atual](katukina/HOME-REFERENCE-2026-11-11.md), [categorias](katukina/CATEGORY-REFERENCE-2026-11-11.md) e [refinamento local](katukina/LAYOUT-REFINEMENT-2026-11-11.md) |
+| Alterar cores, fontes ou interface | [Paleta](katukina/PALETTE.md), [tipografia](katukina/TYPOGRAPHY.md), [home atual](katukina/BANNERS.md), [categorias](katukina/CATEGORY-REFERENCE-2026-11-11.md) e [refinamento local](katukina/LAYOUT-REFINEMENT-2026-11-11.md) |
 | Entender backend, regras ou integrações | [Arquitetura](ARCHITECTURE.md), [APIs](API_CONTRACTS.md), [banco](DATABASE_SCHEMA.md), [admin](ADMIN_UI_MAP.md) e [implementação](IMPLEMENTATION_STATUS.md) |
 | Administrar catálogo, estoque e pedidos | [Operação](katukina/OPERATIONS.md) e [plugin](../wordpress/plugins/katukina-core/README.md) |
 | Atualizar fotos de produtos | [Procedimento com correspondência, backup e reversão](katukina/PHOTOS-WATERMARK-2026-11-10.md) |
@@ -23,7 +23,7 @@ Revisado em 11/11/2026. Entrada principal para Danilo e para quem mantém o proj
 
 O visitante acessa o Next.js. Produtos, variações, preços, clientes e pedidos vêm do WordPress/WooCommerce. O plugin Katukina Core amplia as telas nativas para as operações específicas. A pasta `public/` contém imagens estáticas do frontend; fotos associadas a produtos permanecem na biblioteca WordPress.
 
-Danilo conduz design e frontend. Backend e regras comerciais são responsabilidade do parceiro. Documentos antigos podem descrever propostas ou etapas substituídas: usar a instrução mais recente e a evidência do código, mantendo o histórico identificado. A home atual usa banners 4:3; as antigas medidas de hero panorâmico/vertical não são especificações da primeira dobra vigente.
+Danilo conduz design e frontend. Backend e regras comerciais são responsabilidade do parceiro. Documentos antigos podem descrever propostas ou etapas substituídas: usar a instrução mais recente e a evidência do código, mantendo o histórico identificado. Os banners do carrossel principal ficam em `public/images/home/hero-slider/`. As artes das coleções ficam em `public/images/collections/banners/desktop/`.
 
 ## Rotina de trabalho
 

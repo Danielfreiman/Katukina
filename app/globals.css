@@ -2362,6 +2362,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--weight-bold); }
 .editorial-band::after,
 .review-photos > a::after,
 .review-story-gifts .review-gift::after,
+.review-story-gifts .roots-photo::after,
 .mh-giftshop-banner::after,
 .mh-discover-layout .mh-campaign::after,
 .mh-promotion-card::after,
