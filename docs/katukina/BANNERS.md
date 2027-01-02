@@ -24,6 +24,7 @@ Use `collections/banners/desktop/<slug>.webp` (2880 × 640 px). A mesma imagem r
 | --- | --- |
 | ceremonial-tea | `herbal-teas.webp` |
 | mapacho | `raw-tabaco.webp` |
+| raw-tabaco (Tobacco Rolls) | `raw-tabaco-collection.webp`, com `raw-tabaco.webp` como alternativa |
 | botanicals | `plant-extracts.webp` |
 | sacred-arts | `shipibo-art.webp` |
 | shipibo-art | `shipibo-art-collection.webp`, com `shipibo-art.webp` como alternativa |

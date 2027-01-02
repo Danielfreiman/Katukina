@@ -137,6 +137,9 @@
   height: 100%;
   object-fit: cover;
 }
+.category-reference .category-campaign[data-collection="raw-tabaco"] img {
+  object-position: 83% center;
+}
 .category-reference .category-campaign-copy {
   width: 48%;
   padding: clamp(24px, 3vw, 44px) var(--page-banner-pad-x);
@@ -256,8 +259,18 @@
     width: 42%;
     padding: 10px 4px 10px 12px;
   }
+  .category-reference .category-campaign[data-collection="raw-tabaco"],
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] {
     min-height: min(45vw, 250px);
+  }
+  .category-reference .category-campaign[data-collection="raw-tabaco"] .category-campaign-copy {
+    width: 47%;
+    padding: 12px 4px 12px 12px;
+  }
+  .category-reference .category-campaign[data-collection="raw-tabaco"] p {
+    font-size: clamp(0.75rem, 3.2vw, 0.875rem);
+    line-height: 1.3;
+    text-wrap: balance;
   }
   .category-reference .category-campaign[data-collection="incense-sticks-collection"] img {
     object-position: 81% center;
@@ -275,6 +288,7 @@
   .category-reference .category-campaign[data-collection="herbs-smudges"] picture::after {
     background: linear-gradient(90deg, #211606bb, #21160688 38%, transparent 59%);
   }
+  .category-reference .category-campaign[data-collection="raw-tabaco"] img,
   .category-reference .category-campaign[data-collection="incense-woods"] img {
     object-position: 78% center;
   }
