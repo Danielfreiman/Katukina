@@ -195,6 +195,9 @@
   .category-reference .category-campaign img {
     object-position: 62% center;
   }
+  .category-reference .category-campaign[data-collection="giftshop"] img {
+    object-position: 70% center;
+  }
   .category-reference .category-campaign[data-collection="kambo-stock"] img,
   .category-reference .category-campaign[data-collection="body-care"] img {
     object-position: 74% center;

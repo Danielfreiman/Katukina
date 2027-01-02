@@ -58,7 +58,13 @@ export function JournalGrid({ stories }: { stories: Story[] }) {
     const { href, y } = restore.current;
     restore.current = null;
     document.getElementById("story-" + href)?.focus({ preventScroll: true });
-    window.scrollTo({ top: y, behavior: "instant" });
+    const restoreScroll = () => window.scrollTo({ top: y, behavior: "instant" });
+    restoreScroll();
+    // History navigation can start a smooth scroll after the layout effect.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(restoreScroll);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [restored, limit]);
   function remember(href: string) {
     window.history.replaceState(

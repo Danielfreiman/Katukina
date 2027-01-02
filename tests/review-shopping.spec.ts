@@ -42,14 +42,47 @@ test("legacy product and SKU search expose the exact package and its stock statu
 test("Journal back restores loaded articles and keyboard focus", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/journal");
   await page.getByRole("button", { name: "Reject optional" }).click();
-  await page.getByRole("button", { name: "Load more" }).click();
-  const article = page.locator(".story-link").nth(6);
-  const href = await article.getAttribute("href");
-  await article.click();
-  await expect(page).toHaveURL(new RegExp(href + "$"));
-  await page.goBack();
-  await expect(page.locator(".story-link")).toHaveCount(12);
-  await expect(article).toBeFocused();
+  const stories = page.locator(".story-link");
+  const hrefs = () =>
+    stories.evaluateAll((links: HTMLAnchorElement[]) => links.map(link => link.href));
+  await expect(stories).toHaveCount(8);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+  async function checkReturn(position: number) {
+    const before = await hrefs();
+    const article = stories.nth(position - 1);
+    const y = await article.evaluate(link => {
+      link.scrollIntoView({ block: "center", behavior: "instant" });
+      return window.scrollY;
+    });
+    expect(y).toBeGreaterThan(0);
+    await article.click();
+    await expect(page).toHaveURL(before[position - 1]);
+    await expect(page.locator("main h1").first()).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL("/journal");
+    await expect.poll(hrefs).toEqual(before);
+    await expect(article).toBeFocused();
+    // Check after scrolling settles, not just the first restored frame.
+    const settledY = await page.evaluate(async () => {
+      let last = window.scrollY;
+      for (let stable = 0; stable < 5; ) {
+        await new Promise(requestAnimationFrame);
+        stable = window.scrollY === last ? stable + 1 : 0;
+        last = window.scrollY;
+      }
+      return last;
+    });
+    expect(settledY).toBe(y);
+  }
+
+  for (const count of [16, 24]) {
+    await page.getByRole("button", { name: "Load more" }).click();
+    await expect(stories).toHaveCount(count);
+    await checkReturn(7);
+  }
+  await checkReturn(17);
 });

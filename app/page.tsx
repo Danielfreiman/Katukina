@@ -264,9 +264,9 @@ export default async function Home() {
           <span className="mh-button mh-button-primary">Read Our Story</span>
         </Link>
         <Link href="/collections/giftshop" className="review-gift">
-          <h2>Giftshop</h2>
-          <p>Discover shells, incense accessories and gifts for everyday rituals.</p>
-          <span className="mh-button">Giftshop</span>
+          <h2>Gift Shop</h2>
+          <p>Meaningful gifts for everyday rituals, special occasions and the people you care about.</p>
+          <span className="mh-button">Visit the Gift Shop</span>
         </Link>
       </section>
       <ConexaoAncestral />
