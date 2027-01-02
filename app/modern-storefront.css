@@ -26,59 +26,75 @@ html .shell {
   width: calc(100% - var(--layout-gutter) * 2);
 }
 .heritage-strip {
-  align-content: center;
+  display: flex;
+  align-items: center;
   min-width: 0;
   overflow: hidden;
-  margin: 0;
-  color: var(--white);
+  gap: 6px;
   text-align: center;
   text-wrap: balance;
   font-size: var(--text-ui);
-  line-height: 1.35;
+  line-height: 1.4;
 }
-.heritage-strip a { display: block; overflow: hidden; padding-block: 5px; color: inherit; }
-.heritage-strip a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.heritage-toggle {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.heritage-toggle svg { fill: currentColor; stroke-width: 1.25; }
+.heritage-toggle:hover { background: rgb(255 255 255 / 12%); border-radius: 50%; }
+.heritage-strip a { flex: 1; overflow: hidden; padding-block: 8px; color: inherit; }
+.site-note :is(a, summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.heritage-track strong { font-weight: 650; }
 .heritage-track > span { display: block; padding-inline: 16px; }
 .heritage-track > span > span { display: block; }
-.heritage-track > span > span::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-inline-end: 10px;
-  vertical-align: .12em;
-  background: currentColor;
-  transform: rotate(45deg);
-}
 .heritage-track > [aria-hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
+  .heritage-toggle { display: grid; }
   .heritage-track {
     display: flex;
     width: max-content;
     white-space: nowrap;
-    animation: heritage-scroll 46s linear infinite;
+    animation: heritage-scroll 40s linear infinite;
   }
   .heritage-strip a:not(:focus-visible) {
-    mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 36px), transparent);
   }
   .heritage-track > span,
   .heritage-track > [aria-hidden] {
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    gap: 64px;
-    min-width: 100vw;
-    padding-inline: 32px;
+    padding: 0;
   }
-  .heritage-strip:is(:hover, :focus-within) .heritage-track { animation-play-state: paused; }
+  .heritage-track > span > span::before {
+    content: "";
+    display: inline-block;
+    width: 27px;
+    height: 15px;
+    margin-inline: 32px;
+    vertical-align: -.18em;
+    background: currentColor;
+    mask: url("/images/brand/katukina-tree.svg") center / contain no-repeat;
+    opacity: .85;
+  }
+  .heritage-strip a:is(:hover, :focus-visible) .heritage-track,
+  .heritage-track[data-paused="true"] { animation-play-state: paused; }
 }
 @keyframes heritage-scroll { to { transform: translateX(-50%); } }
-.heritage-strip a:is(:hover, :focus-visible) { text-decoration: underline; }
 .site-note-content {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) fit-content(45%);
+  grid-template-columns: minmax(0, 1fr) fit-content(55%);
+  column-gap: 20px;
 }
 html .site-note {
+  position: relative;
   padding: 0;
   background: var(--urucum);
   color: var(--warm-white);
@@ -86,27 +102,49 @@ html .site-note {
   letter-spacing: 0;
   font-size: 0.8125rem;
 }
+.site-note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/original-background.webp") center / 540px auto repeat;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: multiply;
+  opacity: .09;
+}
 .shipping-tools {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 2px 12px;
+  gap: 0 16px;
   min-width: 0;
-  padding: 4px 0 4px clamp(8px, 1.4vw, 22px);
-  font-size: var(--text-meta);
+  font-weight: 500;
 }
-.shipping-tools::before {
+.shipping-tools > a,
+.shipping-tools summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  line-height: 1.25;
+}
+.shipping-tools svg { flex: none; }
+.shipping-tools > a { flex: none; }
+.shipping-tools .destination-selector { min-width: 0; }
+.shipping-tools .country-picker { max-width: 100%; }
+.shipping-tools summary { max-width: 100%; }
+.shipping-tools summary span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.country-picker summary svg:last-child { margin-left: -3px; }
+.country-picker[open] summary svg:last-child { transform: rotate(180deg); }
+.shipping-tools > a::after {
   content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block: 22%;
+  height: 14px;
+  margin-left: 9px;
   border-inline-start: 1px solid rgb(255 255 255 / 28%);
 }
-.site-note .shipping-tools a:hover {
+.site-note :is(a, summary):hover {
   color: var(--white);
-  text-decoration: underline;
 }
 .site-note .destination-selector {
   margin: 0;
@@ -726,19 +764,22 @@ html .footer-top {
   :root {
     --header-height: 138px;
   }
-  html .site-note {
-    font-size: 0.75rem;
-  }
   html .site-note > .site-note-content.shell {
     width: 100%;
     max-width: none;
     grid-template-columns: minmax(0, 1fr);
   }
-  .heritage-strip { padding-inline: var(--layout-gutter); }
+  .heritage-strip { padding-inline: 8px 12px; }
   .shipping-tools {
-    padding: 5px var(--layout-gutter);
+    position: relative;
+    padding-inline: 8px;
+    justify-content: center;
+    background: rgb(0 0 0 / 9%);
+    border-top: 1px solid rgb(255 255 255 / 15%);
   }
-  .shipping-tools::before { content: none; }
+  .shipping-tools > a, .shipping-tools summary { min-height: 32px; }
+  .shipping-tools .country-picker { position: static; }
+  .shipping-tools .country-options { right: max(5vw, (100% - 22rem) / 2); }
   html .site-header {
     height: 138px;
     display: grid;
@@ -787,8 +828,10 @@ html .footer-top {
   }
 }
 
-.site-note a:hover {
-  color: var(--green);
+@media (max-width: 379px) {
+  .shipping-tools { font-size: var(--text-meta); gap: 8px; }
+  .shipping-tools > a, .shipping-tools summary { gap: 5px; }
+  .shipping-tools > a::after { margin-left: 3px; }
 }
 
 /* Storefront-wide hover preference: feedback uses colour and surfaces,

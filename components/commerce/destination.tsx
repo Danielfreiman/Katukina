@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { ChevronDown, Globe } from "lucide-react";
 import {
   commerceRequest,
   invalidateCommerceReads,
@@ -182,7 +183,11 @@ export function DestinationSelector({
           }
         }}
       >
-        <summary>Ship to {countries[country] || "Choose country"} ▾</summary>
+        <summary>
+          <Globe size={15} strokeWidth={1.7} aria-hidden />
+          <span>{countries[country] ? `Ship to ${countries[country]}` : "Choose country"}</span>
+          <ChevronDown size={13} aria-hidden />
+        </summary>
         <div className="country-options">
           <strong>Where are we shipping to?</strong>
           <p>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, ChevronDown, UserRound, X } from "lucide-react";
+import { Menu, ChevronDown, Pause, Play, Truck, UserRound, X } from "lucide-react";
 import { SideCart } from "@/components/commerce/side-cart";
 import { departments, selections } from "@/lib/commerce/departments";
 import { DestinationSelector } from "@/components/commerce/destination";
@@ -12,8 +12,8 @@ import { ProductSearch } from "./product-search";
 import { DepartmentMenu } from "./department-menu";
 const heritageMessages = (
   <>
-    <span>Rapé specialists since 2015. We brought blends from Indigenous makers in Acre, Brazil, online when they were still hard to find.</span>
-    <span>Our name honors the Katukina people of the Brazilian Amazon.</span>
+    <span><strong>Rapé specialists since 2015.</strong> We brought blends from Indigenous makers in Acre, Brazil, online when they were still hard to find.</span>
+    <span>Our name honors the <strong>Katukina people</strong> of the Brazilian Amazon.</span>
   </>
 );
 export function SiteHeader({ destination }: { destination: string }) {
@@ -24,6 +24,7 @@ export function SiteHeader({ destination }: { destination: string }) {
     (href === "/shop" && pathname.startsWith("/products/"));
   const [panel, setPanel] = useState<"categories" | "menu" | null>(null);
   const [context, setContext] = useState("/shop");
+  const [paused, setPaused] = useState(false);
   function togglePanel(next: "categories" | "menu") {
     const loc = new URL(window.location.href);
     const oldCategory = loc.pathname.match(/^\/products\/([^/]+)\/?$/)?.[1];
@@ -89,16 +90,27 @@ export function SiteHeader({ destination }: { destination: string }) {
       </a>
       <div className="site-note">
         <div className="site-note-content shell">
-          <p className="heritage-strip">
+          <div className="heritage-strip">
+            <button
+              type="button"
+              className="heritage-toggle"
+              aria-label={paused ? "Resume announcements" : "Pause announcements"}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
+            </button>
             <Link href="/about">
-              <span className="heritage-track">
+              <span className="heritage-track" data-paused={paused}>
                 <span>{heritageMessages}</span>
                 <span aria-hidden="true">{heritageMessages}</span>
               </span>
             </Link>
-          </p>
+          </div>
           <section className="shipping-tools" aria-label="Shipping and destination">
-            <Link href="/shipping">Shipping &amp; destinations</Link>
+            <Link href="/shipping">
+              <Truck size={16} strokeWidth={1.7} aria-hidden />
+              Shipping &amp; destinations
+            </Link>
             <DestinationSelector initialCountry={destination} />
           </section>
         </div>
